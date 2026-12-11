@@ -8,6 +8,202 @@ body {
   box-sizing: border-box;
 }
 
+.music-player {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1100;
+  display: grid;
+  width: min(310px, calc(100vw - 24px));
+  grid-template-areas:
+    "info control"
+    "timeline timeline";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 5px;
+  padding: 13px 15px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  color: #fffdf7;
+  background: linear-gradient(135deg, #344c3d, #527a55);
+  box-shadow: 0 9px 28px rgba(35, 52, 39, 0.3), 0 2px 7px rgba(35, 52, 39, 0.18);
+  user-select: none;
+}
+
+.music-player__info {
+  grid-area: info;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.music-player__note {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #344c3d;
+  background: #f4e9c9;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.music-player__note.is-playing {
+  animation: music-note-pulse 1.8s ease-in-out infinite;
+}
+
+.music-player__label {
+  display: flex;
+  min-width: 94px;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.music-player__label strong {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.music-player__label small {
+  color: rgba(255, 253, 247, 0.78);
+  font-size: 10px;
+  letter-spacing: 0.045em;
+}
+
+.music-player__bars {
+  display: flex;
+  height: 18px;
+  align-items: center;
+  gap: 2px;
+}
+
+.music-player__bars i {
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+  background: #f4e9c9;
+  animation: music-bars 700ms ease-in-out infinite alternate;
+}
+
+.music-player__bars i:nth-child(2) { animation-delay: 180ms; }
+.music-player__bars i:nth-child(3) { animation-delay: 360ms; }
+.music-player__bars i:nth-child(4) { animation-delay: 90ms; }
+
+.music-player__timeline {
+  grid-area: timeline;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.music-player__seek {
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+.music-player__seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #f4e9c9 var(--seek-progress), rgba(255, 255, 255, 0.38) var(--seek-progress));
+}
+
+.music-player__seek::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.music-player__seek::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #f4e9c9;
+}
+
+.music-player__seek::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  appearance: none;
+  border: 2px solid #344c3d;
+  border-radius: 50%;
+  background: #fff8e8;
+  box-shadow: 0 0 0 2px rgba(255, 248, 232, 0.28);
+}
+
+.music-player__seek::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #344c3d;
+  border-radius: 50%;
+  background: #fff8e8;
+  box-shadow: 0 0 0 2px rgba(255, 248, 232, 0.28);
+}
+
+.music-player__seek:focus-visible {
+  outline: 2px solid #f4e9c9;
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.music-player__seek:disabled { cursor: default; }
+
+.music-player__time {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 253, 247, 0.78);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.music-player__toggle.chakra-button {
+  grid-area: control;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  color: #344c3d;
+  background: #f4e9c9;
+  box-shadow: none;
+}
+
+.music-player__toggle.chakra-button:hover {
+  background: #fff8e8;
+}
+
+@keyframes music-note-pulse {
+  50% { transform: scale(1.08) rotate(-5deg); }
+}
+
+@keyframes music-bars {
+  to { height: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-player__note.is-playing,
+  .music-player__bars i {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-player {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 12px;
+  }
+
+  .music-player__label { min-width: 82px; }
+}
+
 .wedding-section--evergreen,
 .wedding-section--evergreen .chakra-heading,
 .wedding-section--evergreen .chakra-text,
