@@ -7,31 +7,31 @@ import {
   Box,
   HStack,
   Text,
-  VStack,
-} from '@chakra-ui/react';
-import Section from './Section';
+  VStack
+} from "@chakra-ui/react";
+import Section from "./Section";
 
 const faqs = [
   {
-    question: 'What time should I arrive?',
+    question: "What time should I arrive?",
     answer:
-      'Kindly arrive by 2:00 PM so you are comfortably seated before the 3:00 PM ceremony.',
+      "Kindly arrive by 2:00 PM so you are comfortably seated before the 3:00 PM ceremony."
   },
   {
-    question: 'Is parking available at the venue?',
+    question: "Is parking available at the venue?",
     answer:
-      'Yes, on-site parking is available. Please come early as parking slots may be limited during peak hours.',
+      "Yes, on-site parking is available. Please come early as parking slots may be limited during peak hours."
   },
   {
-    question: 'What is the dress code?',
+    question: "What is the dress code?",
     answer:
-      'Formal / Suit & Tie. Please avoid overly bright colors and follow the sage, black, and white palette when possible.',
+      "Formal / Suit & Tie. Please avoid overly bright colors and follow the sage, black, and white palette when possible."
   },
   {
-    question: 'Can I bring a plus-one?',
+    question: "Can I bring a plus-one?",
     answer:
-      'Due to limited capacity, plus-ones are by invitation only and should be indicated on your RSVP.',
-  },
+      "Due to limited capacity, plus-ones are by invitation only and should be indicated on your RSVP."
+  }
 ];
 
 function FAQSection() {
@@ -41,12 +41,12 @@ function FAQSection() {
       eyebrow="FAQ"
       title="Helpful Information"
       description="Everything you may need before the big day."
-      bg="white"
+      bg="evergreen"
     >
       <VStack spacing={{ base: 8, md: 10 }} maxW="3xl" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center">
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="offWhite" opacity={0.8} />
           <Text
             fontFamily="heading"
             fontSize="xs"
@@ -55,7 +55,7 @@ function FAQSection() {
           >
             ✦
           </Text>
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
 
         <Accordion allowMultiple w="full">
@@ -63,15 +63,20 @@ function FAQSection() {
             <AccordionItem
               key={item.question}
               border="none"
-              borderTop={index === 0 ? '1px solid' : 'none'}
+              borderTop={index === 0 ? "1px solid" : "none"}
               borderBottom="1px solid"
               borderColor="sage.100"
             >
               <h3>
                 <AccordionButton
                   py={{ base: 5, md: 6 }}
-                  px={0}
-                  _hover={{ bg: 'transparent' }}
+                  px={{ base: 3, md: 4 }}
+                  bg="evergreen"
+                  color="offWhite"
+                  border="1px solid"
+                  borderColor="sage.300"
+                  borderRadius="sm"
+                  _hover={{ bg: "evergreen", borderColor: "sage.300" }}
                 >
                   <Box
                     as="span"
@@ -79,20 +84,20 @@ function FAQSection() {
                     textAlign="left"
                     fontFamily="heading"
                     fontWeight="300"
-                    color="sage.800"
-                    fontSize={{ base: 'lg', md: 'xl' }}
+                    color="offWhite"
+                    fontSize={{ base: "lg", md: "xl" }}
                     letterSpacing="0.03em"
                   >
                     {item.question}
                   </Box>
-                  <AccordionIcon color="gold.500" fontSize="lg" />
+                  <AccordionIcon color="offWhite" fontSize="lg" />
                 </AccordionButton>
               </h3>
               <AccordionPanel px={0} pb={6}>
                 <Text
-                  color="sage.600"
+                  color="offWhite"
                   lineHeight="tall"
-                  fontSize={{ base: 'sm', md: 'md' }}
+                  fontSize={{ base: "sm", md: "md" }}
                 >
                   {item.answer}
                 </Text>

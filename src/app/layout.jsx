@@ -1,10 +1,36 @@
 import Providers from "./providers";
 import "./globals.css";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000");
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Daryl & Cham | Wedding",
   description:
-    "Wedding website for Daryl & Cham — March 7, 2027 at Oasis Manila, a romantic garden wedding in Manila, Philippines."
+    "Wedding website for Daryl & Cham — March 7, 2027 at Oasis Manila, a romantic garden wedding in Manila, Philippines.",
+  icons: {
+    icon: "/images/dc-logo.png",
+    apple: "/images/dc-logo.png"
+  },
+  openGraph: {
+    title: "Daryl & Cham | Wedding",
+    description: "Join Daryl & Cham on March 7, 2027 at Oasis Manila.",
+    type: "website",
+    images: [
+      {
+        url: "/images/DC%20Monogram%20(Letters).png",
+        alt: "Daryl and Cham monogram"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary",
+    images: ["/images/DC%20Monogram%20(Letters).png"]
+  }
 };
 
 export default function RootLayout({ children }) {

@@ -8,12 +8,12 @@ function ContactSection() {
       eyebrow="Contact"
       title="Need Assistance?"
       description="Our coordinator will be happy to help."
-      bg="white"
+      bg="offWhite"
     >
       <VStack spacing={0} maxW="lg" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center" mb={8}>
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           <Text
             fontFamily="heading"
             fontSize="xs"
@@ -22,7 +22,7 @@ function ContactSection() {
           >
             ✦
           </Text>
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="evergreen" opacity={0.6} />
         </HStack>
 
         {/* Coordinator title */}
@@ -44,7 +44,7 @@ function ContactSection() {
           letterSpacing="0.04em"
           mb={6}
         >
-          Ms. Andrea Reyes
+          Ms. Cherry Librero
         </Text>
 
         <Divider borderColor="sage.100" mb={6} />

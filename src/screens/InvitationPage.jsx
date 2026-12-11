@@ -15,7 +15,7 @@ import Footer from "../components/Footer";
 
 function InvitationPage() {
   return (
-    <Box bg="sage.50" minH="100vh">
+    <Box bg="offWhite" minH="100vh">
       <Navbar />
       <HeroSection />
       <OurStorySection />

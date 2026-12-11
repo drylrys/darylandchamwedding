@@ -1,11 +1,11 @@
-import { Box, HStack, Text, VStack } from '@chakra-ui/react';
-import Section from './Section';
+import { Box, HStack, Text, VStack } from "@chakra-ui/react";
+import Section from "./Section";
 
 const timeline = [
-  { time: '2:00 PM', event: 'Guest Arrival', label: 'Doors open' },
-  { time: '3:00 PM', event: 'Ceremony', label: 'Exchange of vows' },
-  { time: '4:00 PM', event: 'Photo Session', label: 'Garden portraits' },
-  { time: '5:30 PM', event: 'Reception', label: 'Dinner & celebration' },
+  { time: "2:00 PM", event: "Guest Arrival", label: "Doors open" },
+  { time: "3:00 PM", event: "Ceremony", label: "Exchange of vows" },
+  { time: "4:00 PM", event: "Photo Session", label: "Garden portraits" },
+  { time: "5:30 PM", event: "Reception", label: "Dinner & celebration" }
 ];
 
 function EventDetailsSection() {
@@ -15,11 +15,12 @@ function EventDetailsSection() {
       eyebrow="Event Details"
       title="Wedding Day Timeline"
       description="Please arrive early so we can begin the ceremony on time."
+      bg="offWhite"
     >
       <VStack spacing={{ base: 10, md: 12 }} maxW="3xl" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center">
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           <Text
             fontFamily="heading"
             fontSize="xs"
@@ -28,7 +29,7 @@ function EventDetailsSection() {
           >
             ✦
           </Text>
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="evergreen" opacity={0.6} />
         </HStack>
 
         {/* Timeline rows */}
@@ -41,18 +42,18 @@ function EventDetailsSection() {
               align="center"
               py={{ base: 5, md: 6 }}
               borderBottom={
-                index === timeline.length - 1 ? 'none' : '1px solid'
+                index === timeline.length - 1 ? "none" : "1px solid"
               }
               borderColor="sage.100"
             >
               {/* Time */}
               <Text
                 fontFamily="heading"
-                fontSize={{ base: 'xl', md: '2xl' }}
+                fontSize={{ base: "xl", md: "2xl" }}
                 color="sage.300"
                 fontWeight="300"
                 letterSpacing="0.04em"
-                minW={{ base: '80px', md: '110px' }}
+                minW={{ base: "80px", md: "110px" }}
               >
                 {item.time}
               </Text>
@@ -71,7 +72,7 @@ function EventDetailsSection() {
               <VStack align="flex-end" spacing={0.5} flex={1} pl={4}>
                 <Text
                   fontFamily="heading"
-                  fontSize={{ base: 'lg', md: 'xl' }}
+                  fontSize={{ base: "lg", md: "xl" }}
                   color="sage.800"
                   fontWeight="300"
                   letterSpacing="0.04em"

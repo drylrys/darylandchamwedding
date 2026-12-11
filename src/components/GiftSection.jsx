@@ -1,8 +1,7 @@
-import { Box, HStack, Image, SimpleGrid, Text, VStack } from '@chakra-ui/react';
-import Section from './Section';
+import { Box, HStack, Image, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import Section from "./Section";
 
-const giftPhoto =
-  'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80';
+const giftPhoto = "images/8.jpg";
 
 function GiftSection() {
   return (
@@ -11,11 +10,12 @@ function GiftSection() {
       eyebrow="Gift Note"
       title="Your Presence Is the Greatest Gift"
       description="Your love, prayers, and presence are more than enough. If you would still like to give a gift, a small monetary blessing would be sincerely appreciated."
+      bg="evergreen"
     >
       <VStack spacing={{ base: 10, md: 14 }} maxW="5xl" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center">
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="offWhite" opacity={0.8} />
           <Text
             fontFamily="heading"
             fontSize="xs"
@@ -24,7 +24,7 @@ function GiftSection() {
           >
             ✦
           </Text>
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
 
         <SimpleGrid
@@ -39,10 +39,10 @@ function GiftSection() {
               src={giftPhoto}
               alt="Gift note visual"
               w="full"
-              h={{ base: '260px', md: '380px' }}
+              h={{ base: "260px", md: "380px" }}
               objectFit="cover"
               transition="transform .5s ease"
-              _hover={{ transform: 'scale(1.03)' }}
+              _hover={{ transform: "scale(1.03)" }}
               display="block"
             />
           </Box>
@@ -64,7 +64,7 @@ function GiftSection() {
             <Text
               color="sage.700"
               lineHeight="tall"
-              fontSize={{ base: 'md', md: 'lg' }}
+              fontSize={{ base: "md", md: "lg" }}
               fontFamily="heading"
               fontWeight="300"
             >
@@ -76,7 +76,7 @@ function GiftSection() {
             <Text
               color="sage.600"
               lineHeight="tall"
-              fontSize={{ base: 'sm', md: 'md' }}
+              fontSize={{ base: "sm", md: "md" }}
             >
               If you would like to bless us further, a small monetary gift would
               be warmly appreciated as we begin our life together as husband and
@@ -87,7 +87,7 @@ function GiftSection() {
             <Box borderLeft="2px solid" borderColor="gold.500" pl={4} py={1}>
               <Text
                 fontFamily="heading"
-                fontSize={{ base: 'lg', md: 'xl' }}
+                fontSize={{ base: "lg", md: "xl" }}
                 color="sage.800"
                 fontStyle="italic"
                 fontWeight="300"

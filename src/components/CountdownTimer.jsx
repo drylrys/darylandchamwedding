@@ -31,7 +31,7 @@ function TimeBlock({ value, label, withDivider = false }) {
         <Box
           w="6"
           h="1px"
-          bg="gold.500"
+          bg="evergreen"
           opacity={0.6}
           mx="auto"
           mt={2}
@@ -88,7 +88,12 @@ function CountdownTimer() {
   return (
     <VStack spacing={{ base: 3, md: 4 }}>
       <HStack spacing={3} justify="center">
-        <Box w={{ base: "10", md: "14" }} h="1px" bg="gold.500" opacity={0.7} />
+        <Box
+          w={{ base: "10", md: "14" }}
+          h="1px"
+          bg="evergreen"
+          opacity={0.7}
+        />
         <Text
           fontSize={{ base: "10px", md: "xs" }}
           textTransform="uppercase"
@@ -100,7 +105,12 @@ function CountdownTimer() {
             ? "Since We Said I Do"
             : "Countdown to I Do"}
         </Text>
-        <Box w={{ base: "10", md: "14" }} h="1px" bg="gold.500" opacity={0.7} />
+        <Box
+          w={{ base: "10", md: "14" }}
+          h="1px"
+          bg="evergreen"
+          opacity={0.7}
+        />
       </HStack>
 
       <HStack spacing={{ base: 3, md: 6 }} justify="center" flexWrap="wrap">

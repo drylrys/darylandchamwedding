@@ -1,11 +1,11 @@
 import {
   Box,
+  Button,
   HStack,
   Image,
   SimpleGrid,
   Text,
-  VStack,
-  Link
+  VStack
 } from "@chakra-ui/react";
 import NextLink from "next/link";
 import Section from "./Section";
@@ -32,13 +32,13 @@ function GalleryBannerSection() {
       eyebrow="Memories"
       title="View Our Gallery"
       description="See a curated collection of our favorite moments as we prepare for this special day."
-      bg="white"
+      bg="offWhite"
     >
       <VStack maxW="5xl" mx="auto" spacing={{ base: 10, md: 14 }} w="full">
         {/* Ornament + tagline */}
         <VStack spacing={3}>
           <HStack spacing={3} justify="center">
-            <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+            <Box w="10" h="px" bg="evergreen" opacity={0.6} />
             <Text
               fontFamily="heading"
               fontSize="xs"
@@ -47,7 +47,7 @@ function GalleryBannerSection() {
             >
               ✦
             </Text>
-            <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+            <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           </HStack>
           <Text color="sage.500" fontSize="sm" fontStyle="italic">
             A glimpse of the love, laughter, and quiet moments that led us here.
@@ -88,7 +88,7 @@ function GalleryBannerSection() {
                 className="banner-overlay"
                 position="absolute"
                 inset="0"
-                bgGradient="linear(to-t, rgba(31,42,31,0.5), transparent)"
+                bg="rgba(52,76,61,0.5)"
                 opacity={0}
                 transition="opacity .35s ease"
                 display="flex"
@@ -115,23 +115,20 @@ function GalleryBannerSection() {
           <Text color="sage.500" fontSize="sm">
             See more of our story in photos.
           </Text>
-          <Link
+          <Button
             as={NextLink}
             href="/gallery"
-            color="sage.700"
+            size="md"
+            px={6}
             fontSize="sm"
             letterSpacing="0.14em"
             textTransform="uppercase"
             fontFamily="heading"
-            fontWeight="300"
-            _hover={{ color: "gold.500", textDecoration: "none" }}
-            transition="color .2s"
-            display="inline-flex"
-            alignItems="center"
-            gap={2}
+            fontWeight="semibold"
+            whiteSpace="nowrap"
           >
-            View Full Gallery →
-          </Link>
+            View Full Gallery <span aria-hidden="true">→</span>
+          </Button>
         </VStack>
       </VStack>
     </Section>

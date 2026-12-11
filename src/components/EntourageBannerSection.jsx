@@ -1,10 +1,10 @@
-import { Box, Button, HStack, Text, VStack } from '@chakra-ui/react';
-import Section from './Section';
+import { Box, Button, HStack, Text, VStack } from "@chakra-ui/react";
+import Section from "./Section";
 
 const palette = [
-  { label: 'Sage Green', bg: 'sage.300', border: 'transparent' },
-  { label: 'Black', bg: 'black', border: 'transparent' },
-  { label: 'White', bg: 'white', border: 'sage.200' },
+  { label: "Sage Green", bg: "sage.300", border: "transparent" },
+  { label: "Black", bg: "black", border: "transparent" },
+  { label: "White", bg: "white", border: "sage.200" }
 ];
 
 function EntourageBannerSection() {
@@ -21,7 +21,7 @@ function EntourageBannerSection() {
         position="relative"
         borderRadius="3xl"
         overflow="hidden"
-        bgGradient="linear(to-br, sage.50, #f0f5ef, #fdfcf8)"
+        bg="sage.100"
         border="1px solid"
         borderColor="sage.100"
         boxShadow="lg"
@@ -35,7 +35,7 @@ function EntourageBannerSection() {
           w="200px"
           h="200px"
           borderRadius="full"
-          bg="rgba(164,188,159,0.15)"
+          bg="rgba(142,165,140,0.15)"
           pointerEvents="none"
         />
         <Box
@@ -45,17 +45,17 @@ function EntourageBannerSection() {
           w="160px"
           h="160px"
           borderRadius="full"
-          bg="rgba(184,155,94,0.1)"
+          bg="rgba(219,228,217,0.65)"
           pointerEvents="none"
         />
 
         <VStack spacing={7} position="relative" zIndex={1} textAlign="center">
           <HStack spacing={3} justify="center">
-            <Box w="12" h="1px" bg="gold.500" opacity={0.65} />
+            <Box w="12" h="1px" bg="evergreen" opacity={0.65} />
             <Text color="gold.500" fontSize="lg" lineHeight="1">
               ✦
             </Text>
-            <Box w="12" h="1px" bg="gold.500" opacity={0.65} />
+            <Box w="12" h="1px" bg="evergreen" opacity={0.65} />
           </HStack>
 
           {/* Color palette swatches */}
@@ -63,8 +63,8 @@ function EntourageBannerSection() {
             {palette.map((item) => (
               <VStack key={item.label} spacing={2.5}>
                 <Box
-                  w={{ base: '48px', md: '58px' }}
-                  h={{ base: '48px', md: '58px' }}
+                  w={{ base: "48px", md: "58px" }}
+                  h={{ base: "48px", md: "58px" }}
                   borderRadius="full"
                   bg={item.bg}
                   border="2px solid"
@@ -88,7 +88,7 @@ function EntourageBannerSection() {
             textAlign="center"
             maxW="lg"
             lineHeight="tall"
-            fontSize={{ base: 'md', md: 'lg' }}
+            fontSize={{ base: "md", md: "lg" }}
           >
             Bridesmaids in sage green dresses, groomsmen in black suits with
             white shirts, and a formal suit-and-tie finish for the full
@@ -101,7 +101,7 @@ function EntourageBannerSection() {
             colorScheme="sage"
             size="lg"
             px={8}
-            _hover={{ transform: 'translateY(-1px)', boxShadow: 'md' }}
+            _hover={{ transform: "translateY(-1px)", boxShadow: "md" }}
           >
             View Entourage Theme
           </Button>

@@ -8,6 +8,46 @@ body {
   box-sizing: border-box;
 }
 
+.wedding-section--evergreen,
+.wedding-section--evergreen .chakra-heading,
+.wedding-section--evergreen .chakra-text,
+.wedding-section--evergreen .chakra-link,
+.wedding-section--evergreen .chakra-form__label,
+.wedding-section--evergreen .chakra-accordion__button,
+.wedding-section--evergreen .chakra-accordion__panel {
+  color: #faf9f6;
+}
+
+.wedding-section--evergreen .chakra-input,
+.wedding-section--evergreen .chakra-select,
+.wedding-section--evergreen .chakra-textarea {
+  color: #344c3d;
+  background-color: #faf9f6;
+  border-color: #8ea58c;
+}
+
+.wedding-section--evergreen .chakra-button {
+  color: #faf9f6;
+  background-color: #344c3d;
+  border-color: #8ea58c;
+}
+
+.wedding-section--evergreen .chakra-button:hover {
+  color: #344c3d;
+  background-color: #dbe4d9;
+  border-color: #dbe4d9;
+}
+
+.wedding-section--off-white,
+.wedding-section--off-white .chakra-heading,
+.wedding-section--off-white .chakra-text,
+.wedding-section--off-white .chakra-link,
+.wedding-section--off-white .chakra-form__label,
+.wedding-section--off-white .chakra-accordion__button,
+.wedding-section--off-white .chakra-accordion__panel {
+  color: #344c3d;
+}
+
 .invitation-landing {
   --paper: #fffdf7;
   --sage-ink: #354c31;
@@ -100,9 +140,9 @@ body {
   position: absolute;
   inset: 0;
   isolation: isolate;
-  border: 1px solid rgba(67, 93, 62, 0.4);
-  border-radius: 5px 5px 11px 11px;
-  background: linear-gradient(145deg, #d6e2d0, #b9cbb3 70%, #a5ba9e);
+  /* border: 1px solid #344c3d;
+  border-radius: 5px 5px 11px 11px; */
+  background: #8ea58c;
   box-shadow:
     0 26px 48px rgba(48, 58, 42, 0.16),
     0 5px 12px rgba(48, 58, 42, 0.1),
@@ -115,15 +155,8 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(50, 78, 47, 0.035) 0 1px,
-      transparent 1px 4px
-    ),
-    linear-gradient(145deg, #d8e4d2, #b8cbb1);
+  background: #dbe4d9;
 }
-
 .invitation-letter {
   position: absolute;
   z-index: 2;
@@ -156,12 +189,7 @@ body {
   width: 62px;
   height: 1px;
   margin-bottom: 12px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--sage-accent),
-    transparent
-  );
+  background: var(--sage-accent);
 }
 
 .letter-monogram {
@@ -178,7 +206,7 @@ body {
 
 .letter-copy {
   margin: 6px 0 0;
-  color: #66735f;
+  color: var(--evergreen);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.12rem;
   font-style: italic;
@@ -210,19 +238,14 @@ body {
 
 .letter-link:hover,
 .letter-link:focus-visible {
-  color: white;
-  background: #527a3e;
+  color: var(--paper);
+  background: var(--sage-ink);
 }
 
 .letter-rule-bottom {
   width: 42px;
   margin: 13px 0 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--sage-accent),
-    transparent
-  );
+  background: var(--sage-accent);
 }
 
 .envelope-side-fold,
@@ -236,37 +259,30 @@ body {
 .envelope-side-left {
   z-index: 3;
   clip-path: polygon(0 0, 54% 54%, 0 100%);
-  background: linear-gradient(115deg, #d0dfc9, #aec4a8);
-  filter: drop-shadow(1px 0 1px rgba(49, 74, 46, 0.24));
+  background: #dbe4d9;
+  filter: drop-shadow(1px 0 1px rgba(52, 76, 61, 0.24));
 }
 
 .envelope-side-right {
   z-index: 3;
   clip-path: polygon(100% 0, 46% 54%, 100% 100%);
-  background: linear-gradient(245deg, #d1dfca, #abc1a5);
-  filter: drop-shadow(-1px 0 1px rgba(49, 74, 46, 0.24));
+  background: #dbe4d9;
+  filter: drop-shadow(-1px 0 1px rgba(52, 76, 61, 0.24));
 }
 
 .envelope-bottom-fold {
   z-index: 4;
   clip-path: polygon(0 100%, 0 36%, 50% 74%, 100% 36%, 100% 100%);
-  background:
-    linear-gradient(
-      155deg,
-      transparent 48%,
-      rgba(49, 78, 47, 0.14) 49%,
-      transparent 50%
-    ),
-    linear-gradient(180deg, #c4d5bd, #adc3a6);
-  filter: drop-shadow(0 -1px 1px rgba(49, 74, 46, 0.16));
+  background: #dbe4d9;
+  filter: drop-shadow(0 -1px 1px rgba(52, 76, 61, 0.16));
 }
 
 .envelope-flap {
   z-index: 6;
   clip-path: polygon(0 0, 100% 0, 50% 64%);
   border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, #e0ead9 0%, #bacdb4 94%);
-  filter: drop-shadow(0 3px 4px rgba(48, 72, 44, 0.16));
+  background: #344c3d;
+  filter: drop-shadow(0 3px 4px rgba(52, 76, 61, 0.2));
   transform: rotateX(0deg);
   transform-origin: 50% 0;
   transition: transform 900ms cubic-bezier(0.55, 0.04, 0.25, 1);
@@ -282,13 +298,13 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #314b30;
+  color: #344c3d;
   opacity: 1;
   transition: opacity 350ms ease;
 }
 
 .envelope-address span {
-  color: #527a3e;
+  color: #344c3d;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1rem;
   font-style: italic;
@@ -309,14 +325,15 @@ body {
   width: 68px;
   height: 68px;
   place-items: center;
-  padding: 4px;
-  border: 2px solid rgba(255, 255, 247, 0.94);
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fffef7, #e8ebdc 76%);
+  padding: 8px;
+  border: 1px solid rgba(142, 165, 140, 0.48);
+  border-radius: 47% 53% 51% 45% / 52% 47% 53% 48%;
+  background: #faf9f6;
   box-shadow:
-    0 4px 9px rgba(42, 64, 39, 0.24),
-    inset 0 1px 3px rgba(255, 255, 255, 0.92),
-    inset 0 -3px 5px rgba(75, 96, 68, 0.2);
+    0 5px 8px rgba(42, 64, 39, 0.22),
+    0 1px 2px rgba(42, 64, 39, 0.18),
+    inset 0 2px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -4px 5px rgba(75, 96, 68, 0.16);
   cursor: pointer;
   transform: translate(-50%, -50%);
   transition:
@@ -326,13 +343,29 @@ body {
   animation: seal-breathe 3.4s 1.2s ease-in-out infinite;
 }
 
+.envelope-seal::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(142, 165, 140, 0.38);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 2px rgba(52, 76, 61, 0.08),
+    0 1px 1px rgba(255, 255, 255, 0.9);
+  content: "";
+  pointer-events: none;
+}
+
 .envelope-seal img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: brightness(0) saturate(100%) invert(28%) sepia(15%) saturate(1124%)
-    hue-rotate(67deg) brightness(92%) contrast(89%);
-  opacity: 0.9;
+    hue-rotate(67deg) brightness(92%) contrast(89%)
+    drop-shadow(1px 1px 0 rgba(255, 255, 255, 0.9))
+    drop-shadow(-1px -1px 0 rgba(52, 76, 61, 0.12));
+  opacity: 0.82;
 }
 
 .envelope-seal:hover {
@@ -341,7 +374,7 @@ body {
 }
 
 .envelope-seal:focus-visible {
-  outline: 3px solid #354c31;
+  outline: 3px solid var(--evergreen);
   outline-offset: 5px;
 }
 
@@ -378,7 +411,7 @@ body {
   bottom: 20px;
   left: 20px;
   margin: 0;
-  color: #78816f;
+  color: var(--sage);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.12rem;
   font-style: italic;
@@ -401,15 +434,17 @@ body {
   0%,
   100% {
     box-shadow:
-      0 4px 9px rgba(42, 64, 39, 0.24),
-      inset 0 1px 3px rgba(255, 255, 255, 0.92),
-      inset 0 -3px 5px rgba(75, 96, 68, 0.2);
+      0 5px 8px rgba(42, 64, 39, 0.22),
+      0 1px 2px rgba(42, 64, 39, 0.18),
+      inset 0 2px 2px rgba(255, 255, 255, 0.96),
+      inset 0 -4px 5px rgba(75, 96, 68, 0.16);
   }
   50% {
     box-shadow:
-      0 6px 16px rgba(42, 64, 39, 0.3),
-      inset 0 1px 3px rgba(255, 255, 255, 0.96),
-      inset 0 -3px 5px rgba(75, 96, 68, 0.22);
+      0 7px 12px rgba(42, 64, 39, 0.28),
+      0 2px 3px rgba(42, 64, 39, 0.18),
+      inset 0 2px 2px rgba(255, 255, 255, 0.98),
+      inset 0 -4px 5px rgba(75, 96, 68, 0.18);
   }
 }
 

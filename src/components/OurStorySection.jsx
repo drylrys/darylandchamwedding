@@ -1,10 +1,7 @@
-import { Box, HStack, Image, SimpleGrid, Text, VStack } from '@chakra-ui/react';
-import Section from './Section';
+import { Box, HStack, Image, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import Section from "./Section";
 
-const storyPhotos = [
-  'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
-  'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80',
-];
+const storyPhotos = ["/images/6.JPG", "/images/1.jpg"];
 
 function OurStorySection() {
   return (
@@ -13,12 +10,12 @@ function OurStorySection() {
       eyebrow="Our Story"
       title="A Love Built on Grace"
       description="From quiet beginnings to a shared promise forever."
-      bg="white"
+      bg="evergreen"
     >
       <VStack spacing={{ base: 12, md: 16 }} maxW="5xl" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center">
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="offWhite" opacity={0.8} />
           <Text
             fontFamily="heading"
             fontSize="xs"
@@ -27,7 +24,7 @@ function OurStorySection() {
           >
             ✦
           </Text>
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
 
         <SimpleGrid
@@ -52,7 +49,7 @@ function OurStorySection() {
             <Text
               color="sage.700"
               lineHeight="tall"
-              fontSize={{ base: 'md', md: 'lg' }}
+              fontSize={{ base: "md", md: "lg" }}
               fontFamily="heading"
               fontWeight="300"
             >
@@ -64,7 +61,7 @@ function OurStorySection() {
             <Text
               color="sage.600"
               lineHeight="tall"
-              fontSize={{ base: 'sm', md: 'md' }}
+              fontSize={{ base: "sm", md: "md" }}
             >
               We have prayed, laughed, and grown side by side, and now we are
               ready to begin our next chapter as husband and wife, surrounded by
@@ -75,7 +72,7 @@ function OurStorySection() {
             <Box borderLeft="2px solid" borderColor="gold.500" pl={4} py={1}>
               <Text
                 fontFamily="heading"
-                fontSize={{ base: 'lg', md: 'xl' }}
+                fontSize={{ base: "lg", md: "xl" }}
                 color="sage.800"
                 fontStyle="italic"
                 fontWeight="300"
@@ -86,24 +83,24 @@ function OurStorySection() {
           </VStack>
 
           {/* Photo side — flat, no border-radius, no shadow, stacked offset layout */}
-          <Box position="relative" minH={{ base: '380px', md: '480px' }}>
+          <Box position="relative" minH={{ base: "380px", md: "480px" }}>
             {/* Primary photo — top-left, larger */}
             <Box
               position="absolute"
               top={0}
               left={0}
-              w={{ base: '70%', md: '68%' }}
+              w={{ base: "70%", md: "68%" }}
               overflow="hidden"
             >
               <Image
                 src={storyPhotos[0]}
                 alt="Romantic couple moment"
                 w="full"
-                h={{ base: '280px', md: '340px' }}
+                h={{ base: "280px", md: "340px" }}
                 objectFit="cover"
                 display="block"
                 transition="transform .5s ease"
-                _hover={{ transform: 'scale(1.03)' }}
+                _hover={{ transform: "scale(1.03)" }}
               />
             </Box>
 
@@ -112,7 +109,7 @@ function OurStorySection() {
               position="absolute"
               right={0}
               bottom={0}
-              w={{ base: '58%', md: '55%' }}
+              w={{ base: "58%", md: "55%" }}
               overflow="hidden"
               borderTop="3px solid white"
               borderLeft="3px solid white"
@@ -121,22 +118,22 @@ function OurStorySection() {
                 src={storyPhotos[1]}
                 alt="Couple portrait"
                 w="full"
-                h={{ base: '200px', md: '240px' }}
+                h={{ base: "200px", md: "240px" }}
                 objectFit="cover"
                 display="block"
                 transition="transform .5s ease"
-                _hover={{ transform: 'scale(1.03)' }}
+                _hover={{ transform: "scale(1.03)" }}
               />
             </Box>
 
             {/* Small gold accent line — bottom-left */}
             <Box
               position="absolute"
-              bottom={{ base: '16px', md: '20px' }}
+              bottom={{ base: "16px", md: "20px" }}
               left={0}
               w="32px"
               h="2px"
-              bg="gold.500"
+              bg="offWhite"
               opacity={0.5}
             />
           </Box>

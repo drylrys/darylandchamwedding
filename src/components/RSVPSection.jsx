@@ -34,7 +34,6 @@ function RSVPSection() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [lookupLoading, setLookupLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   // Step: 'name' = entering name, 'form' = full form visible
   const [step, setStep] = useState("name");
   const [allowedSeats, setAllowedSeats] = useState(1);
@@ -128,12 +127,26 @@ function RSVPSection() {
       });
 
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
+      if (!response.ok || result.ok !== true) {
         throw new Error(result.error || "Unable to submit your RSVP.");
       }
 
-      setSubmitted(true);
+      const isAttending = form.attending === "yes";
+      toast({
+        title: isAttending
+          ? "Your reservation is confirmed."
+          : "Response received.",
+        description: isAttending
+          ? "Thank you for confirming. We look forward to celebrating with you."
+          : "We have recorded that you cannot attend. Thank you for letting us know.",
+        status: isAttending ? "success" : "info",
+        duration: 8000,
+        isClosable: true,
+        position: "top"
+      });
       setForm(defaultForm);
+      setStep("name");
+      setAllowedSeats(1);
     } catch (err) {
       toast({
         title: "Something went wrong.",
@@ -155,13 +168,13 @@ function RSVPSection() {
       eyebrow="RSVP"
       title="Reserve Your Seat"
       description={`Kindly confirm your attendance by ${DEADLINE}.`}
-      bg="white"
+      bg="offWhite"
     >
       <VStack spacing={{ base: 8, md: 10 }} maxW="2xl" mx="auto" w="full">
         {/* Header */}
         <VStack spacing={3}>
           <HStack spacing={3} justify="center" align="center">
-            <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+            <Box w="10" h="px" bg="evergreen" opacity={0.6} />
             <Text
               fontFamily="heading"
               fontSize={{ base: "2xs", md: "xs" }}
@@ -171,7 +184,7 @@ function RSVPSection() {
             >
               ✦
             </Text>
-            <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+            <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           </HStack>
           <Text
             fontFamily="heading"
@@ -185,43 +198,7 @@ function RSVPSection() {
           <Box w="16" h="px" bg="sage.200" />
         </VStack>
 
-        {/* ── Success state ── */}
-        {submitted ? (
-          <VStack
-            spacing={4}
-            py={8}
-            textAlign="center"
-            borderTop="1px solid"
-            borderBottom="1px solid"
-            borderColor="sage.100"
-            w="full"
-          >
-            <Text fontSize="4xl">🎉</Text>
-            <Text
-              fontFamily="heading"
-              fontSize={{ base: "xl", md: "2xl" }}
-              color="sage.800"
-            >
-              Thank you for your RSVP!
-            </Text>
-            <Text color="sage.700" maxW="sm">
-              We have received your response and look forward to celebrating
-              with you on our special day.
-            </Text>
-            <Button
-              variant="outline"
-              colorScheme="sage"
-              size="sm"
-              onClick={() => {
-                setSubmitted(false);
-                setStep("name");
-                setForm(defaultForm);
-              }}
-            >
-              Submit another response
-            </Button>
-          </VStack>
-        ) : step === "name" ? (
+        {step === "name" ? (
           /* ── Step 1: Name lookup ── */
           <VStack spacing={5} w="full">
             <Text color="sage.700" textAlign="center" fontSize="sm" maxW="sm">
@@ -414,14 +391,13 @@ function RSVPSection() {
                   size="lg"
                 >
                   <option value="yes">✅ Yes, I will be there!</option>
-                  <option value="maybe">🤔 Maybe / Still confirming</option>
                   <option value="no">❌ Regretfully, I cannot attend</option>
                 </Select>
                 <FormErrorMessage>{errors.attending}</FormErrorMessage>
               </FormControl>
 
               {/* Guest count + Meal — only when attending */}
-              {(form.attending === "yes" || form.attending === "maybe") && (
+              {form.attending === "yes" && (
                 <VStack w="full" spacing={5}>
                   <HStack
                     w="full"
@@ -429,62 +405,63 @@ function RSVPSection() {
                     flexDir={{ base: "column", sm: "row" }}
                     align="flex-start"
                   >
-                    <FormControl>
-                      <FormLabel
-                        color="sage.600"
-                        fontWeight="normal"
-                        fontSize="xs"
-                        letterSpacing="0.12em"
-                        textTransform="uppercase"
-                      >
-                        Number of Guests
-                      </FormLabel>
-                      {allowedSeats === 1 ? (
-                        /* No plus-one — locked to 1 */
-                        <HStack
-                          px={0}
-                          py={2}
-                          borderBottom="1px solid"
-                          borderColor="sage.100"
-                          spacing={2}
+                    {allowedSeats > 0 && (
+                      <FormControl>
+                        <FormLabel
+                          color="sage.600"
+                          fontWeight="normal"
+                          fontSize="xs"
+                          letterSpacing="0.12em"
+                          textTransform="uppercase"
                         >
-                          <Text color="sage.800" fontSize="sm">
-                            1 guest (you)
-                          </Text>
-                          <Badge
-                            colorScheme="gray"
-                            borderRadius="full"
-                            fontSize="xs"
+                          Number of Guests
+                        </FormLabel>
+                        {allowedSeats === 1 ? (
+                          <HStack
+                            px={0}
+                            py={2}
+                            borderBottom="1px solid"
+                            borderColor="sage.100"
+                            spacing={2}
                           >
-                            No plus-one
-                          </Badge>
-                        </HStack>
-                      ) : (
-                        <Select
-                          name="guest_count"
-                          value={form.guest_count}
-                          onChange={handleChange}
-                          variant="flushed"
-                          borderColor="sage.200"
-                          _hover={{ borderColor: "sage.400" }}
-                          _focus={{
-                            borderColor: "sage.500",
-                            boxShadow: "none"
-                          }}
-                        >
-                          {Array.from(
-                            { length: allowedSeats },
-                            (_, i) => i + 1
-                          ).map((n) => (
-                            <option key={n} value={n}>
-                              {n === 1
-                                ? "1 guest (just me)"
-                                : `${n} guests (me + ${n - 1})`}
-                            </option>
-                          ))}
-                        </Select>
-                      )}
-                    </FormControl>
+                            <Text color="sage.800" fontSize="sm">
+                              1 guest (you)
+                            </Text>
+                            <Badge
+                              colorScheme="gray"
+                              borderRadius="full"
+                              fontSize="xs"
+                            >
+                              No plus-one
+                            </Badge>
+                          </HStack>
+                        ) : (
+                          <Select
+                            name="guest_count"
+                            value={form.guest_count}
+                            onChange={handleChange}
+                            variant="flushed"
+                            borderColor="sage.200"
+                            _hover={{ borderColor: "sage.400" }}
+                            _focus={{
+                              borderColor: "sage.500",
+                              boxShadow: "none"
+                            }}
+                          >
+                            {Array.from(
+                              { length: allowedSeats },
+                              (_, i) => i + 1
+                            ).map((n) => (
+                              <option key={n} value={n}>
+                                {n === 1
+                                  ? "1 guest (just me)"
+                                  : `${n} guests (me + ${n - 1})`}
+                              </option>
+                            ))}
+                          </Select>
+                        )}
+                      </FormControl>
+                    )}
                   </HStack>
 
                   {/* Guest names — only when there are allowed guests */}

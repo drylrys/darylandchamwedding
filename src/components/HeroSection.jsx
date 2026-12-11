@@ -18,7 +18,8 @@ function HeroSection() {
       minH={{ base: "calc(100vh - 72px)", md: "90vh" }}
       display="flex"
       alignItems="center"
-      bgGradient="linear(to-b, sage.50, white)"
+      bg="offWhite"
+      className="wedding-section wedding-section--off-white"
       pt={{ base: 10, md: 16 }}
       pb={{ base: 16, md: 24 }}
       position="relative"
@@ -46,6 +47,26 @@ function HeroSection() {
         filter: "blur(6px)"
       }}
     >
+      <Image
+        src="/images/5.JPG"
+        alt=""
+        aria-hidden="true"
+        position="absolute"
+        inset={0}
+        w="full"
+        h="full"
+        objectFit="cover"
+        objectPosition="center"
+        zIndex={0}
+        pointerEvents="none"
+      />
+      <Box
+        aria-hidden="true"
+        position="absolute"
+        inset={0}
+        bg="rgba(250, 249, 246, 0.84)"
+        zIndex={0}
+      />
       {/* Extra decorative ring top-left */}
       <Box
         position="absolute"
@@ -106,7 +127,7 @@ function HeroSection() {
         >
           <VStack spacing={3}>
             <HStack spacing={4} justify="center" align="center">
-              <Box w="16" h="px" bg="gold.500" opacity={0.6} />
+              <Box w="16" h="px" bg="evergreen" opacity={0.6} />
               {/* D&C monogram logo — replace src with your image */}
               <Image
                 src="/images/dc-logo.png"
@@ -116,7 +137,7 @@ function HeroSection() {
                 objectFit="contain"
                 flexShrink={0}
               />
-              <Box w="16" h="px" bg="gold.500" opacity={0.6} />
+              <Box w="16" h="px" bg="evergreen" opacity={0.6} />
             </HStack>
             <Text
               fontSize="xs"
@@ -132,8 +153,7 @@ function HeroSection() {
             fontSize={{ base: "4.2rem", sm: "5rem", md: "6.8rem", lg: "8rem" }}
             lineHeight="0.95"
             letterSpacing="0.015em"
-            bgGradient="linear(to-b, #1f2a1f, #3d563e)"
-            bgClip="text"
+            color="evergreen"
             position="relative"
             px={{ base: 1, md: 2 }}
             _after={{
@@ -144,7 +164,7 @@ function HeroSection() {
               bottom: { base: "-14px", md: "-16px" },
               w: { base: "100px", md: "140px" },
               h: "1px",
-              bgGradient: "linear(to-r, transparent, gold.500, transparent)",
+              bg: "sage.300",
               opacity: 0.8
             }}
           >
@@ -169,12 +189,7 @@ function HeroSection() {
             >
               Oasis Manila · Garden Wedding
             </Text>
-            <Box
-              w="10"
-              h="px"
-              bgGradient="linear(to-r, transparent, gold.500, transparent)"
-              mt={1}
-            />
+            <Box w="10" h="px" bg="sage.300" mt={1} />
           </VStack>
 
           <CountdownTimer />

@@ -92,11 +92,7 @@ function BlockTitle({ children }) {
       >
         {children}
       </Text>
-      <Box
-        w="16"
-        h="px"
-        bgGradient="linear(to-r, transparent, gold.500, transparent)"
-      />
+      <Box w="16" h="px" bg="sage.300" />
     </VStack>
   );
 }
@@ -146,7 +142,7 @@ function EntourageSection() {
       eyebrow="Entourage"
       title="Our Wedding Entourage"
       description="The people who will stand with us and share in the joy of our special day."
-      bg="white"
+      bg="evergreen"
     >
       <VStack
         spacing={{ base: 10, md: 14 }}
@@ -156,7 +152,7 @@ function EntourageSection() {
       >
         {/* Header ornament */}
         <HStack spacing={3} justify="center">
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="offWhite" opacity={0.8} />
           <Text
             fontFamily="heading"
             fontSize="xs"
@@ -165,7 +161,7 @@ function EntourageSection() {
           >
             ✦
           </Text>
-          <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+          <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
 
         <VStack spacing={6} w="full">
@@ -412,12 +408,7 @@ function EntourageSection() {
           >
             Flower Girls
           </Text>
-          <Box
-            w="12"
-            h="px"
-            bgGradient="linear(to-r, transparent, gold.500, transparent)"
-            mx="auto"
-          />
+          <Box w="12" h="px" bg="sage.300" mx="auto" />
           <NameList names={flowerGirls} />
         </VStack>
       </VStack>

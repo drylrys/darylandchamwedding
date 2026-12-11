@@ -44,12 +44,13 @@ function DressCodeSection() {
       eyebrow="Dress Code"
       title="Formal · Suit & Tie"
       description="An elegant palette inspired by sage green, black, and white."
+      bg="offWhite"
     >
       <VStack spacing={{ base: 12, md: 16 }} maxW="4xl" mx="auto" w="full">
         {/* ── Colour palette ── */}
         <VStack spacing={5}>
           <HStack spacing={3} justify="center">
-            <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+            <Box w="10" h="px" bg="evergreen" opacity={0.6} />
             <Text
               fontFamily="heading"
               fontSize="xs"
@@ -58,7 +59,7 @@ function DressCodeSection() {
             >
               ✦
             </Text>
-            <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+            <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           </HStack>
           <HStack spacing={8} justify="center" flexWrap="wrap">
             {palette.map(({ label, bg, border }) => (
@@ -95,11 +96,7 @@ function DressCodeSection() {
             >
               Attire Guide
             </Text>
-            <Box
-              w="16"
-              h="px"
-              bgGradient="linear(to-r, transparent, gold.500, transparent)"
-            />
+            <Box w="16" h="px" bg="sage.300" />
             <Text color="sage.600" fontSize="sm" maxW="sm" mt={1}>
               Please dress in refined formalwear that complements our romantic
               garden wedding palette.

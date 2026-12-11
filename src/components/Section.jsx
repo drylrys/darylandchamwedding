@@ -1,5 +1,5 @@
-import { Box, Container, Heading, Text, VStack } from '@chakra-ui/react';
-import { useEffect, useRef, useState } from 'react';
+import { Box, Container, Heading, Text, VStack } from "@chakra-ui/react";
+import { useEffect, useRef, useState } from "react";
 
 function Section({
   id,
@@ -7,8 +7,9 @@ function Section({
   title,
   description,
   children,
-  bg = 'transparent',
+  bg = "offWhite"
 }) {
+  const isEvergreen = bg === "evergreen";
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -25,7 +26,7 @@ function Section({
           observer.disconnect();
         }
       },
-      { threshold: 0.18 },
+      { threshold: 0.18 }
     );
 
     observer.observe(node);
@@ -39,6 +40,7 @@ function Section({
       as="section"
       py={{ base: 16, md: 24 }}
       bg={bg}
+      className={`wedding-section ${isEvergreen ? "wedding-section--evergreen" : "wedding-section--off-white"}`}
       ref={sectionRef}
     >
       <Container maxW="6xl" px={{ base: 5, md: 8 }}>
@@ -46,15 +48,15 @@ function Section({
           spacing={{ base: 8, md: 10 }}
           align="stretch"
           opacity={isVisible ? 1 : 0}
-          transform={isVisible ? 'translateY(0px)' : 'translateY(14px)'}
+          transform={isVisible ? "translateY(0px)" : "translateY(14px)"}
           transition="opacity .65s ease, transform .65s ease"
         >
           {(eyebrow || title || description) && (
             <VStack
-              align={{ base: 'flex-start', md: 'center' }}
+              align={{ base: "flex-start", md: "center" }}
               spacing={2}
               maxW="3xl"
-              mx={{ md: 'auto' }}
+              mx={{ md: "auto" }}
             >
               {eyebrow && (
                 <Text
@@ -69,8 +71,8 @@ function Section({
               )}
               {title && (
                 <Heading
-                  size={{ base: 'xl', md: '2xl' }}
-                  textAlign={{ base: 'left', md: 'center' }}
+                  size={{ base: "xl", md: "2xl" }}
+                  textAlign={{ base: "left", md: "center" }}
                   color="black"
                 >
                   {title}
@@ -79,7 +81,7 @@ function Section({
               {description && (
                 <Text
                   color="sage.800"
-                  textAlign={{ base: 'left', md: 'center' }}
+                  textAlign={{ base: "left", md: "center" }}
                 >
                   {description}
                 </Text>

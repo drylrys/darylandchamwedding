@@ -11,8 +11,7 @@ import {
 } from "@chakra-ui/react";
 import Section from "./Section";
 
-const venuePhoto =
-  "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80";
+const venuePhoto = "images/9.jpeg";
 
 function LocationSection() {
   return (
@@ -21,13 +20,13 @@ function LocationSection() {
       eyebrow="Location"
       title="Oasis Manila"
       description="A romantic garden wedding setting in Manila, Philippines"
-      bg="white"
+      bg="evergreen"
     >
       <VStack spacing={{ base: 12, md: 16 }} maxW="5xl" mx="auto" w="full">
         {/* ── Ornament + tagline ── */}
         <VStack spacing={3} textAlign="center">
           <HStack spacing={3} justify="center">
-            <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+            <Box w="10" h="px" bg="offWhite" opacity={0.8} />
             <Text
               fontFamily="heading"
               fontSize="xs"
@@ -36,7 +35,7 @@ function LocationSection() {
             >
               ✦
             </Text>
-            <Box w="10" h="px" bg="gold.500" opacity={0.6} />
+            <Box w="10" h="px" bg="offWhite" opacity={0.8} />
           </HStack>
           <Text color="sage.500" fontSize="sm" fontStyle="italic">
             A fresh and romantic setting surrounded by greenery, light, and
@@ -72,11 +71,7 @@ function LocationSection() {
               >
                 Oasis Manila
               </Text>
-              <Box
-                w="14"
-                h="px"
-                bgGradient="linear(to-r, gold.500, transparent)"
-              />
+              <Box w="14" h="px" bg="sage.300" />
             </VStack>
 
             {/* Time rows */}
@@ -202,7 +197,7 @@ function LocationSection() {
                 w="full"
                 px={5}
                 py={3}
-                bgGradient="linear(to-t, rgba(0,0,0,0.45), transparent)"
+                bg="rgba(52,76,61,0.55)"
               >
                 <Text
                   fontFamily="heading"

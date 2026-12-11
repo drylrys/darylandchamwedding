@@ -145,10 +145,11 @@ export async function POST(request) {
       );
     }
 
-    if (attending !== "no" && guestCount > guest.allowed_seats) {
+    const seatLimit = Math.max(1, guest.allowed_seats);
+    if (attending !== "no" && guestCount > seatLimit) {
       return NextResponse.json(
         {
-          error: `Your invitation is for up to ${guest.allowed_seats} guest(s).`
+          error: `Your invitation is for up to ${seatLimit} guest(s).`
         },
         { status: 400 }
       );
