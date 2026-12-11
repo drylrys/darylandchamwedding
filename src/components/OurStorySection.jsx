@@ -1,7 +1,7 @@
 import { Box, HStack, Image, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import Section from "./Section";
 
-const storyPhotos = ["/images/6.JPG", "/images/1.jpg"];
+const storyPhotos = ["/images/optimized/6.webp", "/images/optimized/1.webp"];
 
 function OurStorySection() {
   return (

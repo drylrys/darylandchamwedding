@@ -48,7 +48,7 @@ function HeroSection() {
       }}
     >
       <Image
-        src="/images/12.png"
+        src="/images/optimized/12-background.webp"
         alt=""
         aria-hidden="true"
         position="absolute"

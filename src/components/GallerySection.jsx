@@ -2,22 +2,23 @@ import { Box, Image, Text, VStack } from "@chakra-ui/react";
 import Section from "./Section";
 
 const photos = [
-  { src: "images/2.JPG", layout: "feature" },
-  { src: "images/3.JPG", layout: "portrait" },
-  { src: "images/15.JPG", layout: "standard" },
-  { src: "images/7.JPG", layout: "standard" },
-  { src: "images/10.JPG", layout: "wide" },
-  { src: "images/11.JPG", layout: "standard" },
-  { src: "images/1.jpg", layout: "standard" },
-  { src: "images/4.JPG", layout: "portrait" },
-  { src: "images/5.JPG", layout: "standard" },
-  { src: "images/6.JPG", layout: "wide" },
-  { src: "images/8.jpg", layout: "standard" },
-  { src: "images/16.JPG", layout: "feature" },
-  { src: "images/12.JPG", layout: "standard" },
-  { src: "images/12.png", layout: "wide" },
-  { src: "images/13.JPG", layout: "portrait" },
-  { src: "images/14.JPG", layout: "standard" }
+  { src: "images/optimized/2.webp", layout: "feature" },
+  { src: "images/optimized/3.webp", layout: "portrait" },
+  { src: "images/optimized/15.webp", layout: "standard" },
+  { src: "images/optimized/7.webp", layout: "standard" },
+  { src: "images/optimized/10.webp", layout: "wide" },
+  { src: "images/optimized/11.webp", layout: "standard" },
+  { src: "images/optimized/1.webp", layout: "standard" },
+  { src: "images/optimized/4.webp", layout: "portrait" },
+  { src: "images/optimized/5.webp", layout: "standard" },
+  { src: "images/optimized/6.webp", layout: "wide" },
+  { src: "images/optimized/8.webp", layout: "standard" },
+  { src: "images/optimized/16.webp", layout: "feature" },
+  { src: "images/optimized/12-photo.webp", layout: "standard" },
+  { src: "images/optimized/12-background.webp", layout: "wide" },
+  { src: "images/optimized/13.webp", layout: "portrait" },
+  { src: "images/optimized/14.webp", layout: "standard" },
+  { src: "images/optimized/17.webp", layout: "portrait" }
 ];
 
 function GallerySection() {
