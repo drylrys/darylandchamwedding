@@ -11,7 +11,7 @@ import {
 } from "@chakra-ui/react";
 import Section from "./Section";
 
-const venuePhoto = "images/9.jpeg";
+const venuePhoto = "images/oasis.jpeg";
 
 function LocationSection() {
   return (

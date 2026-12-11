@@ -12,15 +12,15 @@ import Section from "./Section";
 
 const memoryPhotos = [
   {
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    src: "images/7.JPG",
     alt: "Romantic pre-wedding portrait"
   },
   {
-    src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+    src: "images/16.JPG",
     alt: "Couple holding hands"
   },
   {
-    src: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80",
+    src: "images/17.JPG",
     alt: "Elegant couple photo"
   }
 ];

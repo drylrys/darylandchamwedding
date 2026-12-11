@@ -1,13 +1,23 @@
-import { Box, Image, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import { Box, Image, Text, VStack } from "@chakra-ui/react";
 import Section from "./Section";
 
 const photos = [
-  "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1525268771113-32d9e9021a97?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1465495976277-4387d4b0f0a6?auto=format&fit=crop&w=1200&q=80"
+  { src: "images/2.JPG", layout: "feature" },
+  { src: "images/3.JPG", layout: "portrait" },
+  { src: "images/15.JPG", layout: "standard" },
+  { src: "images/7.JPG", layout: "standard" },
+  { src: "images/10.JPG", layout: "wide" },
+  { src: "images/11.JPG", layout: "standard" },
+  { src: "images/1.jpg", layout: "standard" },
+  { src: "images/4.JPG", layout: "portrait" },
+  { src: "images/5.JPG", layout: "standard" },
+  { src: "images/6.JPG", layout: "wide" },
+  { src: "images/8.jpg", layout: "standard" },
+  { src: "images/16.JPG", layout: "feature" },
+  { src: "images/12.JPG", layout: "standard" },
+  { src: "images/12.png", layout: "wide" },
+  { src: "images/13.JPG", layout: "portrait" },
+  { src: "images/14.JPG", layout: "standard" }
 ];
 
 function GallerySection() {
@@ -33,56 +43,27 @@ function GallerySection() {
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
         </Box>
 
-        <SimpleGrid
-          columns={{ base: 2, md: 3 }}
-          spacing={{ base: 2, md: 3 }}
-          w="full"
-        >
-          {photos.map((src, index) => (
-            <Box
-              key={src}
-              overflow="hidden"
-              position="relative"
-              _hover={{
-                "& .gallery-img": { transform: "scale(1.06)" },
-                "& .gallery-overlay": { opacity: 1 }
-              }}
-            >
+        <Box className="gallery-grid" w="full">
+          {photos.map(({ src, layout }, index) => (
+            <Box key={src} className={`gallery-card gallery-card--${layout}`}>
               <Image
                 className="gallery-img"
-                src={src}
+                src={`/${src}`}
                 alt={`Daryl and Cham memory ${index + 1}`}
                 w="full"
-                h={{ base: "160px", md: "240px" }}
+                h="full"
                 objectFit="cover"
-                transition="transform .5s ease"
                 display="block"
+                loading="lazy"
               />
-              <Box
-                className="gallery-overlay"
-                position="absolute"
-                inset="0"
-                bg="rgba(52,76,61,0.55)"
-                opacity={0}
-                transition="opacity .35s ease"
-                display="flex"
-                alignItems="flex-end"
-                p={{ base: 3, md: 4 }}
-              >
-                <Text
-                  color="whiteAlpha.800"
-                  fontSize="xs"
-                  letterSpacing="0.18em"
-                  textTransform="uppercase"
-                  fontFamily="heading"
-                  fontWeight="300"
-                >
-                  Memory {index + 1}
+              <Box className="gallery-overlay">
+                <Text className="gallery-caption" aria-hidden="true">
+                  Memory <span>{String(index + 1).padStart(2, "0")}</span>
                 </Text>
               </Box>
             </Box>
           ))}
-        </SimpleGrid>
+        </Box>
       </VStack>
     </Section>
   );
