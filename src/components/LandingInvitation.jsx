@@ -39,6 +39,9 @@ function LandingInvitation() {
               className="letter-link"
               href="/invitation"
               tabIndex={isOpen ? 0 : -1}
+              onClick={() =>
+                window.sessionStorage.setItem("weddingMusicAutoplay", "true")
+              }
             >
               Open Invitation <span aria-hidden="true">↗</span>
             </Link>
