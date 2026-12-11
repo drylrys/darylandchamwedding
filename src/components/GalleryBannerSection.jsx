@@ -5,24 +5,24 @@ import {
   SimpleGrid,
   Text,
   VStack,
-  Link,
-} from '@chakra-ui/react';
-import { Link as RouterLink } from 'react-router-dom';
-import Section from './Section';
+  Link
+} from "@chakra-ui/react";
+import NextLink from "next/link";
+import Section from "./Section";
 
 const memoryPhotos = [
   {
-    src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Romantic pre-wedding portrait',
+    src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    alt: "Romantic pre-wedding portrait"
   },
   {
-    src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Couple holding hands',
+    src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+    alt: "Couple holding hands"
   },
   {
-    src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Elegant couple photo',
-  },
+    src: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80",
+    alt: "Elegant couple photo"
+  }
 ];
 
 function GalleryBannerSection() {
@@ -66,8 +66,8 @@ function GalleryBannerSection() {
               overflow="hidden"
               position="relative"
               _hover={{
-                '& .banner-img': { transform: 'scale(1.05)' },
-                '& .banner-overlay': { opacity: 1 },
+                "& .banner-img": { transform: "scale(1.05)" },
+                "& .banner-overlay": { opacity: 1 }
               }}
             >
               <Image
@@ -76,8 +76,8 @@ function GalleryBannerSection() {
                 alt={photo.alt}
                 w="full"
                 h={{
-                  base: '240px',
-                  md: index === 1 ? '380px' : '300px',
+                  base: "240px",
+                  md: index === 1 ? "380px" : "300px"
                 }}
                 objectFit="cover"
                 transition="transform .5s ease"
@@ -116,15 +116,15 @@ function GalleryBannerSection() {
             See more of our story in photos.
           </Text>
           <Link
-            as={RouterLink}
-            to="/gallery"
+            as={NextLink}
+            href="/gallery"
             color="sage.700"
             fontSize="sm"
             letterSpacing="0.14em"
             textTransform="uppercase"
             fontFamily="heading"
             fontWeight="300"
-            _hover={{ color: 'gold.500', textDecoration: 'none' }}
+            _hover={{ color: "gold.500", textDecoration: "none" }}
             transition="color .2s"
             display="inline-flex"
             alignItems="center"

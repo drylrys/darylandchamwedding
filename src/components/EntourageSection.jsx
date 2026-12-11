@@ -3,56 +3,68 @@ import Section from "./Section";
 
 /* ─── DATA ─────────────────────────────────────────────────────────────── */
 const parents = {
-  grooms: ["[Parent Name]", "[Parent Name]"],
-  bride: ["[Parent Name]", "[Parent Name]"]
+  grooms: ["Emerito Reyes", "Nympha Reyes"],
+  bride: ["Albert Santos", "Magdalena Santos"]
 };
 
 const principalSponsors = {
-  ninongs: ["[Ninong Name]", "[Ninong Name]", "[Ninong Name]", "[Ninong Name]"],
-  ninangs: ["[Ninang Name]", "[Ninang Name]", "[Ninang Name]", "[Ninang Name]"]
+  ninongs: [
+    "Mr.Mike Santos",
+    "Mr.Anthro Delos Santos",
+    "Mr.Ryan Tito Eres",
+    "Mr.Jonas Bernales"
+  ],
+  ninangs: [
+    "Mrs.Myrna Santos",
+    "Mrs.Rubelin Albesa",
+    "Mrs.Monica Eres",
+    "Mrs.Janice Bernales"
+  ]
 };
 
-const bestMan = "[Best Man Name]";
-const maidOfHonor = "[Maid of Honor Name]";
+const bestMan = "Neil Reyes";
+const maidsOfHonor = ["Czarina Allen Santos", "Cronica Allen Santos"];
 
 const secondarySponsors = [
   {
     label: "Candle",
     tagline: "To light our path",
-    names: ["[Candle Sponsor 1]", "[Candle Sponsor 2]"]
+    names: ["Kent Mascariñas", "Shaila Denise Dela Cruz"]
   },
   {
     label: "Veil",
     tagline: "To clothe us as one",
-    names: ["[Veil Sponsor 1]", "[Veil Sponsor 2]"]
+    names: ["John Christopher Bermillo", "Shane Gilzy Dela Cruz"]
   },
   {
     label: "Cord",
     tagline: "To bind us together",
-    names: ["[Cord Sponsor 1]", "[Cord Sponsor 2]"]
+    names: ["Ryan Christian Del Rosario", "Michaella Joy Santos"]
   }
 ];
 
 const groomsmen = [
-  "[Groomsman Name]",
-  "[Groomsman Name]",
-  "[Groomsman Name]",
-  "[Groomsman Name]"
+  "Harold Castro",
+  "Gilbert Masangcay",
+  "John Christopher Bermillo",
+  "Kent Mascariñas",
+  "Ryan Christian Del Rosario"
 ];
 const bridesmaids = [
-  "[Bridesmaid Name]",
-  "[Bridesmaid Name]",
-  "[Bridesmaid Name]",
-  "[Bridesmaid Name]"
+  "Shaila Denise Dela Cruz",
+  "Shane Gilzy Dela Cruz",
+  "Michaella Joy Santos",
+  "Norlene Dignaran",
+  "Katrina De Castro"
 ];
 
 const bearers = [
-  { label: "Ring Bearer", name: "[Ring Bearer Name]" },
+  { label: "Ring Bearer", name: "Marc Clarence Santos" },
   { label: "Bible Bearer", name: "[Bible Bearer Name]" },
-  { label: "Coin Bearer", name: "[Coin Bearer Name]" }
+  { label: "Coin Bearer", name: "Scie-Amos RJ Cyrus Jacinto" }
 ];
 
-const flowerGirls = ["[Flower Girl Name]", "[Flower Girl Name]"];
+const flowerGirls = ["Samantha Rhian Eres", "Rodiyah Paguinto"];
 
 /* ─── HELPERS ───────────────────────────────────────────────────────────── */
 
@@ -274,17 +286,10 @@ function EntourageSection() {
                 fontWeight="300"
                 letterSpacing="0.06em"
               >
-                Maid of Honor
+                Maids of Honor
               </Text>
               <Box w="10" h="px" bg="sage.200" mx="auto" />
-              <Text
-                color="sage.700"
-                fontSize={{ base: "sm", md: "md" }}
-                fontFamily="heading"
-                fontWeight="300"
-              >
-                {maidOfHonor}
-              </Text>
+              <NameList names={maidsOfHonor} />
             </VStack>
           </SimpleGrid>
         </VStack>

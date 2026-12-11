@@ -109,7 +109,7 @@ function HeroSection() {
               <Box w="16" h="px" bg="gold.500" opacity={0.6} />
               {/* D&C monogram logo — replace src with your image */}
               <Image
-                src="images/dc-logo.png"
+                src="/images/dc-logo.png"
                 alt="D&C monogram"
                 w={{ base: "52px", md: "62px" }}
                 h={{ base: "52px", md: "62px" }}

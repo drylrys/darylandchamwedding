@@ -68,21 +68,21 @@ function TimeBlock({ value, label, withDivider = false }) {
 
 function CountdownTimer() {
   const targetDate = useMemo(() => new Date("2027-03-07T15:00:00+08:00"), []);
-  const [timeLeft, setTimeLeft] = useState(() => getTimeRemaining(targetDate));
+  const [timeLeft, setTimeLeft] = useState(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setTimeLeft(getTimeRemaining(targetDate));
-    }, 1000);
+    const updateTimeLeft = () => setTimeLeft(getTimeRemaining(targetDate));
+    updateTimeLeft();
+    const interval = setInterval(updateTimeLeft, 1000);
 
     return () => clearInterval(interval);
   }, [targetDate]);
 
   const blocks = [
-    { value: timeLeft.days, label: "Days" },
-    { value: timeLeft.hours, label: "Hours" },
-    { value: timeLeft.minutes, label: "Minutes" },
-    { value: timeLeft.seconds, label: "Seconds" }
+    { value: timeLeft?.days ?? "--", label: "Days" },
+    { value: timeLeft?.hours ?? "--", label: "Hours" },
+    { value: timeLeft?.minutes ?? "--", label: "Minutes" },
+    { value: timeLeft?.seconds ?? "--", label: "Seconds" }
   ];
 
   return (
@@ -96,7 +96,9 @@ function CountdownTimer() {
           color="sage.700"
           fontWeight="semibold"
         >
-          {timeLeft.isAfterWedding ? "Since We Said I Do" : "Countdown to I Do"}
+          {timeLeft?.isAfterWedding
+            ? "Since We Said I Do"
+            : "Countdown to I Do"}
         </Text>
         <Box w={{ base: "10", md: "14" }} h="1px" bg="gold.500" opacity={0.7} />
       </HStack>

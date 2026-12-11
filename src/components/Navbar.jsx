@@ -9,7 +9,8 @@ import {
   Text
 } from "@chakra-ui/react";
 import { useEffect, useMemo, useState } from "react";
-import { Link as RouterLink, useLocation } from "react-router-dom";
+import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 
 const navItems = [
   { label: "Home", href: "#home", type: "section" },
@@ -22,8 +23,8 @@ const navItems = [
 ];
 
 function Navbar() {
-  const location = useLocation();
-  const isInvitationPage = location.pathname === "/invitation";
+  const pathname = usePathname();
+  const isInvitationPage = pathname === "/invitation";
   const sectionIds = useMemo(
     () =>
       navItems
@@ -37,7 +38,7 @@ function Navbar() {
 
   useEffect(() => {
     if (!isInvitationPage) {
-      setActiveSection(location.pathname === "/gallery" ? "gallery" : "");
+      setActiveSection(pathname === "/gallery" ? "gallery" : "");
       return undefined;
     }
 
@@ -78,7 +79,7 @@ function Navbar() {
       window.removeEventListener("scroll", updateActiveSection);
       window.removeEventListener("resize", updateActiveSection);
     };
-  }, [isInvitationPage, location.pathname, sectionIds]);
+  }, [isInvitationPage, pathname, sectionIds]);
 
   const getItemHref = (item) => {
     if (item.type === "route") {
@@ -94,7 +95,7 @@ function Navbar() {
 
   const isItemActive = (item) => {
     if (item.type === "route") {
-      return location.pathname === item.href;
+      return pathname === item.href;
     }
 
     return isInvitationPage && activeSection === item.href.slice(1);
@@ -115,7 +116,7 @@ function Navbar() {
         <Flex h="72px" align="center" justify="space-between" gap={4}>
           <HStack spacing={2} align="center">
             <Image
-              src="images/dc-logo.png"
+              src="/images/dc-logo.png"
               alt="D&C monogram"
               w={{ base: "52px", md: "62px" }}
               h={{ base: "52px", md: "62px" }}
@@ -139,9 +140,8 @@ function Navbar() {
             {navItems.map((item) => (
               <Link
                 key={item.label}
-                as={item.type === "route" ? RouterLink : undefined}
-                to={item.type === "route" ? item.href : undefined}
-                href={item.type === "section" ? getItemHref(item) : undefined}
+                as={item.type === "route" ? NextLink : undefined}
+                href={getItemHref(item)}
                 position="relative"
                 fontSize="sm"
                 color={isItemActive(item) ? "sage.800" : "black"}
@@ -167,8 +167,8 @@ function Navbar() {
               </Link>
             ))}
             <Button
-              as={RouterLink}
-              to="/invitation#rsvp"
+              as={NextLink}
+              href="/invitation#rsvp"
               size="sm"
               colorScheme="sage"
               variant="solid"
@@ -177,8 +177,8 @@ function Navbar() {
             </Button>
           </HStack>
           <Button
-            as={RouterLink}
-            to="/invitation#rsvp"
+            as={NextLink}
+            href="/invitation#rsvp"
             size="sm"
             colorScheme="sage"
             display={{ base: "inline-flex", md: "none" }}

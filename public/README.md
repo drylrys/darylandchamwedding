@@ -1,6 +1,6 @@
 # Public Assets
 
-Place static files here. They are served from the root `/` URL by Vite.
+Place static files here. They are served from the root `/` URL by Next.js.
 
 ## Images used in the site
 

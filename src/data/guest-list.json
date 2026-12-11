@@ -1,0 +1,22 @@
+[
+    {
+        "full_name": "Juan dela Cruz",
+        "allowed_seats": 2
+    },
+    {
+        "full_name": "Maria Santos",
+        "allowed_seats": 2
+    },
+    {
+        "full_name": "Jose Reyes",
+        "allowed_seats": 3
+    },
+    {
+        "full_name": "Ana Garcia",
+        "allowed_seats": 0
+    },
+    {
+        "full_name": "Daryl Reyes",
+        "allowed_seats": 3
+    }
+]

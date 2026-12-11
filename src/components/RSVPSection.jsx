@@ -14,36 +14,9 @@ import {
   useToast
 } from "@chakra-ui/react";
 import { useState } from "react";
-import { supabase } from "../lib/supabase";
 import Section from "./Section";
 
 const DEADLINE = "February 10, 2027";
-
-// ─── Guest allowlist ────────────────────────────────────────────────────────
-// Key: normalized lowercase name (or part of name for flexible matching)
-// Value: max seats allowed (1 = no plus-one, 2 = +1, 3 = +2, etc.)
-const GUEST_ALLOWLIST = {
-  // Examples — replace with real guest names before going live
-  "juan dela cruz": 2,
-  "maria santos": 2,
-  "jose reyes": 3,
-  "ana garcia": 0,
-  "daryl reyes": 3
-  // Add more guests here...
-};
-
-// Returns allowed seat count for a name, or 1 if not found (no plus-one)
-function getAllowedSeats(name) {
-  const normalized = name.trim().toLowerCase();
-  // Exact match first
-  if (GUEST_ALLOWLIST[normalized] !== undefined)
-    return GUEST_ALLOWLIST[normalized];
-  // Partial match — check if any key is contained in the typed name
-  for (const [key, seats] of Object.entries(GUEST_ALLOWLIST)) {
-    if (normalized.includes(key) || key.includes(normalized)) return seats;
-  }
-  return 1; // default: seat for 1 only
-}
 
 const defaultForm = {
   full_name: "",
@@ -60,6 +33,7 @@ function RSVPSection() {
   const [form, setForm] = useState(defaultForm);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [lookupLoading, setLookupLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   // Step: 'name' = entering name, 'form' = full form visible
   const [step, setStep] = useState("name");
@@ -67,16 +41,38 @@ function RSVPSection() {
   const toast = useToast();
 
   // Step 1 — look up the name
-  const handleNameLookup = () => {
+  const handleNameLookup = async () => {
     if (!form.full_name.trim()) {
       setErrors({ full_name: "Please enter your full name." });
       return;
     }
-    const seats = getAllowedSeats(form.full_name);
-    setAllowedSeats(seats);
-    setForm((prev) => ({ ...prev, guest_count: "1" }));
+
     setErrors({});
-    setStep("form");
+    setLookupLoading(true);
+    try {
+      const response = await fetch(
+        `/api/rsvp?name=${encodeURIComponent(form.full_name.trim())}`,
+        { cache: "no-store" }
+      );
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to check your reservation.");
+      }
+
+      setAllowedSeats(result.allowed_seats);
+      setForm((previous) => ({
+        ...previous,
+        full_name: result.full_name,
+        guest_count: "1"
+      }));
+      setStep("form");
+    } catch (error) {
+      setErrors({
+        full_name: error?.message || "Unable to check your reservation."
+      });
+    } finally {
+      setLookupLoading(false);
+    }
   };
 
   const validate = () => {
@@ -113,8 +109,10 @@ function RSVPSection() {
 
     setLoading(true);
     try {
-      const { error } = await supabase.from("rsvp_responses").insert([
-        {
+      const response = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           full_name: form.full_name.trim(),
           email: form.email.trim() || null,
           phone: form.phone.trim() || null,
@@ -123,13 +121,16 @@ function RSVPSection() {
           meal_choice: form.meal_choice || null,
           guest_names:
             form.guest_names.filter((name) => name.trim()).length > 0
-              ? form.guest_names
+              ? form.guest_names.filter((name) => name.trim())
               : null,
           message: form.message.trim() || null
-        }
-      ]);
+        })
+      });
 
-      if (error) throw error;
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to submit your RSVP.");
+      }
 
       setSubmitted(true);
       setForm(defaultForm);
@@ -242,6 +243,7 @@ function RSVPSection() {
                 name="full_name"
                 value={form.full_name}
                 onChange={handleChange}
+                isDisabled={lookupLoading}
                 placeholder="e.g. Juan dela Cruz"
                 variant="flushed"
                 borderColor="sage.200"
@@ -260,6 +262,8 @@ function RSVPSection() {
               colorScheme="sage"
               size="lg"
               w="full"
+              isLoading={lookupLoading}
+              loadingText="Checking reservation"
               onClick={handleNameLookup}
               _hover={{ transform: "translateY(-1px)", boxShadow: "md" }}
             >
