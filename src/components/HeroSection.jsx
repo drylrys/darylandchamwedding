@@ -48,7 +48,7 @@ function HeroSection() {
       }}
     >
       <Image
-        src="/images/5.JPG"
+        src="/images/12.png"
         alt=""
         aria-hidden="true"
         position="absolute"
