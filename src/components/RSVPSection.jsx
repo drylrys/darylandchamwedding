@@ -7,7 +7,12 @@ import {
   FormLabel,
   HStack,
   Input,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalOverlay,
   Select,
+  Spinner,
   Text,
   Textarea,
   VStack,
@@ -37,6 +42,7 @@ function RSVPSection() {
   // Step: 'name' = entering name, 'form' = full form visible
   const [step, setStep] = useState("name");
   const [allowedSeats, setAllowedSeats] = useState(1);
+  const [isCommingOnly, setIsCommingOnly] = useState(false);
   const toast = useToast();
 
   // Step 1 — look up the name
@@ -59,6 +65,7 @@ function RSVPSection() {
       }
 
       setAllowedSeats(result.allowed_seats);
+      setIsCommingOnly(Boolean(result.is_comming_only));
       setForm((previous) => ({
         ...previous,
         full_name: result.full_name,
@@ -78,7 +85,8 @@ function RSVPSection() {
     const e = {};
     if (!form.full_name.trim()) e.full_name = "Please enter your full name.";
     if (!form.attending) e.attending = "Please select your attendance.";
-    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+    if (!form.email.trim()) e.email = "Please enter your email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       e.email = "Please enter a valid email address.";
     return e;
   };
@@ -113,7 +121,7 @@ function RSVPSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           full_name: form.full_name.trim(),
-          email: form.email.trim() || null,
+          email: form.email.trim(),
           phone: form.phone.trim() || null,
           attending: form.attending,
           guest_count: parseInt(form.guest_count, 10),
@@ -136,9 +144,11 @@ function RSVPSection() {
         title: isAttending
           ? "Your reservation is confirmed."
           : "Response received.",
-        description: isAttending
-          ? "Thank you for confirming. We look forward to celebrating with you."
-          : "We have recorded that you cannot attend. Thank you for letting us know.",
+        description: result.emailSent
+          ? isAttending
+            ? "Thank you for confirming. We look forward to celebrating with you. A confirmation email is on its way."
+            : "We have recorded your response and sent a confirmation email."
+          : "Your RSVP was saved, but we couldn't send a confirmation email. Please contact us if you need confirmation.",
         status: isAttending ? "success" : "info",
         duration: 8000,
         isClosable: true,
@@ -163,6 +173,7 @@ function RSVPSection() {
   };
 
   return (
+    <>
     <Section
       id="rsvp"
       eyebrow="RSVP"
@@ -315,7 +326,7 @@ function RSVPSection() {
                 flexDir={{ base: "column", sm: "row" }}
                 align="flex-start"
               >
-                <FormControl isInvalid={!!errors.email}>
+                <FormControl isRequired isInvalid={!!errors.email}>
                   <FormLabel
                     color="sage.600"
                     fontWeight="normal"
@@ -323,14 +334,14 @@ function RSVPSection() {
                     letterSpacing="0.12em"
                     textTransform="uppercase"
                   >
-                    Email{" "}
-                    <Text as="span" color="sage.400">
-                      (optional)
-                    </Text>
+                    Email
                   </FormLabel>
                   <Input
                     name="email"
                     type="email"
+                    autoComplete="email"
+                    maxLength={254}
+                    isRequired
                     value={form.email}
                     onChange={handleChange}
                     placeholder="you@email.com"
@@ -391,7 +402,9 @@ function RSVPSection() {
                   size="lg"
                 >
                   <option value="yes">✅ Yes, I will be there!</option>
-                  <option value="no">❌ Regretfully, I cannot attend</option>
+                  {!isCommingOnly && (
+                    <option value="no">❌ Regretfully, I cannot attend</option>
+                  )}
                 </Select>
                 <FormErrorMessage>{errors.attending}</FormErrorMessage>
               </FormControl>
@@ -578,6 +591,38 @@ function RSVPSection() {
         )}
       </VStack>
     </Section>
+    <Modal
+      isOpen={loading}
+      onClose={() => {}}
+      isCentered
+      closeOnEsc={false}
+      closeOnOverlayClick={false}
+      motionPreset="fade"
+    >
+      <ModalOverlay bg="blackAlpha.500" backdropFilter="blur(3px)" />
+      <ModalContent
+        mx={4}
+        maxW="sm"
+        borderRadius="2xl"
+        bg="offWhite"
+        boxShadow="2xl"
+      >
+        <ModalBody py={10}>
+          <VStack spacing={5} textAlign="center">
+            <Spinner size="xl" color="sage.500" thickness="3px" />
+            <VStack spacing={2}>
+              <Text color="sage.800" fontFamily="heading" fontSize="xl">
+                Sending your RSVP
+              </Text>
+              <Text color="sage.600" fontSize="sm">
+                Please wait while we save your response and send your email.
+              </Text>
+            </VStack>
+          </VStack>
+        </ModalBody>
+      </ModalContent>
+    </Modal>
+    </>
   );
 }
 

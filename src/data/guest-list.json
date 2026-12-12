@@ -1,22 +1,27 @@
 [
     {
         "full_name": "Juan dela Cruz",
-        "allowed_seats": 2
+        "allowed_seats": 2,
+        "is_comming_only": false
     },
     {
         "full_name": "Maria Santos",
-        "allowed_seats": 2
+        "allowed_seats": 2,
+        "is_comming_only": false
     },
     {
         "full_name": "Jose Reyes",
-        "allowed_seats": 3
+        "allowed_seats": 3,
+        "is_comming_only": false
     },
     {
         "full_name": "Ana Garcia",
-        "allowed_seats": 0
+        "allowed_seats": 0,
+        "is_comming_only": false
     },
     {
         "full_name": "Daryl Reyes",
-        "allowed_seats": 3
+        "allowed_seats": 3,
+        "is_comming_only": true
     }
 ]

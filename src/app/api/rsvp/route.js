@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import connectToDatabase from "@/lib/mongodb";
 import normalizeGuestName from "@/lib/normalizeGuestName";
 import Guest from "@/models/Guest";
@@ -20,7 +22,7 @@ export async function GET(request) {
     const guest = await Guest.findOne({
       normalized_name: normalizeGuestName(name)
     })
-      .select("full_name allowed_seats rsvp_id")
+      .select("full_name allowed_seats is_comming_only rsvp_id")
       .lean();
 
     if (!guest) {
@@ -46,7 +48,8 @@ export async function GET(request) {
     return NextResponse.json({
       ok: true,
       full_name: guest.full_name,
-      allowed_seats: guest.allowed_seats
+      allowed_seats: guest.allowed_seats,
+      is_comming_only: guest.is_comming_only
     });
   } catch (error) {
     console.error("Guest lookup failed:", error);
@@ -98,7 +101,13 @@ export async function POST(request) {
       { status: 400 }
     );
   }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!email || email.length > 254) {
+    return NextResponse.json(
+      { error: "Please provide your email address." },
+      { status: 400 }
+    );
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json(
       { error: "Please provide a valid email address." },
       { status: 400 }
@@ -145,6 +154,13 @@ export async function POST(request) {
       );
     }
 
+    if (guest.is_comming_only && attending === "no") {
+      return NextResponse.json(
+        { error: "This invitation requires an attending response." },
+        { status: 400 }
+      );
+    }
+
     const seatLimit = Math.max(1, guest.allowed_seats);
     if (attending !== "no" && guestCount > seatLimit) {
       return NextResponse.json(
@@ -184,12 +200,16 @@ export async function POST(request) {
       console.error("RSVP saved, but guest registry update failed:", error);
     }
 
+    let emailSent = false;
     try {
-      await sendNotification(rsvp);
+      emailSent = await sendRsvpEmails(rsvp);
     } catch (error) {
-      console.error("RSVP saved, but notification delivery failed:", error);
+      console.error("RSVP saved, but email delivery failed:", error);
     }
-    return NextResponse.json({ ok: true, id: rsvp.id }, { status: 201 });
+    return NextResponse.json(
+      { ok: true, id: rsvp.id, emailSent },
+      { status: 201 }
+    );
   } catch (error) {
     if (error?.code === 11000) {
       return NextResponse.json(
@@ -208,9 +228,47 @@ export async function POST(request) {
   }
 }
 
-async function sendNotification(rsvp) {
+async function sendResendEmail({
+  apiKey,
+  from,
+  to,
+  subject,
+  html,
+  text,
+  key,
+  attachments
+}) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": key
+    },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      subject,
+      html,
+      text,
+      ...(attachments ? { attachments } : {})
+    })
+  });
+
+  if (!response.ok) {
+    const details = (await response.text()).slice(0, 500);
+    throw new Error(`Resend returned ${response.status}: ${details}`);
+  }
+}
+
+async function sendRsvpEmails(rsvp) {
   const { RESEND_API_KEY, COUPLE_EMAIL, FROM_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !COUPLE_EMAIL || !FROM_EMAIL) return;
+  if (!RESEND_API_KEY || !FROM_EMAIL) {
+    console.error(
+      "RSVP saved, but Resend is not configured. Set RESEND_API_KEY and FROM_EMAIL."
+    );
+    return false;
+  }
 
   const escapeHtml = (value) =>
     String(value ?? "—").replace(
@@ -229,46 +287,119 @@ async function sendNotification(rsvp) {
     no: "Not attending",
     maybe: "Maybe"
   }[rsvp.attending];
-  const submittedAt = rsvp.createdAt.toLocaleString("en-PH", {
-    timeZone: "Asia/Manila",
-    dateStyle: "long",
-    timeStyle: "short"
-  });
-  const rows = [
-    ["Name", rsvp.full_name],
-    ["Email", rsvp.email],
-    ["Phone", rsvp.phone],
-    ["Attending", attendingLabel],
-    ["Guests", rsvp.guest_count],
-    ["Meal", rsvp.meal_choice],
-    ["Guest names", rsvp.guest_names?.join(", ")],
-    ["Message", rsvp.message],
-    ["Submitted", submittedAt]
+  const sender = FROM_EMAIL.includes("<")
+    ? FROM_EMAIL
+    : `Daryl & Cham <${FROM_EMAIL}>`;
+  const rsvpId = rsvp._id.toString();
+  const safeGuestName = rsvp.full_name.replace(/[\r\n]+/g, " ");
+  const guestNames = (rsvp.guest_names || []).filter(Boolean);
+  const guestDetails =
+    rsvp.attending === "yes"
+      ? `<p><strong>Party size:</strong> ${rsvp.guest_count}</p>${
+          guestNames.length
+            ? `<p><strong>Additional guests:</strong> ${guestNames
+                .map(escapeHtml)
+                .join(", ")}</p>`
+            : ""
+        }`
+      : "";
+  const guestMessage = {
+    yes: "Your place is confirmed. We look forward to celebrating with you.",
+    no: "We have noted that you are unable to attend. Thank you for letting us know.",
+    maybe: "We have received your response and noted that your plans are not yet certain."
+  }[rsvp.attending];
+  const confirmationSubject =
+    rsvp.attending === "yes"
+      ? "Your wedding RSVP is confirmed"
+      : "We received your wedding RSVP";
+  const confirmationImageCid = "rsvp-email-confirm";
+  const confirmationImage =
+    rsvp.attending === "yes"
+      ? await readFile(
+          join(process.cwd(), "public", "images", "rsvp-email-confirm.png")
+        )
+      : null;
+  const confirmationImageHtml = confirmationImage
+    ? `<img src="cid:${confirmationImageCid}" alt="RSVP confirmed — thank you for joining Daryl and Cham" width="600" style="display:block;width:100%;max-width:600px;height:auto;margin:0 auto 24px;border:0" />`
+    : "";
+  const confirmationHtml = `<div style="font-family:Arial,sans-serif;color:#344c3d;max-width:600px;margin:32px auto;padding:32px;background:#fffdf7;border-top:3px solid #b89b5e">${confirmationImageHtml}<p style="color:#527a3e;text-transform:uppercase;letter-spacing:.16em">Daryl &amp; Cham · Wedding RSVP</p><h1 style="font-family:Georgia,serif;font-weight:normal">Thank you, ${escapeHtml(rsvp.full_name)}.</h1><p>${escapeHtml(guestMessage)}</p><p><strong>Your response:</strong> ${attendingLabel}</p>${guestDetails}<p style="margin-top:28px">March 7, 2027<br />Oasis Manila</p></div>`;
+  const confirmationText = [
+    `Thank you, ${rsvp.full_name}.`,
+    guestMessage,
+    `Your response: ${attendingLabel}.`,
+    rsvp.attending === "yes" ? `Party size: ${rsvp.guest_count}.` : "",
+    guestNames.length ? `Additional guests: ${guestNames.join(", ")}.` : "",
+    "March 7, 2027 · Oasis Manila"
   ]
-    .map(
-      ([label, value]) =>
-        `<tr><td>${escapeHtml(label)}</td><td>${escapeHtml(value)}</td></tr>`
-    )
-    .join("");
+    .filter(Boolean)
+    .join("\n\n");
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${RESEND_API_KEY}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      from: `Wedding RSVP <${FROM_EMAIL}>`,
-      to: [COUPLE_EMAIL],
-      subject: `New RSVP from ${rsvp.full_name} - ${attendingLabel}`,
-      html: `<div style="font-family:Georgia,serif;color:#2b4220;max-width:560px;margin:40px auto;padding:32px;border-top:3px solid #b89b5e"><p style="color:#b89b5e;text-transform:uppercase;letter-spacing:.18em">Wedding RSVP</p><h2>New Response Received</h2><table style="width:100%;border-collapse:collapse">${rows}</table><p style="text-align:center;color:#85a872">Daryl &amp; Cham · March 7, 2027 · Oasis Manila</p></div>`
+  const emailTasks = [
+    sendResendEmail({
+      apiKey: RESEND_API_KEY,
+      from: sender,
+      to: rsvp.email,
+      subject: confirmationSubject,
+      html: confirmationHtml,
+      text: confirmationText,
+      key: `rsvp-confirmation-${rsvpId}`,
+      ...(confirmationImage
+        ? {
+            attachments: [
+              {
+                filename: "rsvp-email-confirm.png",
+                content: confirmationImage.toString("base64"),
+                content_type: "image/png",
+                content_id: confirmationImageCid
+              }
+            ]
+          }
+        : {})
     })
-  });
+  ];
 
-  if (!response.ok) {
-    console.error(
-      "RSVP saved, but Resend notification failed:",
-      await response.text()
+  if (COUPLE_EMAIL) {
+    const submittedAt = rsvp.createdAt.toLocaleString("en-PH", {
+      timeZone: "Asia/Manila",
+      dateStyle: "long",
+      timeStyle: "short"
+    });
+    const rows = [
+      ["Name", rsvp.full_name],
+      ["Email", rsvp.email],
+      ["Phone", rsvp.phone],
+      ["Attending", attendingLabel],
+      ["Guests", rsvp.guest_count],
+      ["Meal", rsvp.meal_choice],
+      ["Guest names", guestNames.join(", ")],
+      ["Message", rsvp.message],
+      ["Submitted", submittedAt]
+    ]
+      .map(
+        ([label, value]) =>
+          `<tr><td style="padding:8px;border-bottom:1px solid #e3e9de">${escapeHtml(label)}</td><td style="padding:8px;border-bottom:1px solid #e3e9de">${escapeHtml(value)}</td></tr>`
+      )
+      .join("");
+
+    emailTasks.push(
+      sendResendEmail({
+        apiKey: RESEND_API_KEY,
+        from: sender,
+        to: COUPLE_EMAIL,
+        subject: `New RSVP from ${safeGuestName} - ${attendingLabel}`,
+        html: `<div style="font-family:Arial,sans-serif;color:#344c3d;max-width:600px;margin:32px auto;padding:32px;border-top:3px solid #b89b5e"><p style="color:#527a3e;text-transform:uppercase;letter-spacing:.16em">Wedding RSVP</p><h1 style="font-family:Georgia,serif;font-weight:normal">New response received</h1><table style="width:100%;border-collapse:collapse">${rows}</table><p style="text-align:center;color:#85a872">Daryl &amp; Cham · March 7, 2027 · Oasis Manila</p></div>`,
+        text: `${rsvp.full_name} · ${attendingLabel}\nEmail: ${rsvp.email}\nPhone: ${rsvp.phone || "—"}\nParty size: ${rsvp.guest_count}\nMeal: ${rsvp.meal_choice || "—"}\nAdditional guests: ${guestNames.join(", ") || "—"}\nMessage: ${rsvp.message || "—"}\nSubmitted: ${submittedAt}`,
+        key: `rsvp-admin-notification-${rsvpId}`
+      })
     );
   }
+
+  const results = await Promise.allSettled(emailTasks);
+  results.forEach((result) => {
+    if (result.status === "rejected") {
+      console.error("RSVP saved, but a Resend email failed:", result.reason);
+    }
+  });
+
+  return results[0].status === "fulfilled";
 }
