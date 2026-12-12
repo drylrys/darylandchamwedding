@@ -199,7 +199,6 @@ function Navbar() {
               aria-expanded={mobileMenuOpen}
               icon={<HamburgerIcon />}
               variant="ghost"
-              color="sage.800"
               onClick={() => setMobileMenuOpen((open) => !open)}
             />
           </HStack>
