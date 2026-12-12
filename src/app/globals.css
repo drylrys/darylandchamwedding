@@ -782,6 +782,10 @@ body {
     margin-top: 0;
   }
 
+  .envelope-address {
+    bottom: 2%;
+  }
+
   .invitation-letter {
     height: 276px;
     padding: 16px 12px 12px;
