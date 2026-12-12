@@ -1,4 +1,5 @@
 import Providers from "./providers";
+import MusicPlayer from "../components/MusicPlayer";
 import "./globals.css";
 
 const siteUrl =
@@ -49,7 +50,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body suppressHydrationWarning>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <MusicPlayer />
+        </Providers>
       </body>
     </html>
   );

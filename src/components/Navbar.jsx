@@ -140,7 +140,11 @@ function Navbar() {
             {navItems.map((item) => (
               <Link
                 key={item.label}
-                as={item.type === "route" ? NextLink : undefined}
+                as={
+                  item.type === "route" || !isInvitationPage
+                    ? NextLink
+                    : undefined
+                }
                 href={getItemHref(item)}
                 position="relative"
                 fontSize="sm"
