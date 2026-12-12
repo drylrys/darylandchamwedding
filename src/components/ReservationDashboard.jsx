@@ -198,6 +198,7 @@ export default function ReservationDashboard() {
   });
   const [guestLoading, setGuestLoading] = useState(false);
   const [guestError, setGuestError] = useState("");
+  const [guestExporting, setGuestExporting] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -361,6 +362,38 @@ export default function ReservationDashboard() {
     setReservations([]);
     setSelectedId("");
     setGuestParties([]);
+  }
+
+  async function downloadGuestList() {
+    setGuestExporting(true);
+    setGuestError("");
+
+    try {
+      const params = new URLSearchParams({ format: "xlsx", q: search });
+      const response = await fetch(`/api/admin/guest-count?${params}`, {
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        if (response.status === 401) setAuthenticated(false);
+        throw new Error(result.error || "Unable to download the guest list.");
+      }
+
+      const workbook = await response.blob();
+      const url = window.URL.createObjectURL(workbook);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "confirmed-guests.xlsx";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+    } catch (requestError) {
+      setGuestError(requestError.message || "Unable to download the guest list.");
+    } finally {
+      setGuestExporting(false);
+    }
   }
 
   if (!initialized) {
@@ -678,6 +711,15 @@ export default function ReservationDashboard() {
                   {guestTotal} confirmed parties · page {guestPage} of{" "}
                   {guestPageCount}
                 </Text>
+                <Button
+                  colorScheme="sage"
+                  variant="outline"
+                  flexShrink={0}
+                  isLoading={guestExporting}
+                  onClick={downloadGuestList}
+                >
+                  Download Excel
+                </Button>
               </Flex>
 
               {guestError && (

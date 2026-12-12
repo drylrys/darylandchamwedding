@@ -3,14 +3,16 @@ import Section from "./Section";
 
 const sampleLooks = [
   {
-    title: "Ladies Formal",
-    caption: "Elegant soft-toned formalwear for a refined garden celebration.",
-    image: "/images/women-guest.png"
+    title: "Ladies Formal & Semi-Formal",
+    caption:
+      "Choose a long formal dress or a shorter semi-formal style in sage, white, or black.",
+    image: "/images/optimized/women-guest.webp"
   },
   {
-    title: "Gentlemen Suit & Tie",
-    caption: "Classic black suit, crisp white shirt, and polished tailoring.",
-    image: "/images/men-guest.png"
+    title: "Gentlemen Formal & Semi-Formal",
+    caption:
+      "Wear a suit coat for formal attire or a polished shirt without a coat for semi-formal.",
+    image: "/images/optimized/men-guest.webp"
   }
 ];
 
@@ -18,15 +20,17 @@ const attireGuide = [
   {
     title: "Overall",
     detail:
-      "Formal attire. Suit & tie for gentlemen, elegant formal wear for ladies."
+      "Choose formal or semi-formal attire in sage green, black, and white."
   },
   {
-    title: "Bridesmaids",
-    detail: "Sage green dresses in a coordinated and graceful tone."
+    title: "Ladies",
+    detail:
+      "Formal: long dresses. Semi-formal: shorter dresses. Sage, white, and black are welcome."
   },
   {
-    title: "Groomsmen",
-    detail: "Black suits with white shirts for a timeless and polished look."
+    title: "Gentlemen",
+    detail:
+      "Formal: wear a suit coat. Semi-formal: a polished shirt without a coat. Choose sage, black, or white."
   }
 ];
 
@@ -42,7 +46,7 @@ function DressCodeSection() {
     <Section
       id="dresscode"
       eyebrow="Dress Code"
-      title="Formal · Suit & Tie"
+      title="Formal & Semi-Formal"
       description="An elegant palette inspired by sage green, black, and white."
       bg="offWhite"
     >
@@ -98,8 +102,8 @@ function DressCodeSection() {
             </Text>
             <Box w="16" h="px" bg="sage.300" />
             <Text color="sage.600" fontSize="sm" maxW="sm" mt={1}>
-              Please dress in refined formalwear that complements our romantic
-              garden wedding palette.
+              Choose the level of formality that suits you, in a palette that
+              complements our romantic garden wedding.
             </Text>
           </VStack>
 

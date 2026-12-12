@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongodb";
 import { ADMIN_SESSION_COOKIE, isValidAdminSession } from "@/lib/adminSession";
+import createGuestWorkbook from "@/lib/createGuestWorkbook";
 import RSVP from "@/models/RSVP";
 
 export const runtime = "nodejs";
@@ -37,6 +38,24 @@ export async function GET(request) {
 
   try {
     await connectToDatabase();
+
+    if (searchParams.get("format") === "xlsx") {
+      const parties = await RSVP.find(filter)
+        .select("full_name guest_count guest_names createdAt")
+        .sort({ full_name: 1, _id: 1 })
+        .lean();
+      const workbook = createGuestWorkbook(parties);
+
+      return new NextResponse(workbook, {
+        headers: {
+          "Cache-Control": "no-store",
+          "Content-Disposition": 'attachment; filename="confirmed-guests.xlsx"',
+          "Content-Type":
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        }
+      });
+    }
+
     const [summaryResult, parties, total] = await Promise.all([
       RSVP.aggregate([
         {
