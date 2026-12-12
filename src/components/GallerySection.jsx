@@ -10,7 +10,15 @@ const photos = [
   { src: "images/optimized/11.webp", layout: "standard" },
   { src: "images/optimized/1.webp", layout: "standard" },
   { src: "images/optimized/4.webp", layout: "portrait" },
-  { src: "images/optimized/5.webp", layout: "standard" },
+  { src: "images/optimized/new1.webp", layout: "standard" },
+  { src: "images/optimized/new2.webp", layout: "wide" },
+  { src: "images/optimized/new3.webp", layout: "portrait" },
+  { src: "images/optimized/new4.webp", layout: "feature" },
+  { src: "images/optimized/new5.webp", layout: "standard" },
+  { src: "images/optimized/new6.webp", layout: "wide" },
+  { src: "images/optimized/new7.webp", layout: "standard" },
+  { src: "images/optimized/new9.webp", layout: "portrait" },
+  { src: "images/optimized/new10.webp", layout: "feature" },
   { src: "images/optimized/6.webp", layout: "wide" },
   { src: "images/optimized/8.webp", layout: "standard" },
   { src: "images/optimized/16.webp", layout: "feature" },
@@ -18,7 +26,8 @@ const photos = [
   { src: "images/optimized/12-background.webp", layout: "wide" },
   { src: "images/optimized/13.webp", layout: "portrait" },
   { src: "images/optimized/14.webp", layout: "standard" },
-  { src: "images/optimized/17.webp", layout: "portrait" }
+  { src: "images/optimized/17.webp", layout: "feature" },
+  { src: "images/optimized/new11.webp", layout: "portrait" }
 ];
 
 function GallerySection() {

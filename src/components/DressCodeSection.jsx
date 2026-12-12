@@ -5,12 +5,12 @@ const sampleLooks = [
   {
     title: "Ladies Formal",
     caption: "Elegant soft-toned formalwear for a refined garden celebration.",
-    image: "/images/women-guide.jpeg"
+    image: "/images/women-guest.png"
   },
   {
     title: "Gentlemen Suit & Tie",
     caption: "Classic black suit, crisp white shirt, and polished tailoring.",
-    image: "/images/men-guide.jpeg"
+    image: "/images/men-guest.png"
   }
 ];
 
