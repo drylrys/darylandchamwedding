@@ -1,13 +1,17 @@
 import {
   Box,
   Button,
+  Collapse,
   Container,
   Flex,
   HStack,
+  IconButton,
   Image,
   Link,
-  Text
+  Text,
+  VStack
 } from "@chakra-ui/react";
+import { HamburgerIcon } from "@chakra-ui/icons";
 import { useEffect, useMemo, useState } from "react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
@@ -35,6 +39,7 @@ function Navbar() {
   const [activeSection, setActiveSection] = useState(
     isInvitationPage ? "home" : "gallery"
   );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!isInvitationPage) {
@@ -180,16 +185,57 @@ function Navbar() {
               RSVP
             </Button>
           </HStack>
-          <Button
-            as={NextLink}
-            href="/invitation#rsvp"
-            size="sm"
-            colorScheme="sage"
-            display={{ base: "inline-flex", md: "none" }}
-          >
-            RSVP
-          </Button>
+          <HStack display={{ base: "flex", md: "none" }} spacing={2}>
+            <Button
+              as={NextLink}
+              href="/invitation#rsvp"
+              size="sm"
+              colorScheme="sage"
+            >
+              RSVP
+            </Button>
+            <IconButton
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              icon={<HamburgerIcon />}
+              variant="ghost"
+              color="sage.800"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+            />
+          </HStack>
         </Flex>
+        <Collapse in={mobileMenuOpen} animateOpacity>
+          <VStack
+            align="stretch"
+            spacing={0}
+            display={{ base: "flex", md: "none" }}
+            pb={3}
+            borderTop="1px solid"
+            borderColor="sage.100"
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item.label}
+                as={
+                  item.type === "route" || !isInvitationPage
+                    ? NextLink
+                    : undefined
+                }
+                href={getItemHref(item)}
+                px={3}
+                py={3}
+                borderBottom="1px solid"
+                borderColor="sage.100"
+                color={isItemActive(item) ? "sage.800" : "sage.700"}
+                fontWeight={isItemActive(item) ? "semibold" : "medium"}
+                _hover={{ bg: "sage.50", textDecoration: "none" }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </VStack>
+        </Collapse>
       </Container>
     </Box>
   );
