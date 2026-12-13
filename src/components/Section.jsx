@@ -56,10 +56,11 @@ function Section({
         >
           {(eyebrow || title || description) && (
             <VStack
-              align={{ base: "flex-start", md: "center" }}
+              align="center"
               spacing={2}
               maxW="3xl"
-              mx={{ md: "auto" }}
+              w="full"
+              mx="auto"
             >
               {eyebrow && (
                 <Text
@@ -75,7 +76,7 @@ function Section({
               {title && (
                 <Heading
                   size={{ base: "xl", md: "2xl" }}
-                  textAlign={{ base: "left", md: "center" }}
+                  textAlign="center"
                   color="black"
                 >
                   {title}
@@ -89,7 +90,7 @@ function Section({
                     fontSize={{ base: "sm", md: "md" }}
                     fontStyle="italic"
                     fontWeight="300"
-                    textAlign={{ base: "left", md: "center" }}
+                    textAlign="center"
                   >
                     “{verse.text}”
                   </Text>
@@ -98,7 +99,7 @@ function Section({
                     fontSize="xs"
                     letterSpacing="0.12em"
                     textTransform="uppercase"
-                    textAlign={{ base: "left", md: "center" }}
+                    textAlign="center"
                   >
                     {verse.reference}
                   </Text>
@@ -108,7 +109,7 @@ function Section({
                 <Text
                   color="sage.800"
                   fontSize={descriptionFontSize}
-                  textAlign={{ base: "left", md: "center" }}
+                  textAlign="center"
                 >
                   {description}
                 </Text>
