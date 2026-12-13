@@ -9,16 +9,20 @@ const parents = {
 
 const principalSponsors = {
   ninongs: [
-    "Mr.Mike Santos",
-    "Mr.Anthro Delos Santos",
-    "Mr.Ryan Tito Eres",
-    "Mr.Jonas Bernales"
+    "Mr. Mike Santos",
+    "Mr. Reynante Santos",
+    "Mr. Alfredo Galang Sr.",
+    "Mr. Anthro Delos Santos",
+    "Mr. Ryan Tito Eres",
+    "Mr. Jonas Bernales"
   ],
   ninangs: [
-    "Mrs.Myrna Santos",
-    "Mrs.Rubelin Albesa",
-    "Mrs.Monica Eres",
-    "Mrs.Janice Bernales"
+    "Mrs. Myrna Santos",
+    "Mrs. Lea Santos",
+    "Mrs. Eunice Dela Cruz",
+    "Mrs. Rubelin Albesa",
+    "Mrs. Monica Eres",
+    "Mrs. Janice Bernales"
   ]
 };
 
@@ -29,7 +33,7 @@ const secondarySponsors = [
   {
     label: "Candle",
     tagline: "To light our path",
-    names: ["Kent Mascariñas", "Shaila Denise Dela Cruz"]
+    names: ["Ryan Christian Del Rosario", "Shaila Denise Dela Cruz"]
   },
   {
     label: "Veil",
@@ -39,23 +43,23 @@ const secondarySponsors = [
   {
     label: "Cord",
     tagline: "To bind us together",
-    names: ["Ryan Christian Del Rosario", "Michaella Joy Santos"]
+    names: ["Harold Castro", "Michaella Joy Santos"]
   }
 ];
 
 const groomsmen = [
-  "Harold Castro",
-  "Gilbert Masangcay",
+  "Ryan Christian Del Rosario",
   "John Christopher Bermillo",
+  "Harold Castro",
   "Kent Mascariñas",
-  "Ryan Christian Del Rosario"
+  "Gilbert Masangcay"
 ];
 const bridesmaids = [
   "Shaila Denise Dela Cruz",
   "Shane Gilzy Dela Cruz",
   "Michaella Joy Santos",
-  "Norlene Dignaran",
-  "Katrina De Castro"
+  "Katrina De Castro",
+  "Norlene Dignaran"
 ];
 
 const bearers = [
@@ -65,6 +69,7 @@ const bearers = [
 ];
 
 const flowerGirls = ["Samantha Rhian Eres", "Rodiyah Paguinto"];
+const bannerBearer = "Marri Clare Santos";
 
 /* ─── HELPERS ───────────────────────────────────────────────────────────── */
 
@@ -410,6 +415,22 @@ function EntourageSection() {
           </Text>
           <Box w="12" h="px" bg="sage.300" mx="auto" />
           <NameList names={flowerGirls} />
+        </VStack>
+
+        <SectionDivider />
+
+        <VStack spacing={4} w="full">
+          <Text
+            fontFamily="heading"
+            fontSize={{ base: "lg", md: "xl" }}
+            color="sage.800"
+            fontWeight="300"
+            letterSpacing="0.06em"
+          >
+            Banner Bearer
+          </Text>
+          <Box w="12" h="px" bg="sage.300" mx="auto" />
+          <NameList names={[bannerBearer]} />
         </VStack>
       </VStack>
     </Section>

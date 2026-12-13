@@ -20,7 +20,7 @@ function LandingInvitation() {
             <p className="letter-kicker">Together with their families</p>
             <Image
               className="letter-monogram"
-              src="/images/dc-logo.png"
+              src="/images/DC-Monogram.png"
               alt="Daryl and Cham monogram"
               width={54}
               height={54}
@@ -66,7 +66,7 @@ function LandingInvitation() {
             disabled={isOpen}
           >
             <Image
-              src="/images/dc-logo.png"
+              src="/images/DC-Monogram.png"
               alt=""
               width={56}
               height={56}

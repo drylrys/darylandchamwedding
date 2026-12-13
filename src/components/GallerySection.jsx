@@ -1,4 +1,17 @@
-import { Box, Image, Text, VStack } from "@chakra-ui/react";
+"use client";
+
+import {
+  Box,
+  Image,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalOverlay,
+  Text,
+  VStack
+} from "@chakra-ui/react";
+import { useState } from "react";
 import Section from "./Section";
 
 const photos = [
@@ -31,14 +44,17 @@ const photos = [
 ];
 
 function GallerySection() {
+  const [activePhoto, setActivePhoto] = useState(null);
+
   return (
-    <Section
-      id="gallery"
-      eyebrow="Gallery"
-      title="Moments of Us"
-      description="A few memories before we say 'I do'."
-    >
-      <VStack spacing={6} maxW="5xl" mx="auto" w="full">
+    <>
+      <Section
+        id="gallery"
+        eyebrow="Gallery"
+        title="Moments of Us"
+        description="A few memories before we say 'I do'."
+      >
+        <VStack spacing={6} maxW="5xl" mx="auto" w="full">
         {/* Ornament */}
         <Box display="flex" alignItems="center" gap={3} justifyContent="center">
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
@@ -53,9 +69,16 @@ function GallerySection() {
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
         </Box>
 
-        <Box className="gallery-grid" w="full">
+          <Box className="gallery-grid" w="full">
           {photos.map(({ src, layout }, index) => (
-            <Box key={src} className={`gallery-card gallery-card--${layout}`}>
+            <Box
+              as="button"
+              type="button"
+              key={src}
+              className={`gallery-card gallery-card--${layout}`}
+              aria-label={`View memory ${index + 1}`}
+              onClick={() => setActivePhoto({ src, index })}
+            >
               <Image
                 className="gallery-img"
                 src={`/${src}`}
@@ -73,9 +96,40 @@ function GallerySection() {
               </Box>
             </Box>
           ))}
-        </Box>
-      </VStack>
-    </Section>
+          </Box>
+        </VStack>
+      </Section>
+      <Modal
+        isOpen={Boolean(activePhoto)}
+        onClose={() => setActivePhoto(null)}
+        isCentered
+        size="6xl"
+        motionPreset="fade"
+      >
+        <ModalOverlay bg="blackAlpha.800" backdropFilter="blur(4px)" />
+        <ModalContent bg="transparent" boxShadow="none" mx={4}>
+          <ModalCloseButton
+            zIndex={1}
+            color="white"
+            bg="blackAlpha.600"
+            _hover={{ bg: "blackAlpha.800" }}
+            aria-label="Close photo"
+          />
+          <ModalBody p={0} display="grid" placeItems="center">
+            {activePhoto && (
+              <Image
+                src={`/${activePhoto.src}`}
+                alt={`Daryl and Cham memory ${activePhoto.index + 1}`}
+                maxW="full"
+                maxH="85vh"
+                objectFit="contain"
+                borderRadius="sm"
+              />
+            )}
+          </ModalBody>
+        </ModalContent>
+      </Modal>
+    </>
   );
 }
 

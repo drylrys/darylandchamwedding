@@ -121,7 +121,7 @@ function Navbar() {
         <Flex h="72px" align="center" justify="space-between" gap={4}>
           <HStack spacing={2} align="center">
             <Image
-              src="/images/dc-logo.png"
+              src="/images/DC-Monogram.png"
               alt="D&C monogram"
               w={{ base: "52px", md: "62px" }}
               h={{ base: "52px", md: "62px" }}

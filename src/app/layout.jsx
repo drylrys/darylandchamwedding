@@ -14,8 +14,8 @@ export const metadata = {
   description:
     "Wedding website for Daryl & Cham — March 7, 2027 at Oasis Manila, a romantic garden wedding in Manila, Philippines.",
   icons: {
-    icon: "/images/dc-logo.png",
-    apple: "/images/dc-logo.png"
+    icon: "/images/DC-Monogram.png",
+    apple: "/images/DC-Monogram.png"
   },
   openGraph: {
     title: "Daryl & Cham | Wedding",

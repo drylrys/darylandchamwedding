@@ -12,6 +12,7 @@ function MusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     if (!keepMusicMounted) {
@@ -80,7 +81,22 @@ function MusicPlayer() {
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
-      <Box className="music-player" aria-label="Wedding music player">
+      <Box
+        className={`music-player${isExpanded ? " is-expanded" : ""}`}
+        aria-label="Wedding music player"
+      >
+        <button
+          className="music-player__expand"
+          type="button"
+          aria-label="Show music player controls"
+          onClick={() => setIsExpanded(true)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </button>
         <Box className="music-player__info">
           <span
             className={`music-player__note${isPlaying ? " is-playing" : ""}`}
@@ -127,8 +143,16 @@ function MusicPlayer() {
           aria-label={isPlaying ? "Pause wedding music" : "Play wedding music"}
           title={isPlaying ? "Pause music" : "Play music"}
           icon={
-            <Box as="span" fontSize="md" lineHeight="1" aria-hidden="true">
-              {isPlaying ? "Ⅱ" : "▶"}
+            <Box as="span" display="grid" placeItems="center" aria-hidden="true">
+              {isPlaying ? (
+                <svg viewBox="0 0 24 24" className="music-player__icon is-playing">
+                  <path d="M8 5v14M16 5v14" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="music-player__icon is-paused">
+                  <path d="m8 5 12 7-12 7z" />
+                </svg>
+              )}
             </Box>
           }
           onClick={toggleMusic}
@@ -136,6 +160,16 @@ function MusicPlayer() {
           size="sm"
           colorScheme="sage"
         />
+        <button
+          className="music-player__collapse"
+          type="button"
+          aria-label="Collapse music player"
+          onClick={() => setIsExpanded(false)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
       </Box>
     </>
   );

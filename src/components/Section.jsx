@@ -6,6 +6,7 @@ function Section({
   eyebrow,
   title,
   description,
+  descriptionFontSize,
   children,
   bg = "offWhite"
 }) {
@@ -81,6 +82,7 @@ function Section({
               {description && (
                 <Text
                   color="sage.800"
+                  fontSize={descriptionFontSize}
                   textAlign={{ base: "left", md: "center" }}
                 >
                   {description}

@@ -5,13 +5,13 @@ const sampleLooks = [
   {
     title: "Ladies Formal & Semi-Formal",
     caption:
-      "Choose a long formal dress or a shorter semi-formal style in sage, white, or black.",
+      "Choose a long formal dress or a shorter semi-formal style in the wedding palette.",
     image: "/images/optimized/women-guest.webp"
   },
   {
     title: "Gentlemen Formal & Semi-Formal",
     caption:
-      "Wear a suit coat for formal attire or a polished shirt without a coat for semi-formal.",
+      "Wear a suit coat for formal attire or a polished shirt without a coat for semi-formal, in the wedding palette.",
     image: "/images/optimized/men-guest.webp"
   }
 ];
@@ -20,25 +20,27 @@ const attireGuide = [
   {
     title: "Overall",
     detail:
-      "Choose formal or semi-formal attire in sage green, black, and white."
+      "Choose formal or semi-formal attire in Off White, Light Sage, Sage, Evergreen, or Black."
   },
   {
     title: "Ladies",
     detail:
-      "Formal: long dresses. Semi-formal: shorter dresses. Sage, white, and black are welcome."
+      "Formal: long dresses. Semi-formal: shorter dresses. Choose any color from the wedding palette."
   },
   {
     title: "Gentlemen",
     detail:
-      "Formal: wear a suit coat. Semi-formal: a polished shirt without a coat. Choose sage, black, or white."
+      "Formal: wear a suit coat. Semi-formal: a polished shirt without a coat. Choose any color from the wedding palette."
   }
 ];
 
 // Colour swatches — no badge cards, just flat circles + label
 const palette = [
-  { label: "Sage Green", bg: "#85a872" },
-  { label: "Black", bg: "#1a1a1a" },
-  { label: "White", bg: "#f8f8f6", border: "#c2d5b8" }
+  { label: "Off White", bg: "#FAF9F6", border: "#DBE4D9" },
+  { label: "Light Sage", bg: "#DBE4D9" },
+  { label: "Sage", bg: "#8EA58C" },
+  { label: "Evergreen", bg: "#344C3D" },
+  { label: "Black", bg: "#1A1A1A" }
 ];
 
 function DressCodeSection() {
@@ -47,7 +49,7 @@ function DressCodeSection() {
       id="dresscode"
       eyebrow="Dress Code"
       title="Formal & Semi-Formal"
-      description="An elegant palette inspired by sage green, black, and white."
+      description="An elegant palette of Off White, Light Sage, Sage, Evergreen, and Black."
       bg="offWhite"
     >
       <VStack spacing={{ base: 12, md: 16 }} maxW="4xl" mx="auto" w="full">
@@ -76,10 +78,9 @@ function DressCodeSection() {
                   border={border ? `1px solid ${border}` : undefined}
                 />
                 <Text
-                  fontSize="xs"
+                  fontSize="sm"
                   color="sage.500"
-                  letterSpacing="0.14em"
-                  textTransform="uppercase"
+                  letterSpacing="0.06em"
                 >
                   {label}
                 </Text>
