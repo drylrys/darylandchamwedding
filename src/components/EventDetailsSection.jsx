@@ -28,7 +28,10 @@ function EventDetailsSection() {
       id="details"
       eyebrow="Event Details"
       title="Wedding Day Timeline"
-      verse={{ text: "He has made everything beautiful in its time.", reference: "Ecclesiastes 3:11" }}
+      verse={{
+        text: "He has made everything beautiful in its time.",
+        reference: "Ecclesiastes 3:11"
+      }}
       bg="offWhite"
     >
       <VStack spacing={{ base: 7, md: 9 }} maxW="3xl" mx="auto" w="full">
@@ -57,8 +60,8 @@ function EventDetailsSection() {
               key={item.event}
               w="full"
               justify="space-between"
-              align="center"
-              py={{ base: 5, md: 6 }}
+              align={{ base: "flex-start", md: "center" }}
+              py={{ base: 4, md: 6 }}
               borderBottom={
                 index === timeline.length - 1 ? "none" : "1px solid"
               }
@@ -84,24 +87,36 @@ function EventDetailsSection() {
                 bg="sage.500"
                 opacity={0.5}
                 flexShrink={0}
+                mt={{ base: 2, md: 0 }}
               />
 
               {/* Event + label */}
-              <VStack align="flex-end" spacing={0.5} flex={1} pl={4}>
+              <VStack
+                align="flex-end"
+                spacing={0.5}
+                flex={1}
+                minW={0}
+                pl={{ base: 2, md: 4 }}
+              >
                 <Text
                   fontFamily="heading"
                   fontSize={{ base: "lg", md: "xl" }}
                   color="sage.800"
                   fontWeight="300"
                   letterSpacing="0.04em"
+                  textAlign="right"
+                  w="full"
                 >
                   {item.event}
                 </Text>
                 <Text
-                  fontSize="xs"
+                  fontSize={{ base: "2xs", md: "xs" }}
                   color="sage.400"
-                  letterSpacing="0.14em"
+                  letterSpacing={{ base: "0.06em", md: "0.14em" }}
                   textTransform="uppercase"
+                  textAlign="right"
+                  w="full"
+                  lineHeight="short"
                 >
                   {item.label}
                 </Text>
