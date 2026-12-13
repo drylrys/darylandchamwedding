@@ -13,7 +13,7 @@ function EntourageBannerSection() {
       id="entourage-banner"
       eyebrow="Wedding Party"
       title="Entourage Motif & Styling"
-      description="A quick guide to keep everyone's look coordinated and elegant."
+      verse={{ text: "A friend loves at all times.", reference: "Proverbs 17:17" }}
     >
       <Box
         maxW="4xl"
@@ -49,7 +49,7 @@ function EntourageBannerSection() {
           pointerEvents="none"
         />
 
-        <VStack spacing={7} position="relative" zIndex={1} textAlign="center">
+        <VStack spacing={5} position="relative" zIndex={1} textAlign="center">
           <HStack spacing={3} justify="center">
             <Box w="12" h="1px" bg="evergreen" opacity={0.65} />
             <Text color="gold.500" fontSize="lg" lineHeight="1">
@@ -57,6 +57,10 @@ function EntourageBannerSection() {
             </Text>
             <Box w="12" h="1px" bg="evergreen" opacity={0.65} />
           </HStack>
+
+          <Text color="sage.700" fontSize="sm" maxW="lg">
+            A quick guide to keep everyone's look coordinated and elegant.
+          </Text>
 
           {/* Color palette swatches */}
           <HStack spacing={8} justify="center" flexWrap="wrap">

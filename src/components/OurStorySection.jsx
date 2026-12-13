@@ -9,10 +9,10 @@ function OurStorySection() {
       id="story"
       eyebrow="Our Story"
       title="A Love Built on Grace"
-      description="From quiet beginnings to a shared promise forever."
+      verse={{ text: "Love is patient, love is kind.", reference: "1 Corinthians 13:4" }}
       bg="evergreen"
     >
-      <VStack spacing={{ base: 12, md: 16 }} maxW="5xl" mx="auto" w="full">
+      <VStack spacing={{ base: 8, md: 10 }} maxW="5xl" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center">
           <Box w="10" h="px" bg="offWhite" opacity={0.8} />
@@ -26,6 +26,10 @@ function OurStorySection() {
           </Text>
           <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
+
+        <Text color="sage.500" fontSize="sm" fontStyle="italic" textAlign="center">
+          From quiet beginnings to a shared promise forever.
+        </Text>
 
         <SimpleGrid
           columns={{ base: 1, md: 2 }}
@@ -71,7 +75,7 @@ function OurStorySection() {
             </Text>
 
             {/* Pull quote — gold left border, no bg fill */}
-            <Box borderLeft="2px solid" borderColor="gold.500" pl={4} py={1}>
+            <Box borderLeft="2px solid" borderColor="white" pl={4} py={1}>
               <Text
                 fontFamily="heading"
                 fontSize={{ base: "lg", md: "xl" }}

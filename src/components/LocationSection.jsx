@@ -19,13 +19,12 @@ function LocationSection() {
       id="location"
       eyebrow="Location"
       title="Oasis Manila"
-      description="169 Aurora Blvd, San Juan City, 1500 Metro Manila"
-      descriptionFontSize="sm"
+      verse={{ text: "This is the day the Lord has made; let us rejoice and be glad in it.", reference: "Psalm 118:24" }}
       bg="evergreen"
     >
-      <VStack spacing={{ base: 12, md: 16 }} maxW="5xl" mx="auto" w="full">
+      <VStack spacing={{ base: 8, md: 10 }} maxW="5xl" mx="auto" w="full">
         {/* ── Ornament + tagline ── */}
-        <VStack spacing={3} textAlign="center">
+        <VStack spacing={2} textAlign="center">
           <HStack spacing={3} justify="center">
             <Box w="10" h="px" bg="offWhite" opacity={0.8} />
             <Text

@@ -124,10 +124,10 @@ function FAQSection({ fullPage = false }) {
       id="faq"
       eyebrow="FAQ"
       title="Helpful Information"
-      description="Everything you may need before the big day."
+      verse={{ text: "And over all these virtues put on love, which binds them all together in perfect unity.", reference: "Colossians 3:14" }}
       bg="evergreen"
     >
-      <VStack spacing={{ base: 8, md: 10 }} maxW="3xl" mx="auto" w="full">
+      <VStack spacing={{ base: 6, md: 8 }} maxW="3xl" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center">
           <Box w="10" h="px" bg="offWhite" opacity={0.8} />
@@ -141,6 +141,10 @@ function FAQSection({ fullPage = false }) {
           </Text>
           <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
+
+        <Text color="sage.500" fontSize="sm" textAlign="center">
+          Everything you may need before the big day.
+        </Text>
 
         <Accordion
           allowMultiple

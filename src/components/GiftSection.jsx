@@ -8,11 +8,11 @@ function GiftSection() {
     <Section
       id="gift"
       eyebrow="Gift Note"
-      title="Your Presence Is the Greatest Gift"
-      description="Your love, prayers, and presence are more than enough. If you would still like to give a gift, a small monetary blessing would be sincerely appreciated."
+      title="A Note of Gratitude"
+      verse={{ text: "Every good gift and every perfect gift is from above.", reference: "James 1:17" }}
       bg="evergreen"
     >
-      <VStack spacing={{ base: 10, md: 14 }} maxW="5xl" mx="auto" w="full">
+      <VStack spacing={{ base: 4, md: 6 }} maxW="5xl" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center">
           <Box w="10" h="px" bg="offWhite" opacity={0.8} />
@@ -26,6 +26,10 @@ function GiftSection() {
           </Text>
           <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
+
+        <Text color="sage.500" fontSize="sm" textAlign="center" maxW="2xl">
+          Your presence and prayers are the greatest gift we could ask for.
+        </Text>
 
         <SimpleGrid
           columns={{ base: 1, md: 2 }}
@@ -49,18 +53,6 @@ function GiftSection() {
 
           {/* Text content */}
           <VStack align="flex-start" spacing={6}>
-            <VStack align="flex-start" spacing={1}>
-              <Text
-                fontSize="xs"
-                color="sage.400"
-                letterSpacing="0.2em"
-                textTransform="uppercase"
-              >
-                With Gratitude
-              </Text>
-              <Box w="10" h="px" bg="sage.200" />
-            </VStack>
-
             <Text
               color="sage.700"
               lineHeight="tall"
@@ -68,35 +60,11 @@ function GiftSection() {
               fontFamily="heading"
               fontWeight="300"
             >
-              Your presence at our wedding is the greatest gift we could ask
-              for. Sharing this joyful and meaningful day with the people we
-              love most is already more than enough for us.
+              Your love and prayers have supported us through every season, and
+              we are grateful to begin this new chapter surrounded by you. For
+              those who wish to give, a monetary blessing would be warmly
+              appreciated as we build our life together.
             </Text>
-
-            <Text
-              color="sage.600"
-              lineHeight="tall"
-              fontSize={{ base: "md", md: "lg" }}
-              fontFamily="heading"
-              fontWeight="300"
-            >
-              If you would like to bless us further, a small monetary gift would
-              be warmly appreciated as we begin our life together as husband and
-              wife.
-            </Text>
-
-            {/* Pull quote — gold left border only, no bg fill */}
-            <Box borderLeft="2px solid" borderColor="gold.500" pl={4} py={1}>
-              <Text
-                fontFamily="heading"
-                fontSize={{ base: "lg", md: "xl" }}
-                color="sage.800"
-                fontStyle="italic"
-                fontWeight="300"
-              >
-                "Thank you for celebrating, praying, and rejoicing with us."
-              </Text>
-            </Box>
           </VStack>
         </SimpleGrid>
       </VStack>

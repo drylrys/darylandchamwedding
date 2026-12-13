@@ -178,12 +178,12 @@ function RSVPSection() {
       id="rsvp"
       eyebrow="RSVP"
       title="Reserve Your Seat"
-      description={`Kindly confirm your attendance by ${DEADLINE}.`}
+      verse={{ text: "Encourage one another and build each other up.", reference: "1 Thessalonians 5:11" }}
       bg="offWhite"
     >
-      <VStack spacing={{ base: 8, md: 10 }} maxW="2xl" mx="auto" w="full">
+      <VStack spacing={{ base: 6, md: 8 }} maxW="2xl" mx="auto" w="full">
         {/* Header */}
-        <VStack spacing={3}>
+        <VStack spacing={2}>
           <HStack spacing={3} justify="center" align="center">
             <Box w="10" h="px" bg="evergreen" opacity={0.6} />
             <Text
@@ -197,6 +197,9 @@ function RSVPSection() {
             </Text>
             <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           </HStack>
+          <Text color="sage.500" textAlign="center" fontSize="sm">
+            Kindly confirm your attendance by {DEADLINE}.
+          </Text>
           <Text
             fontFamily="heading"
             fontSize={{ base: "xl", md: "2xl" }}

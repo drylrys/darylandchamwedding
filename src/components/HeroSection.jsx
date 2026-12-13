@@ -175,6 +175,26 @@ function HeroSection() {
             Cham
           </Heading>
 
+          <VStack spacing={1} textAlign="center" maxW="2xl" px={4}>
+            <Text
+              fontFamily="heading"
+              fontSize={{ base: "sm", md: "md" }}
+              color="sage.600"
+              fontStyle="italic"
+              fontWeight="300"
+            >
+              “What God has joined together, let no one separate.”
+            </Text>
+            <Text
+              fontSize="xs"
+              color="sage.500"
+              letterSpacing="0.12em"
+              textTransform="uppercase"
+            >
+              Mark 10:9
+            </Text>
+          </VStack>
+
           <VStack spacing={2}>
             <Text
               fontFamily="heading"

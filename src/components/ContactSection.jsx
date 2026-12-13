@@ -7,12 +7,12 @@ function ContactSection() {
       id="contact"
       eyebrow="Contact"
       title="Need Assistance?"
-      description="Our coordinator will be happy to help."
+      verse={{ text: "Let all that you do be done in love.", reference: "1 Corinthians 16:14" }}
       bg="offWhite"
     >
       <VStack spacing={0} maxW="lg" mx="auto" w="full">
         {/* Ornament */}
-        <HStack spacing={3} justify="center" mb={8}>
+        <HStack spacing={3} justify="center">
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           <Text
             fontFamily="heading"
@@ -24,6 +24,10 @@ function ContactSection() {
           </Text>
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
         </HStack>
+
+        <Text color="sage.500" fontSize="sm" textAlign="center" mb={4}>
+          Our coordinator will be happy to help.
+        </Text>
 
         {/* Coordinator title */}
         <Text

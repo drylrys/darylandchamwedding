@@ -146,11 +146,11 @@ function EntourageSection() {
       id="entourage"
       eyebrow="Entourage"
       title="Our Wedding Entourage"
-      description="The people who will stand with us and share in the joy of our special day."
+      verse={{ text: "Two are better than one; because they have a good reward for their labour.", reference: "Ecclesiastes 4:9" }}
       bg="evergreen"
     >
       <VStack
-        spacing={{ base: 10, md: 14 }}
+        spacing={{ base: 7, md: 10 }}
         maxW="4xl"
         mx="auto"
         textAlign="center"
@@ -168,6 +168,11 @@ function EntourageSection() {
           </Text>
           <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
+
+        <Text color="sage.500" fontSize="sm" textAlign="center">
+          The people who will stand with us and share in the joy of our special
+          day.
+        </Text>
 
         <VStack spacing={6} w="full">
           <BlockTitle>Parents</BlockTitle>

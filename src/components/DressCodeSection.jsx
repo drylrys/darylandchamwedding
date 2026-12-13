@@ -49,12 +49,12 @@ function DressCodeSection() {
       id="dresscode"
       eyebrow="Dress Code"
       title="Formal & Semi-Formal"
-      description="An elegant palette of Off White, Light Sage, Sage, Evergreen, and Black."
+      verse={{ text: "People look at the outward appearance, but the Lord looks at the heart.", reference: "1 Samuel 16:7" }}
       bg="offWhite"
     >
-      <VStack spacing={{ base: 12, md: 16 }} maxW="4xl" mx="auto" w="full">
+      <VStack spacing={{ base: 8, md: 10 }} maxW="4xl" mx="auto" w="full">
         {/* ── Colour palette ── */}
-        <VStack spacing={5}>
+        <VStack spacing={3}>
           <HStack spacing={3} justify="center">
             <Box w="10" h="px" bg="evergreen" opacity={0.6} />
             <Text
@@ -67,6 +67,16 @@ function DressCodeSection() {
             </Text>
             <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           </HStack>
+          <Text
+            fontFamily="heading"
+            fontSize={{ base: "xl", md: "2xl" }}
+            color="sage.800"
+            fontWeight="300"
+            letterSpacing="0.06em"
+          >
+            Color Palette
+          </Text>
+          <Box w="16" h="px" bg="sage.300" />
           <HStack spacing={8} justify="center" flexWrap="wrap">
             {palette.map(({ label, bg, border }) => (
               <VStack key={label} spacing={2}>

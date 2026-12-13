@@ -7,6 +7,8 @@ function Section({
   title,
   description,
   descriptionFontSize,
+  verse,
+  contentSpacing = { base: 6, md: 8 },
   children,
   bg = "offWhite"
 }) {
@@ -46,7 +48,7 @@ function Section({
     >
       <Container maxW="6xl" px={{ base: 5, md: 8 }}>
         <VStack
-          spacing={{ base: 8, md: 10 }}
+          spacing={contentSpacing}
           align="stretch"
           opacity={isVisible ? 1 : 0}
           transform={isVisible ? "translateY(0px)" : "translateY(14px)"}
@@ -78,6 +80,29 @@ function Section({
                 >
                   {title}
                 </Heading>
+              )}
+              {verse && (
+                <VStack spacing={1} maxW="2xl" pt={1}>
+                  <Text
+                    color="sage.600"
+                    fontFamily="heading"
+                    fontSize={{ base: "sm", md: "md" }}
+                    fontStyle="italic"
+                    fontWeight="300"
+                    textAlign={{ base: "left", md: "center" }}
+                  >
+                    “{verse.text}”
+                  </Text>
+                  <Text
+                    color="sage.500"
+                    fontSize="xs"
+                    letterSpacing="0.12em"
+                    textTransform="uppercase"
+                    textAlign={{ base: "left", md: "center" }}
+                  >
+                    {verse.reference}
+                  </Text>
+                </VStack>
               )}
               {description && (
                 <Text

@@ -2,10 +2,24 @@ import { Box, HStack, Text, VStack } from "@chakra-ui/react";
 import Section from "./Section";
 
 const timeline = [
-  { time: "2:00 PM", event: "Guest Arrival", label: "Doors open" },
-  { time: "3:00 PM", event: "Ceremony", label: "Exchange of vows" },
-  { time: "4:00 PM", event: "Photo Session", label: "Garden portraits" },
-  { time: "5:30 PM", event: "Reception", label: "Dinner & celebration" }
+  {
+    time: "3:00 PM",
+    event: "Entourage Assembly",
+    label: "Getting ready for the ceremony"
+  },
+  { time: "3:30 PM", event: "Guest Arrival", label: "Welcome to our wedding" },
+  { time: "4:00 PM", event: "Wedding Ceremony", label: "The exchange of vows" },
+  { time: "5:00 PM", event: "Recessional", label: "Post-ceremony portraits" },
+  {
+    time: "5:30 PM",
+    event: "Food & Mingle",
+    label: "Enjoy food carts & refreshments"
+  },
+  {
+    time: "6:00 PM",
+    event: "Wedding Reception",
+    label: "Dinner, toasts & celebration"
+  }
 ];
 
 function EventDetailsSection() {
@@ -14,10 +28,10 @@ function EventDetailsSection() {
       id="details"
       eyebrow="Event Details"
       title="Wedding Day Timeline"
-      description="Please arrive early so we can begin the ceremony on time."
+      verse={{ text: "He has made everything beautiful in its time.", reference: "Ecclesiastes 3:11" }}
       bg="offWhite"
     >
-      <VStack spacing={{ base: 10, md: 12 }} maxW="3xl" mx="auto" w="full">
+      <VStack spacing={{ base: 7, md: 9 }} maxW="3xl" mx="auto" w="full">
         {/* Ornament */}
         <HStack spacing={3} justify="center">
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
@@ -31,6 +45,10 @@ function EventDetailsSection() {
           </Text>
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
         </HStack>
+
+        <Text color="sage.500" fontSize="sm" textAlign="center">
+          Please arrive early so we can begin the ceremony on time.
+        </Text>
 
         {/* Timeline rows */}
         <VStack align="stretch" spacing={0} w="full">

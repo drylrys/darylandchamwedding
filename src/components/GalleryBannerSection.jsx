@@ -31,12 +31,13 @@ function GalleryBannerSection() {
       id="gallery-banner"
       eyebrow="Memories"
       title="View Our Gallery"
-      description="See a curated collection of our favorite moments as we prepare for this special day."
+      verse={{ text: "I thank my God every time I remember you.", reference: "Philippians 1:3" }}
+      contentSpacing={{ base: 4, md: 6 }}
       bg="offWhite"
     >
-      <VStack maxW="5xl" mx="auto" spacing={{ base: 10, md: 14 }} w="full">
+      <VStack maxW="5xl" mx="auto" spacing={{ base: 7, md: 10 }} w="full">
         {/* Ornament + tagline */}
-        <VStack spacing={3}>
+        <VStack spacing={2}>
           <HStack spacing={3} justify="center">
             <Box w="10" h="px" bg="evergreen" opacity={0.6} />
             <Text
@@ -49,7 +50,7 @@ function GalleryBannerSection() {
             </Text>
             <Box w="10" h="px" bg="evergreen" opacity={0.6} />
           </HStack>
-          <Text color="sage.500" fontSize="sm" fontStyle="italic">
+          <Text color="sage.500" fontSize="sm" fontStyle="italic" textAlign="center">
             A glimpse of the love, laughter, and quiet moments that led us here.
           </Text>
         </VStack>

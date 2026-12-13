@@ -52,9 +52,9 @@ function GallerySection() {
         id="gallery"
         eyebrow="Gallery"
         title="Moments of Us"
-        description="A few memories before we say 'I do'."
+        verse={{ text: "The Lord has done great things for us, and we are filled with joy.", reference: "Psalm 126:3" }}
       >
-        <VStack spacing={6} maxW="5xl" mx="auto" w="full">
+        <VStack spacing={4} maxW="5xl" mx="auto" w="full">
         {/* Ornament */}
         <Box display="flex" alignItems="center" gap={3} justifyContent="center">
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
@@ -68,6 +68,10 @@ function GallerySection() {
           </Text>
           <Box w="10" h="px" bg="evergreen" opacity={0.6} />
         </Box>
+
+        <Text color="sage.500" fontSize="sm" textAlign="center">
+          A few memories before we say “I do”.
+        </Text>
 
           <Box className="gallery-grid" w="full">
           {photos.map(({ src, layout }, index) => (
