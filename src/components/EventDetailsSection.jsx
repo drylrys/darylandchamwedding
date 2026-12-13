@@ -81,7 +81,7 @@ function EventDetailsSection() {
                 w="6px"
                 h="6px"
                 borderRadius="full"
-                bg="gold.500"
+                bg="sage.500"
                 opacity={0.5}
                 flexShrink={0}
               />
