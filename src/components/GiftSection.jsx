@@ -76,7 +76,9 @@ function GiftSection() {
             <Text
               color="sage.600"
               lineHeight="tall"
-              fontSize={{ base: "sm", md: "md" }}
+              fontSize={{ base: "md", md: "lg" }}
+              fontFamily="heading"
+              fontWeight="300"
             >
               If you would like to bless us further, a small monetary gift would
               be warmly appreciated as we begin our life together as husband and

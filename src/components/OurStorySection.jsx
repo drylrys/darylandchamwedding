@@ -61,7 +61,9 @@ function OurStorySection() {
             <Text
               color="sage.600"
               lineHeight="tall"
-              fontSize={{ base: "sm", md: "md" }}
+              fontSize={{ base: "md", md: "lg" }}
+              fontFamily="heading"
+              fontWeight="300"
             >
               We have prayed, laughed, and grown side by side, and now we are
               ready to begin our next chapter as husband and wife, surrounded by

@@ -168,7 +168,11 @@ function HeroSection() {
               opacity: 0.8
             }}
           >
-            Daryl & Cham
+            Daryl{" "}
+            <Box as="span" display={{ base: "block", md: "inline" }}>
+              &amp;
+            </Box>{" "}
+            Cham
           </Heading>
 
           <VStack spacing={2}>
