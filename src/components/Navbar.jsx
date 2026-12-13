@@ -106,6 +106,21 @@ function Navbar() {
     return isInvitationPage && activeSection === item.href.slice(1);
   };
 
+  const handleMobileNavClick = (event, item) => {
+    setMobileMenuOpen(false);
+
+    if (!isInvitationPage || item.type !== "section") return;
+
+    event.preventDefault();
+    const sectionId = item.href.slice(1);
+    window.history.pushState(null, "", item.href);
+    window.setTimeout(() => {
+      document
+        .getElementById(sectionId)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 220);
+  };
+
   return (
     <Box
       as="header"
@@ -228,7 +243,7 @@ function Navbar() {
                 color={isItemActive(item) ? "sage.800" : "sage.700"}
                 fontWeight={isItemActive(item) ? "semibold" : "medium"}
                 _hover={{ bg: "sage.50", textDecoration: "none" }}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(event) => handleMobileNavClick(event, item)}
               >
                 {item.label}
               </Link>

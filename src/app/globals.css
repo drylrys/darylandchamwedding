@@ -338,6 +338,10 @@ body {
   color: #faf9f6;
 }
 
+.wedding-section {
+  scroll-margin-top: 88px;
+}
+
 .wedding-section--evergreen .chakra-input,
 .wedding-section--evergreen .chakra-select,
 .wedding-section--evergreen .chakra-textarea {
