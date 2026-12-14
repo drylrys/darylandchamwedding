@@ -28,7 +28,7 @@ const memoryPhotos = [
 function GalleryBannerSection() {
   return (
     <Section
-      id="gallery-banner"
+      id="gallery"
       eyebrow="Memories"
       title="View Our Gallery"
       verse={{ text: "I thank my God every time I remember you.", reference: "Philippians 1:3" }}
