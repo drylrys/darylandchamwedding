@@ -3,6 +3,7 @@ import MusicPlayer from "../components/MusicPlayer";
 import "./globals.css";
 
 const siteUrl = "https://www.darylandcham-wedding.com";
+const facebookAppId = process.env.FACEBOOK_APP_ID || process.env.APPID;
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,6 +28,7 @@ export const metadata = {
       }
     ]
   },
+  facebook: facebookAppId ? { appId: facebookAppId } : undefined,
   twitter: {
     card: "summary_large_image",
     images: [
