@@ -2,13 +2,7 @@ import Providers from "./providers";
 import MusicPlayer from "../components/MusicPlayer";
 import "./globals.css";
 
-const siteUrl =
-  process.env.VERCEL_ENV === "production"
-    ? "https://www.darylandcham-wedding.com"
-    : process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : "https://www.darylandcham-wedding.com");
+const siteUrl = "https://www.darylandcham-wedding.com";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
