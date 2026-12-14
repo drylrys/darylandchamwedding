@@ -3,17 +3,21 @@ import MusicPlayer from "../components/MusicPlayer";
 import "./globals.css";
 
 const siteUrl = "https://www.darylandcham-wedding.com";
-const facebookAppId = process.env.FACEBOOK_APP_ID || process.env.APPID;
+const facebookAppId = process.env.NEXT_PUBLIC_FACEBOOK_APP_ID;
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
+
   title: "Daryl & Cham | Wedding",
+
   description:
     "Wedding website for Daryl & Cham — March 7, 2027 at Oasis Manila, a romantic garden wedding in Manila, Philippines.",
+
   icons: {
     icon: "/images/DC-Monogram.png",
     apple: "/images/DC-Monogram.png"
   },
+
   openGraph: {
     url: siteUrl,
     title: "Daryl & Cham | Wedding",
@@ -28,15 +32,21 @@ export const metadata = {
       }
     ]
   },
+
   twitter: {
     card: "summary_large_image",
     images: [
       "https://www.darylandcham-wedding.com/images/social-preview-optimized.jpg"
     ]
   },
-  other: {
-    "fb:app_id": facebookAppId
-  }
+
+  ...(facebookAppId
+    ? {
+        other: {
+          "fb:app_id": facebookAppId
+        }
+      }
+    : {})
 };
 
 export default function RootLayout({ children }) {
