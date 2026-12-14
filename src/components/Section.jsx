@@ -29,7 +29,7 @@ function Section({
           observer.disconnect();
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.01 }
     );
 
     observer.observe(node);

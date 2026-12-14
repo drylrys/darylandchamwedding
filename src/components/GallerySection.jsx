@@ -91,7 +91,7 @@ function GallerySection() {
                 h="full"
                 objectFit="cover"
                 display="block"
-                loading="lazy"
+                loading={index < 4 ? "eager" : "lazy"}
               />
               <Box className="gallery-overlay">
                 <Text className="gallery-caption" aria-hidden="true">
