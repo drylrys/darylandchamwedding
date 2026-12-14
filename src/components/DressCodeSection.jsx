@@ -112,7 +112,7 @@ function DressCodeSection() {
 
           <SimpleGrid columns={{ base: 1, md: 2 }} spacing={5} w="full">
             {sampleLooks.map((look) => (
-              <VStack key={look.title} spacing={3} align="stretch">
+              <VStack key={look.image} spacing={3} align="stretch">
                 <Image
                   src={look.image}
                   alt={look.title}

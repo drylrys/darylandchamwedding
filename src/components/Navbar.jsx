@@ -28,7 +28,8 @@ const navItems = [
 
 function Navbar() {
   const pathname = usePathname();
-  const isInvitationPage = pathname === "/invitation";
+  const [hasMounted, setHasMounted] = useState(false);
+  const isInvitationPage = hasMounted && pathname === "/invitation";
   const sectionIds = useMemo(
     () =>
       navItems
@@ -40,6 +41,10 @@ function Navbar() {
     isInvitationPage ? "home" : "gallery"
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isInvitationPage) {
@@ -100,7 +105,7 @@ function Navbar() {
 
   const isItemActive = (item) => {
     if (item.type === "route") {
-      return pathname === item.href;
+      return hasMounted && pathname === item.href;
     }
 
     return isInvitationPage && activeSection === item.href.slice(1);

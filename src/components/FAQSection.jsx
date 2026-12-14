@@ -7,6 +7,7 @@ import {
   Box,
   Button,
   HStack,
+  Link,
   Text,
   VStack
 } from "@chakra-ui/react";
@@ -272,6 +273,24 @@ function FAQSection({ fullPage = false }) {
               With love, Daryl &amp; Cham ♡
             </Text>
           </VStack>
+        )}
+        {fullPage && (
+          <Link
+            as={NextLink}
+            href="/invitation"
+            alignSelf="flex-start"
+            display={{ base: "inline-flex", md: "none" }}
+            className="mobile-back-button"
+            color="offWhite"
+            fontWeight="medium"
+            fontSize="sm"
+            lineHeight="short"
+            py={2}
+            aria-label="Back to invitation"
+            _hover={{ textDecoration: "underline" }}
+          >
+            ← Back
+          </Link>
         )}
       </VStack>
     </Section>
