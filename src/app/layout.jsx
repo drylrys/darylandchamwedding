@@ -26,7 +26,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.darylandcham-wedding.com/images/social-preview.jpg",
+        url: "/images/social-preview.jpg",
         width: 1200,
         height: 630,
         alt: "Daryl and Cham's wedding at Oasis Manila on March 7, 2027"
@@ -35,7 +35,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: ["https://www.darylandcham-wedding.com/images/social-preview"]
+    images: ["/images/social-preview.jpg"]
   }
 };
 
