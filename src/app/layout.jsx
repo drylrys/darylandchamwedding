@@ -17,19 +17,21 @@ export const metadata = {
     url: siteUrl,
     title: "Daryl & Cham | Wedding",
     description: "Join Daryl & Cham on March 7, 2027 at Oasis Manila.",
-    type: "website"
-    // images: [
-    //   {
-    //     url: "/images/social-preview-optimized.jpg",
-    //     width: 1200,
-    //     height: 630,
-    //     alt: "Daryl and Cham's wedding at Oasis Manila on March 7, 2027"
-    //   }
-    // ]
+    type: "website",
+    images: [
+      {
+        url: "https://www.darylandcham-wedding.com/images/social-preview-optimized.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Daryl and Cham's wedding at Oasis Manila on March 7, 2027"
+      }
+    ]
   },
   twitter: {
-    card: "summary_large_image"
-    // images: ["/images/social-preview-optimized.jpg"]
+    card: "summary_large_image",
+    images: [
+      "https://www.darylandcham-wedding.com/images/social-preview-optimized.jpg"
+    ]
   }
 };
 
