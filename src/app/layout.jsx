@@ -3,10 +3,12 @@ import MusicPlayer from "../components/MusicPlayer";
 import "./globals.css";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
+  process.env.VERCEL_ENV === "production"
+    ? "https://www.darylandcham-wedding.com"
+    : process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "https://www.darylandcham-wedding.com");
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,6 +20,7 @@ export const metadata = {
     apple: "/images/DC-Monogram.png"
   },
   openGraph: {
+    url: siteUrl,
     title: "Daryl & Cham | Wedding",
     description: "Join Daryl & Cham on March 7, 2027 at Oasis Manila.",
     type: "website",
