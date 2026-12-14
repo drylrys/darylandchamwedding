@@ -9,7 +9,10 @@ function GiftSection() {
       id="gift"
       eyebrow="Gift Note"
       title="A Note of Gratitude"
-      verse={{ text: "Every good gift and every perfect gift is from above.", reference: "James 1:17" }}
+      verse={{
+        text: "Every good gift and every perfect gift is from above.",
+        reference: "James 1:17"
+      }}
       bg="evergreen"
     >
       <VStack spacing={{ base: 4, md: 6 }} maxW="5xl" mx="auto" w="full">
@@ -61,9 +64,18 @@ function GiftSection() {
               fontWeight="300"
             >
               Your love and prayers have supported us through every season, and
-              we are grateful to begin this new chapter surrounded by you. For
-              those who wish to give, a monetary blessing would be warmly
-              appreciated as we build our life together.
+              we are grateful to begin this new chapter surrounded by your
+              presence.
+            </Text>
+            <Text
+              color="sage.700"
+              lineHeight="tall"
+              fontSize={{ base: "md", md: "lg" }}
+              fontFamily="heading"
+              fontWeight="300"
+            >
+              If you wish to bless us further, a monetary gift toward our future
+              together would be gratefully appreciated.
             </Text>
           </VStack>
         </SimpleGrid>
