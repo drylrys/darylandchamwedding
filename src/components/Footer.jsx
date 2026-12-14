@@ -2,6 +2,7 @@ import { Box, Container, HStack, Text, VStack } from "@chakra-ui/react";
 
 function Footer() {
   return (
+    <>
     <Box
       as="footer"
       py={16}
@@ -73,23 +74,32 @@ function Footer() {
               fontWeight="semibold"
               pt={1}
             >
-              #DarylAndCham2026
+              #DarylAndCham2027
             </Text>
           </VStack>
 
           <Box w="20" h="1px" bg="sage.200" />
 
-          <Text
-            color="sage.400"
-            fontSize="xs"
-            textAlign="center"
-            letterSpacing="0.06em"
-          >
-            Made with love · Celebrating our forever
-          </Text>
         </VStack>
       </Container>
     </Box>
+    <Box bg="white" py={3} px={5}>
+      <VStack spacing={1}>
+        <Text
+          color="sage.600"
+          fontSize="xs"
+          textAlign="center"
+          letterSpacing="0.04em"
+        >
+          Personally crafted, thoughtfully developed, and lovingly tested by
+          Daryl &amp; Cham. ♡
+        </Text>
+        <Text color="sage.500" fontSize="xs" textAlign="center">
+          © 2026 | Made with love, for our forever.
+        </Text>
+      </VStack>
+    </Box>
+    </>
   );
 }
 
