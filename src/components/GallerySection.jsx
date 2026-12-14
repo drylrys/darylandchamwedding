@@ -113,7 +113,7 @@ function GallerySection() {
           </Box>
           <Link
             as={NextLink}
-            href="/invitation"
+            href="/invitation#gallery"
             alignSelf="flex-start"
             display={{ base: "inline-flex", md: "none" }}
             className="mobile-back-button"

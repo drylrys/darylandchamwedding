@@ -277,7 +277,7 @@ function FAQSection({ fullPage = false }) {
         {fullPage && (
           <Link
             as={NextLink}
-            href="/invitation"
+            href="/invitation#faq"
             alignSelf="flex-start"
             display={{ base: "inline-flex", md: "none" }}
             className="mobile-back-button"
