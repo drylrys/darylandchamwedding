@@ -239,7 +239,7 @@ function HeroSection() {
               RSVP Now
             </Button>
             <Text fontSize="xs" color="sage.400" letterSpacing="0.1em">
-              Kindly reply by February 10, 2027
+              Kindly reply by January 31, 2027
             </Text>
           </VStack>
         </VStack>
