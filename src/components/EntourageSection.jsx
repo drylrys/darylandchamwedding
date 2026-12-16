@@ -21,7 +21,7 @@ const principalSponsors = {
     "Mrs. Myrna Santos",
     "Mrs. Lea Santos",
     "Mrs. Eunice Dela Cruz",
-    "Mrs. Rubelin Albesa",
+    "Mrs. Rubeline Albesa",
     "Mrs. Monica Eres",
     "Mrs. Janice Faith Bernales"
   ]
@@ -111,7 +111,7 @@ function Tagline({ children }) {
   return (
     <Text
       color="sage.500"
-      fontSize="xs"
+      fontSize="sm"
       textTransform="uppercase"
       letterSpacing="0.18em"
       fontWeight="semibold"
@@ -130,7 +130,7 @@ function NameList({ names }) {
         <Text
           key={`${name}-${index}`}
           color="sage.700"
-          fontSize={{ base: "sm", md: "md" }}
+          fontSize={{ base: "md", md: "lg" }}
           fontFamily="heading"
           fontWeight="300"
           letterSpacing="0.04em"
@@ -177,12 +177,24 @@ function EntourageSection() {
           <Box w="10" h="px" bg="offWhite" opacity={0.8} />
         </HStack>
 
-        <Text color="sage.500" fontSize="sm" textAlign="center">
+        <Text color="sage.500" fontSize="md" textAlign="center">
           The people who will stand with us and share in the joy of our special
           day.
         </Text>
 
         <VStack spacing={3} w="full">
+          <HStack spacing={3} justify="center" aria-hidden="true">
+            <Box w="10" h="px" bg="sage.200" />
+            <Text
+              fontFamily="heading"
+              fontSize="xs"
+              color="gold.500"
+              letterSpacing="0.25em"
+            >
+              ✦
+            </Text>
+            <Box w="10" h="px" bg="sage.200" />
+          </HStack>
           <Text
             fontFamily="heading"
             fontSize={{ base: "lg", md: "xl" }}
@@ -301,7 +313,7 @@ function EntourageSection() {
               <Box w="10" h="px" bg="sage.200" mx="auto" />
               <Text
                 color="sage.700"
-                fontSize={{ base: "sm", md: "md" }}
+                fontSize={{ base: "md", md: "lg" }}
                 fontFamily="heading"
                 fontWeight="300"
               >
@@ -397,7 +409,7 @@ function EntourageSection() {
 
         {/* ── BEARERS ── */}
         <VStack spacing={6} w="full">
-          <Tagline>To carry our symbols of love, treasure, and faith</Tagline>
+          <Tagline>To carry our symbols of love, faith, and treasure </Tagline>
           <SimpleGrid
             columns={{ base: 1, md: 3 }}
             spacing={{ base: 6, md: 8 }}
@@ -418,7 +430,7 @@ function EntourageSection() {
                 <Box w="8" h="px" bg="sage.200" mx="auto" />
                 <Text
                   color="sage.700"
-                  fontSize={{ base: "sm", md: "md" }}
+                  fontSize={{ base: "md", md: "lg" }}
                   fontFamily="heading"
                   fontWeight="300"
                 >
