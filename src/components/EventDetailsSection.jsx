@@ -7,8 +7,7 @@ const timeline = [
     event: "Entourage Assembly",
     label: "Getting ready for the ceremony"
   },
-  { time: "3:30 PM", event: "Guest Arrival", label: "Welcome to our wedding" },
-  { time: "4:00 PM", event: "Wedding Ceremony", label: "The exchange of vows" },
+  { time: "3:30 PM", event: "Wedding Ceremony", label: "The exchange of vows" },
   { time: "5:00 PM", event: "Recessional", label: "Post-ceremony portraits" },
   {
     time: "5:30 PM",

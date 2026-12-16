@@ -213,6 +213,20 @@ function RSVPSection() {
             <Box w="16" h="px" bg="sage.200" />
           </VStack>
 
+          <Text
+            color="sage.600"
+            fontSize="sm"
+            lineHeight="tall"
+            textAlign="center"
+            maxW="xl"
+          >
+            As we have limited seating, we would sincerely appreciate your
+            kind consideration in observing the number of seats allocated in
+            your invitation. Thank you so much for your understanding and for
+            helping us make this celebration comfortable and memorable for
+            everyone.
+          </Text>
+
           {step === "name" ? (
             /* ── Step 1: Name lookup ── */
             <VStack spacing={5} w="full">

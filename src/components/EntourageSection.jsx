@@ -6,6 +6,7 @@ const parents = {
   grooms: ["Emerito Reyes", "Nympha Reyes"],
   bride: ["Albert Santos", "Magdalena Santos"]
 };
+const officiant = "Pastor John Jonas Bernales";
 
 const principalSponsors = {
   ninongs: [
@@ -14,7 +15,7 @@ const principalSponsors = {
     "Mr. Alfredo Galang Sr.",
     "Mr. Anthro Delos Santos",
     "Mr. Ryan Tito Eres",
-    "Mr. Jonas Bernales"
+    "Mr. John Jonas Bernales"
   ],
   ninangs: [
     "Mrs. Myrna Santos",
@@ -22,7 +23,7 @@ const principalSponsors = {
     "Mrs. Eunice Dela Cruz",
     "Mrs. Rubelin Albesa",
     "Mrs. Monica Eres",
-    "Mrs. Janice Bernales"
+    "Mrs. Janice Faith Bernales"
   ]
 };
 
@@ -58,18 +59,22 @@ const bridesmaids = [
   "Shaila Denise Dela Cruz",
   "Shane Gilzy Dela Cruz",
   "Michaella Joy Santos",
-  "Katrina De Castro",
+  "Katrina Vanessa De Castro",
   "Norlene Dignaran"
 ];
 
 const bearers = [
   { label: "Ring Bearer", name: "Marc Clarence Santos" },
-  { label: "Bible Bearer", name: "[Bible Bearer Name]" },
+  { label: "Bible Bearer", name: "Aiden Tracy Kyle Natalio" },
   { label: "Coin Bearer", name: "Scie-Amos RJ Cyrus Jacinto" }
 ];
 
-const flowerGirls = ["Samantha Rhian Eres", "Rodiyah Paguinto"];
-const bannerBearer = "Marri Clare Santos";
+const flowerGirls = [
+  "Samantha Rhian Eres",
+  "Rodiyah Kelly Paguinto",
+  "Marri Clare Santos"
+];
+const bannerBearers = ["Clint Allen Santos", "Mariella Joy Santos"];
 
 /* ─── HELPERS ───────────────────────────────────────────────────────────── */
 
@@ -146,7 +151,10 @@ function EntourageSection() {
       id="entourage"
       eyebrow="Entourage"
       title="Our Wedding Entourage"
-      verse={{ text: "Two are better than one; because they have a good reward for their labour.", reference: "Ecclesiastes 4:9" }}
+      verse={{
+        text: "Two are better than one; because they have a good reward for their labour.",
+        reference: "Ecclesiastes 4:9"
+      }}
       bg="evergreen"
     >
       <VStack
@@ -173,6 +181,22 @@ function EntourageSection() {
           The people who will stand with us and share in the joy of our special
           day.
         </Text>
+
+        <VStack spacing={3} w="full">
+          <Text
+            fontFamily="heading"
+            fontSize={{ base: "lg", md: "xl" }}
+            color="sage.800"
+            fontWeight="300"
+            letterSpacing="0.06em"
+          >
+            Officiant
+          </Text>
+          <Box w="10" h="px" bg="sage.200" mx="auto" />
+          <NameList names={[officiant]} />
+        </VStack>
+
+        <SectionDivider />
 
         <VStack spacing={6} w="full">
           <BlockTitle>Parents</BlockTitle>
@@ -435,7 +459,7 @@ function EntourageSection() {
             Banner Bearer
           </Text>
           <Box w="12" h="px" bg="sage.300" mx="auto" />
-          <NameList names={[bannerBearer]} />
+          <NameList names={bannerBearers} />
         </VStack>
       </VStack>
     </Section>

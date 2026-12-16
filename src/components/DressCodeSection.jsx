@@ -3,20 +3,21 @@ import Section from "./Section";
 
 const sampleLooks = [
   {
-    image: "/images/optimized/guests-outfit-women.webp"
+    image: "/images/optimized/guests-outfit-women.webp",
+    title: "Women's wedding outfit inspiration"
   },
   {
-    image: "/images/optimized/guests-outfit-men.webp"
+    image: "/images/optimized/guests-outfit-men.webp",
+    title: "Men's wedding outfit inspiration"
   }
 ];
 
 // Colour swatches — no badge cards, just flat circles + label
 const palette = [
-  { bg: "#FAF9F6", border: "#DBE4D9" },
   { bg: "#DBE4D9" },
   { bg: "#8EA58C" },
-  { bg: "#344C3D" },
-  { bg: "#1A1A1A" }
+  { bg: "#4A6741" },
+  { bg: "#344C3D" }
 ];
 
 function DressCodeSection() {
