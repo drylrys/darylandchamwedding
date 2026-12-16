@@ -7,7 +7,10 @@ import { usePathname } from "next/navigation";
 function MusicPlayer() {
   const pathname = usePathname();
   const keepMusicMounted =
-    pathname === "/invitation" || pathname === "/gallery" || pathname === "/faq";
+    pathname === "/invitation" ||
+    pathname === "/gallery" ||
+    pathname === "/faq" ||
+    pathname === "/story";
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
