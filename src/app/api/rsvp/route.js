@@ -312,11 +312,18 @@ async function sendRsvpEmails(rsvp) {
     rsvp.attending === "yes"
       ? "Your wedding RSVP is confirmed"
       : "We received your wedding RSVP";
-  const confirmationImageCid = "rsvp-email-confirm";
+  const confirmationImageCid = "rsvp-email-response";
   const confirmationImage =
     rsvp.attending === "yes"
       ? await readFile(
-          join(process.cwd(), "public", "images", "rsvp-email-confirm.png")
+          join(
+            process.cwd(),
+            "public",
+            "images",
+            "optimized",
+            "email",
+            "RSVPEmailResponse.png"
+          )
         )
       : null;
   const confirmationImageHtml = confirmationImage
@@ -347,7 +354,7 @@ async function sendRsvpEmails(rsvp) {
         ? {
             attachments: [
               {
-                filename: "rsvp-email-confirm.png",
+                filename: "RSVPEmailResponse.png",
                 content: confirmationImage.toString("base64"),
                 content_type: "image/png",
                 content_id: confirmationImageCid

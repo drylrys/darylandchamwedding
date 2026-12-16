@@ -65,7 +65,7 @@ function DressCodeSection() {
             </Text>
             <Text color="sage.600" fontSize="sm" maxW="lg" mt={1}>
               We kindly encourage you to wear attire in our wedding palette:
-              Off-White, Light Sage, Sage Green, Evergreen, or Black.
+              Light Sage, Sage Green, Forest Green or Evergreen.
             </Text>
           </VStack>
         </VStack>

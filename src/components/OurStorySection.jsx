@@ -1,4 +1,13 @@
-import { Box, HStack, Image, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  HStack,
+  Image,
+  SimpleGrid,
+  Text,
+  VStack
+} from "@chakra-ui/react";
+import NextLink from "next/link";
 import Section from "./Section";
 
 const storyPhotos = ["/images/optimized/6.webp", "/images/optimized/1.webp"];
@@ -8,7 +17,7 @@ function OurStorySection() {
     <Section
       id="story"
       eyebrow="Our Story"
-      title="A Love Built on Grace"
+      title="It All Started in a Classroom"
       verse={{ text: "Love is patient, love is kind.", reference: "1 Corinthians 13:4" }}
       bg="evergreen"
     >
@@ -38,28 +47,16 @@ function OurStorySection() {
         >
           {/* Text side */}
           <VStack spacing={6} align="flex-start">
-            <VStack align="flex-start" spacing={1}>
-              <Text
-                fontSize="xs"
-                color="sage.400"
-                letterSpacing="0.2em"
-                textTransform="uppercase"
-              >
-                Our Journey
-              </Text>
-              <Box w="10" h="px" bg="sage.200" />
-            </VStack>
-
             <Text
-              color="sage.700"
+              color="sage.600"
               lineHeight="tall"
               fontSize={{ base: "md", md: "lg" }}
               fontFamily="heading"
               fontWeight="300"
             >
-              What started as a simple conversation became the kind of love that
-              feels like home. Through every season, we found joy in the little
-              moments and strength in one another.
+              We were once just classmates who shared conversations, laughter,
+              and simple moments. Little did we know that those ordinary days
+              would lead us to a love worth waiting for.
             </Text>
 
             <Text
@@ -69,10 +66,32 @@ function OurStorySection() {
               fontFamily="heading"
               fontWeight="300"
             >
-              We have prayed, laughed, and grown side by side, and now we are
-              ready to begin our next chapter as husband and wife, surrounded by
-              the people we cherish most.
+              From college walks and street food to road trips and travels,
+              every little moment brought us closer to forever.
             </Text>
+
+            <Text
+              color="sage.600"
+              lineHeight="tall"
+              fontSize={{ base: "md", md: "lg" }}
+              fontFamily="heading"
+              fontWeight="300"
+            >
+              And now, we’re ready to say “I do.”
+            </Text>
+
+            <Button
+              as={NextLink}
+              href="/story"
+              className="our-story-read-more"
+              variant="link"
+              color="evergreen"
+              fontSize="sm"
+              fontWeight="semibold"
+              _hover={{ color: "sage.200", textDecoration: "none" }}
+            >
+              Read Our Story <span aria-hidden="true">→</span>
+            </Button>
 
             {/* Pull quote — gold left border, no bg fill */}
             <Box borderLeft="2px solid" borderColor="white" pl={4} py={1}>

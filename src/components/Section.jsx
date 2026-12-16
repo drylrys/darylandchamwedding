@@ -1,3 +1,5 @@
+"use client";
+
 import { Box, Container, Heading, Text, VStack } from "@chakra-ui/react";
 import { useEffect, useRef, useState } from "react";
 

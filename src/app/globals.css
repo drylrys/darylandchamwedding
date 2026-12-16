@@ -362,6 +362,21 @@ body {
   border-color: #dbe4d9;
 }
 
+.wedding-section--evergreen .our-story-read-more.chakra-button {
+  color: #344c3d;
+  background-color: #dbe4d9;
+  border: 1px solid #8ea58c;
+  border-radius: 999px;
+  height: auto;
+  padding: 0.65rem 1rem;
+}
+
+.wedding-section--evergreen .our-story-read-more.chakra-button:hover {
+  color: #344c3d;
+  background-color: #faf9f6;
+  border-color: #faf9f6;
+}
+
 .wedding-section--off-white,
 .wedding-section--off-white .chakra-heading,
 .wedding-section--off-white .chakra-text,
