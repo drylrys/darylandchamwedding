@@ -85,7 +85,7 @@ function MusicPlayer() {
         onPause={() => setIsPlaying(false)}
       />
       <Box
-        className={`music-player${isExpanded ? " is-expanded" : ""}`}
+        className={`music-player${isExpanded ? " is-expanded" : ""}${isPlaying ? " is-playing" : ""}`}
         aria-label="Wedding music player"
       >
         <button
