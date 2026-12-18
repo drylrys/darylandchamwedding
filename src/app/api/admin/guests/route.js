@@ -30,6 +30,24 @@ export async function GET(request) {
   const page = Number.isFinite(requestedPage) ? Math.max(1, requestedPage) : 1;
   const limit = 25;
   const filter = {};
+  const sortFields = {
+    name: "full_name",
+    seats: "allowed_seats",
+    status: "rsvp_id",
+    attendance: "is_comming_only",
+    created: "_id"
+  };
+  const requestedSort = searchParams.get("sort");
+  const sortField = Object.hasOwn(sortFields, requestedSort)
+    ? sortFields[requestedSort]
+    : "full_name";
+  const sortDirection = searchParams.get("direction") === "desc" ? -1 : 1;
+  const sort =
+    sortField === "_id"
+      ? { _id: sortDirection }
+      : sortField === "full_name"
+        ? { full_name: sortDirection, _id: 1 }
+        : { [sortField]: sortDirection, full_name: 1, _id: 1 };
 
   if (search) filter.full_name = new RegExp(escapeRegex(search), "i");
 
@@ -37,8 +55,10 @@ export async function GET(request) {
     await connectToDatabase();
     const [guests, total] = await Promise.all([
       Guest.find(filter)
-        .select("full_name allowed_seats is_comming_only rsvp_id")
-        .sort({ full_name: 1, _id: 1 })
+        .select(
+          "full_name allowed_seats is_comming_only rsvp_id createdAt updatedAt"
+        )
+        .sort(sort)
         .skip((page - 1) * limit)
         .limit(limit)
         .lean(),
@@ -52,7 +72,11 @@ export async function GET(request) {
           full_name: guest.full_name,
           allowed_seats: guest.allowed_seats,
           is_comming_only: Boolean(guest.is_comming_only),
-          has_responded: Boolean(guest.rsvp_id)
+          has_responded: Boolean(guest.rsvp_id),
+          created_at:
+            guest.createdAt?.toISOString() ||
+            guest._id.getTimestamp().toISOString(),
+          updated_at: guest.updatedAt?.toISOString() || null
         })),
         total,
         page,

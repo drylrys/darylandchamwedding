@@ -79,6 +79,44 @@ function Detail({ label, children }) {
   );
 }
 
+function GuestSortHeader({ label, sortKey, sort, onSort, isNumeric = false }) {
+  const isActive = sort.key === sortKey;
+  const sortLabel = isActive
+    ? sort.direction === "asc"
+      ? "ascending"
+      : "descending"
+    : "none";
+
+  return (
+    <Th isNumeric={isNumeric} aria-sort={sortLabel}>
+      <Box
+        as="button"
+        type="button"
+        display="inline-flex"
+        p={1}
+        border="0"
+        borderRadius="sm"
+        bg="transparent"
+        color="inherit"
+        fontSize="inherit"
+        fontWeight="inherit"
+        letterSpacing="inherit"
+        aria-label={`Sort by ${label}${isActive ? `, ${sortLabel}` : ""}`}
+        onClick={() => onSort(sortKey)}
+        _hover={{ color: "sage.900", bg: "sage.100" }}
+        _focusVisible={{ outline: "2px solid", outlineColor: "sage.500" }}
+      >
+        <HStack spacing={1}>
+          <Text as="span">{label}</Text>
+          <Text as="span" aria-hidden="true" color="sage.500">
+            {isActive ? (sort.direction === "asc" ? "↑" : "↓") : "↕"}
+          </Text>
+        </HStack>
+      </Box>
+    </Th>
+  );
+}
+
 function CountMetric({ label, value, note }) {
   return (
     <Box
@@ -233,6 +271,10 @@ export default function ReservationDashboard() {
   const [directoryTotal, setDirectoryTotal] = useState(0);
   const [directoryPage, setDirectoryPage] = useState(1);
   const [directoryPageCount, setDirectoryPageCount] = useState(1);
+  const [directorySort, setDirectorySort] = useState({
+    key: "created",
+    direction: "desc"
+  });
   const [directoryLoading, setDirectoryLoading] = useState(false);
   const [directoryError, setDirectoryError] = useState("");
   const [directoryReload, setDirectoryReload] = useState(0);
@@ -392,7 +434,9 @@ export default function ReservationDashboard() {
         setDirectoryError("");
         const params = new URLSearchParams({
           q: search,
-          page: String(directoryPage)
+          page: String(directoryPage),
+          sort: directorySort.key,
+          direction: directorySort.direction
         });
 
         try {
@@ -431,7 +475,14 @@ export default function ReservationDashboard() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [authenticated, activeTab, search, directoryPage, directoryReload]);
+  }, [
+    authenticated,
+    activeTab,
+    search,
+    directoryPage,
+    directorySort,
+    directoryReload
+  ]);
 
   async function handleLogin(password, setError) {
     setLoginLoading(true);
@@ -608,6 +659,15 @@ export default function ReservationDashboard() {
     setDirectoryPage(1);
     setDirectoryError("");
     setDirectoryReload((current) => current + 1);
+  }
+
+  function toggleGuestSort(key) {
+    setDirectorySort((current) => ({
+      key,
+      direction:
+        current.key === key && current.direction === "asc" ? "desc" : "asc"
+    }));
+    setDirectoryPage(1);
   }
 
   if (!initialized) {
@@ -1131,25 +1191,50 @@ export default function ReservationDashboard() {
                   <Table size="sm">
                     <Thead bg="sage.50">
                       <Tr>
-                        <Th color="sage.700">Guest</Th>
-                        <Th isNumeric color="sage.700">
-                          Seats
-                        </Th>
-                        <Th color="sage.700">RSVP status</Th>
-                        <Th color="sage.700">Attendance</Th>
+                        <GuestSortHeader
+                          label="Guest"
+                          sortKey="name"
+                          sort={directorySort}
+                          onSort={toggleGuestSort}
+                        />
+                        <GuestSortHeader
+                          label="Seats"
+                          sortKey="seats"
+                          sort={directorySort}
+                          onSort={toggleGuestSort}
+                          isNumeric
+                        />
+                        <GuestSortHeader
+                          label="RSVP status"
+                          sortKey="status"
+                          sort={directorySort}
+                          onSort={toggleGuestSort}
+                        />
+                        <GuestSortHeader
+                          label="Attendance"
+                          sortKey="attendance"
+                          sort={directorySort}
+                          onSort={toggleGuestSort}
+                        />
+                        <GuestSortHeader
+                          label="Date added"
+                          sortKey="created"
+                          sort={directorySort}
+                          onSort={toggleGuestSort}
+                        />
                         <Th color="sage.700">Actions</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
                       {directoryLoading && directoryGuests.length === 0 ? (
                         <Tr>
-                          <Td colSpan={5} py={8} textAlign="center">
+                          <Td colSpan={6} py={8} textAlign="center">
                             <Spinner size="sm" color="sage.600" />
                           </Td>
                         </Tr>
                       ) : directoryGuests.length === 0 ? (
                         <Tr>
-                          <Td colSpan={5} py={8} color="sage.600">
+                          <Td colSpan={6} py={8} color="sage.600">
                             No invitation guests found.
                           </Td>
                         </Tr>
@@ -1175,6 +1260,7 @@ export default function ReservationDashboard() {
                                 ? "Attendance required"
                                 : "May decline"}
                             </Td>
+                            <Td>{formatDate(guest.created_at)}</Td>
                             <Td>
                               <HStack spacing={2}>
                                 <Button
