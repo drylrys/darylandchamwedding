@@ -144,7 +144,7 @@ export async function DELETE(request, { params }) {
 
   try {
     await connectToDatabase();
-    const guest = await Guest.findByIdAndDelete(id).select("_id");
+    const guest = await Guest.findById(id).select("_id rsvp_id");
     if (!guest) {
       return NextResponse.json(
         { error: "Guest not found." },
@@ -152,8 +152,14 @@ export async function DELETE(request, { params }) {
       );
     }
 
+    const reservationFilter = guest.rsvp_id
+      ? { $or: [{ _id: guest.rsvp_id }, { guest_id: guest._id }] }
+      : { guest_id: guest._id };
+    const { deletedCount } = await RSVP.deleteMany(reservationFilter);
+    await Guest.deleteOne({ _id: guest._id });
+
     return NextResponse.json(
-      { ok: true },
+      { ok: true, reservationsDeleted: deletedCount },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {

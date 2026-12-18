@@ -3,6 +3,7 @@ import connectToDatabase from "@/lib/mongodb";
 import normalizeGuestName from "@/lib/normalizeGuestName";
 import { ADMIN_SESSION_COOKIE, isValidAdminSession } from "@/lib/adminSession";
 import Guest from "@/models/Guest";
+import RSVP from "@/models/RSVP";
 
 export const runtime = "nodejs";
 
@@ -58,6 +59,12 @@ export async function GET(request) {
         .select(
           "full_name allowed_seats is_comming_only rsvp_id createdAt updatedAt"
         )
+        .populate({
+          path: "rsvp_id",
+          select:
+            "attending guest_count guest_names email phone meal_choice message createdAt",
+          model: RSVP
+        })
         .sort(sort)
         .skip((page - 1) * limit)
         .limit(limit)
@@ -67,17 +74,40 @@ export async function GET(request) {
 
     return NextResponse.json(
       {
-        guests: guests.map((guest) => ({
-          id: guest._id.toString(),
-          full_name: guest.full_name,
-          allowed_seats: guest.allowed_seats,
-          is_comming_only: Boolean(guest.is_comming_only),
-          has_responded: Boolean(guest.rsvp_id),
-          created_at:
-            guest.createdAt?.toISOString() ||
-            guest._id.getTimestamp().toISOString(),
-          updated_at: guest.updatedAt?.toISOString() || null
-        })),
+        guests: guests.map((guest) => {
+          const reservation =
+            guest.rsvp_id && typeof guest.rsvp_id === "object"
+              ? guest.rsvp_id
+              : null;
+
+          return {
+            id: guest._id.toString(),
+            full_name: guest.full_name,
+            allowed_seats: guest.allowed_seats,
+            is_comming_only: Boolean(guest.is_comming_only),
+            has_responded: Boolean(guest.rsvp_id),
+            reservation_status:
+              reservation?.attending ||
+              (guest.rsvp_id ? "responded" : "pending"),
+            reservation: reservation
+              ? {
+                  id: reservation._id.toString(),
+                  attending: reservation.attending,
+                  guest_count: reservation.guest_count,
+                  guest_names: reservation.guest_names || [],
+                  email: reservation.email,
+                  phone: reservation.phone,
+                  meal_choice: reservation.meal_choice,
+                  message: reservation.message,
+                  submitted_at: reservation.createdAt?.toISOString() || null
+                }
+              : null,
+            created_at:
+              guest.createdAt?.toISOString() ||
+              guest._id.getTimestamp().toISOString(),
+            updated_at: guest.updatedAt?.toISOString() || null
+          };
+        }),
         total,
         page,
         pageCount: Math.max(1, Math.ceil(total / limit))

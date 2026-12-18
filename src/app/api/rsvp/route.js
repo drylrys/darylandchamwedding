@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import connectToDatabase from "@/lib/mongodb";
 import normalizeGuestName from "@/lib/normalizeGuestName";
+import sendRsvpConfirmationEmail from "@/lib/sendRsvpConfirmationEmail";
 import Guest from "@/models/Guest";
 import RSVP from "@/models/RSVP";
 
@@ -306,77 +305,8 @@ async function sendRsvpEmails(rsvp) {
   const rsvpId = rsvp._id.toString();
   const safeGuestName = rsvp.full_name.replace(/[\r\n]+/g, " ");
   const guestNames = (rsvp.guest_names || []).filter(Boolean);
-  const guestDetails =
-    rsvp.attending === "yes"
-      ? `<p><strong>Party size:</strong> ${rsvp.guest_count}</p>${
-          guestNames.length
-            ? `<p><strong>Additional guests:</strong> ${guestNames
-                .map(escapeHtml)
-                .join(", ")}</p>`
-            : ""
-        }`
-      : "";
-  const guestMessage = {
-    yes: "Your place is confirmed. We look forward to celebrating with you.",
-    no: "We have noted that you are unable to attend. Thank you for letting us know.",
-    maybe: "We have received your response and noted that your plans are not yet certain."
-  }[rsvp.attending];
-  const confirmationSubject =
-    rsvp.attending === "yes"
-      ? "Your wedding RSVP is confirmed"
-      : "We received your wedding RSVP";
-  const confirmationImageCid = "rsvp-email-response";
-  const confirmationImage =
-    rsvp.attending === "yes"
-      ? await readFile(
-          join(
-            process.cwd(),
-            "public",
-            "images",
-            "optimized",
-            "email",
-            "RSVPEmailResponse.png"
-          )
-        )
-      : null;
-  const confirmationImageHtml = confirmationImage
-    ? `<img src="cid:${confirmationImageCid}" alt="RSVP confirmed — thank you for joining Daryl and Cham" width="600" style="display:block;width:100%;max-width:600px;height:auto;margin:0 auto 24px;border:0" />`
-    : "";
-  const confirmationHtml = `<div style="font-family:Arial,sans-serif;color:#344c3d;max-width:600px;margin:32px auto;padding:32px;background:#fffdf7;border-top:3px solid #b89b5e">${confirmationImageHtml}<p style="color:#527a3e;text-transform:uppercase;letter-spacing:.16em">Daryl &amp; Cham · Wedding RSVP</p><h1 style="font-family:Georgia,serif;font-weight:normal">Thank you, ${escapeHtml(rsvp.full_name)}.</h1><p>${escapeHtml(guestMessage)}</p><p><strong>Your response:</strong> ${attendingLabel}</p>${guestDetails}<p style="margin-top:28px">March 7, 2027<br />Oasis Manila</p></div>`;
-  const confirmationText = [
-    `Thank you, ${rsvp.full_name}.`,
-    guestMessage,
-    `Your response: ${attendingLabel}.`,
-    rsvp.attending === "yes" ? `Party size: ${rsvp.guest_count}.` : "",
-    guestNames.length ? `Additional guests: ${guestNames.join(", ")}.` : "",
-    "March 7, 2027 · Oasis Manila"
-  ]
-    .filter(Boolean)
-    .join("\n\n");
 
-  const emailTasks = [
-    sendResendEmail({
-      apiKey: RESEND_API_KEY,
-      from: sender,
-      to: rsvp.email,
-      subject: confirmationSubject,
-      html: confirmationHtml,
-      text: confirmationText,
-      key: `rsvp-confirmation-${rsvpId}`,
-      ...(confirmationImage
-        ? {
-            attachments: [
-              {
-                filename: "RSVPEmailResponse.png",
-                content: confirmationImage.toString("base64"),
-                content_type: "image/png",
-                content_id: confirmationImageCid
-              }
-            ]
-          }
-        : {})
-    })
-  ];
+  const emailTasks = [sendRsvpConfirmationEmail(rsvp)];
 
   if (COUPLE_EMAIL) {
     const submittedAt = rsvp.createdAt.toLocaleString("en-PH", {

@@ -50,6 +50,27 @@ const attendanceColors = {
   no: "gray"
 };
 
+const reservationStatusStyles = {
+  yes: { label: "Attending", color: "green" },
+  no: { label: "Declined", color: "red" },
+  maybe: { label: "Maybe", color: "yellow" },
+  pending: { label: "Awaiting RSVP", color: "gray" },
+  responded: { label: "Responded", color: "gray" }
+};
+
+function ReservationStatusBadge({ guest }) {
+  const status =
+    guest.reservation_status || (guest.has_responded ? "responded" : "pending");
+  const { label, color } = reservationStatusStyles[status] ||
+    reservationStatusStyles.responded;
+
+  return (
+    <Badge colorScheme={color} borderRadius="sm">
+      {label}
+    </Badge>
+  );
+}
+
 function formatDate(value) {
   if (!value) return "—";
   return new Intl.DateTimeFormat("en-PH", {
@@ -73,7 +94,9 @@ function Detail({ label, children }) {
         {label}
       </Text>
       <Text color="sage.900" fontSize="sm" whiteSpace="pre-wrap">
-        {children || "—"}
+        {children === undefined || children === null || children === ""
+          ? "—"
+          : children}
       </Text>
     </Box>
   );
@@ -278,6 +301,13 @@ export default function ReservationDashboard() {
   const [directoryLoading, setDirectoryLoading] = useState(false);
   const [directoryError, setDirectoryError] = useState("");
   const [directoryReload, setDirectoryReload] = useState(0);
+  const [guestDetails, setGuestDetails] = useState(null);
+  const [resendingGuestEmail, setResendingGuestEmail] = useState(false);
+  const [guestEmailMessage, setGuestEmailMessage] = useState("");
+  const [guestEmailError, setGuestEmailError] = useState(false);
+  const [confirmNotAttending, setConfirmNotAttending] = useState(false);
+  const [updatingGuestAttendance, setUpdatingGuestAttendance] = useState(false);
+  const [guestAttendanceError, setGuestAttendanceError] = useState("");
   const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
   const [editingGuestId, setEditingGuestId] = useState("");
   const [guestToDelete, setGuestToDelete] = useState(null);
@@ -617,6 +647,85 @@ export default function ReservationDashboard() {
       );
     } finally {
       setGuestDeleteLoading(false);
+    }
+  }
+
+  async function resendGuestConfirmation() {
+    if (!guestDetails?.reservation?.id) return;
+
+    setResendingGuestEmail(true);
+    setGuestEmailMessage("");
+    setGuestEmailError(false);
+    setGuestAttendanceError("");
+    try {
+      const response = await fetch(
+        `/api/admin/rsvps/${encodeURIComponent(guestDetails.reservation.id)}`,
+        { method: "POST" }
+      );
+      const result = await response.json().catch(() => ({}));
+
+      if (response.status === 401) {
+        setAuthenticated(false);
+        throw new Error("Your admin session expired. Please sign in again.");
+      }
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to resend the RSVP email.");
+      }
+
+      setGuestEmailMessage(`Confirmation email sent to ${guestDetails.reservation.email}.`);
+    } catch (requestError) {
+      setGuestEmailError(true);
+      setGuestEmailMessage(
+        requestError.message || "Unable to resend the RSVP email."
+      );
+    } finally {
+      setResendingGuestEmail(false);
+    }
+  }
+
+  async function markGuestNotAttending() {
+    if (!guestDetails?.reservation?.id) return;
+
+    setUpdatingGuestAttendance(true);
+    setGuestAttendanceError("");
+    try {
+      const response = await fetch(
+        `/api/admin/rsvps/${encodeURIComponent(guestDetails.reservation.id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ attending: "no" })
+        }
+      );
+      const result = await response.json().catch(() => ({}));
+
+      if (response.status === 401) {
+        setAuthenticated(false);
+        throw new Error("Your admin session expired. Please sign in again.");
+      }
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to update the reservation.");
+      }
+
+      setGuestDetails((current) =>
+        current
+          ? {
+              ...current,
+              reservation_status: "no",
+              reservation: { ...current.reservation, attending: "no" }
+            }
+          : current
+      );
+      setGuestEmailMessage("");
+      setGuestEmailError(false);
+      setConfirmNotAttending(false);
+      setDirectoryReload((current) => current + 1);
+    } catch (requestError) {
+      setGuestAttendanceError(
+        requestError.message || "Unable to update the reservation."
+      );
+    } finally {
+      setUpdatingGuestAttendance(false);
     }
   }
 
@@ -1005,7 +1114,11 @@ export default function ReservationDashboard() {
                 </Text>
               )}
 
-              <SimpleGrid mt={5} columns={{ base: 2, lg: 4 }} spacing={3}>
+              <SimpleGrid
+                mt={5}
+                columns={{ base: 1, sm: 2, lg: 3 }}
+                spacing={3}
+              >
                 <CountMetric
                   label="Confirmed parties"
                   value={guestSummary.confirmedRsvps}
@@ -1020,11 +1133,6 @@ export default function ReservationDashboard() {
                   label="Companions"
                   value={guestSummary.companions}
                   note="Additional people included in party sizes"
-                />
-                <CountMetric
-                  label="Maybe"
-                  value={guestSummary.maybePeople}
-                  note={`${guestSummary.maybeRsvps} parties awaiting confirmation`}
                 />
               </SimpleGrid>
 
@@ -1205,7 +1313,7 @@ export default function ReservationDashboard() {
                           isNumeric
                         />
                         <GuestSortHeader
-                          label="RSVP status"
+                          label="Reservation status"
                           sortKey="status"
                           sort={directorySort}
                           onSort={toggleGuestSort}
@@ -1244,16 +1352,7 @@ export default function ReservationDashboard() {
                             <Td fontWeight="medium">{guest.full_name}</Td>
                             <Td isNumeric>{guest.allowed_seats}</Td>
                             <Td>
-                              <Badge
-                                colorScheme={
-                                  guest.has_responded ? "green" : "gray"
-                                }
-                                borderRadius="sm"
-                              >
-                                {guest.has_responded
-                                  ? "Responded"
-                                  : "Awaiting RSVP"}
-                              </Badge>
+                              <ReservationStatusBadge guest={guest} />
                             </Td>
                             <Td>
                               {guest.is_comming_only
@@ -1263,6 +1362,20 @@ export default function ReservationDashboard() {
                             <Td>{formatDate(guest.created_at)}</Td>
                             <Td>
                               <HStack spacing={2}>
+                                <Button
+                                  size="xs"
+                                  variant="ghost"
+                                  colorScheme="sage"
+                                  onClick={() => {
+                                    setGuestEmailMessage("");
+                                    setGuestEmailError(false);
+                                    setGuestAttendanceError("");
+                                    setConfirmNotAttending(false);
+                                    setGuestDetails(guest);
+                                  }}
+                                >
+                                  Details
+                                </Button>
                                 <Button
                                   size="xs"
                                   variant="outline"
@@ -1450,8 +1563,8 @@ export default function ReservationDashboard() {
                 >
                   {guestToDelete?.full_name}
                 </Text>{" "}
-                from the invitation guest list? Any RSVP they have already
-                submitted will remain in Reservations.
+                from the invitation guest list? Any reservation and RSVP they
+                submitted will also be permanently deleted.
               </Text>
               {guestDeleteError && (
                 <Text mt={3} color="red.600" fontSize="sm" role="alert">
@@ -1474,6 +1587,182 @@ export default function ReservationDashboard() {
                 loadingText="Deleting"
               >
                 Delete guest
+              </Button>
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
+
+        <Modal
+          isOpen={Boolean(guestDetails)}
+          onClose={() => setGuestDetails(null)}
+          isCentered
+          size="lg"
+          motionPreset="fade"
+        >
+          <ModalOverlay bg="blackAlpha.500" backdropFilter="blur(3px)" />
+          <ModalContent mx={4} bg="sage.50" borderRadius="sm">
+            <ModalHeader color="sage.900" fontFamily="heading">
+              Guest details
+            </ModalHeader>
+            <ModalCloseButton />
+            <ModalBody>
+              {guestDetails && (
+                <VStack align="stretch" spacing={5}>
+                  <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4}>
+                    <Detail label="Guest">{guestDetails.full_name}</Detail>
+                    <Detail label="Allowed seats">
+                      {guestDetails.allowed_seats}
+                    </Detail>
+                    <Detail label="Attendance requirement">
+                      {guestDetails.is_comming_only
+                        ? "Attendance required"
+                        : "May decline"}
+                    </Detail>
+                    <Detail label="Reservation status">
+                      <ReservationStatusBadge guest={guestDetails} />
+                    </Detail>
+                    <Detail label="Date added">
+                      {formatDate(guestDetails.created_at)}
+                    </Detail>
+                    <Detail label="Last updated">
+                      {formatDate(guestDetails.updated_at)}
+                    </Detail>
+                  </SimpleGrid>
+
+                  {guestDetails.reservation && (
+                    <>
+                      <Divider borderColor="sage.200" />
+                      <Text
+                        color="sage.800"
+                        fontSize="sm"
+                        fontWeight="semibold"
+                        textTransform="uppercase"
+                        letterSpacing="0.1em"
+                      >
+                        Reservation details
+                      </Text>
+                      <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4}>
+                        <Detail label="Email">
+                          {guestDetails.reservation.email}
+                        </Detail>
+                        <Detail label="Phone">
+                          {guestDetails.reservation.phone}
+                        </Detail>
+                        <Detail label="Party size">
+                          {guestDetails.reservation.guest_count}
+                        </Detail>
+                        <Detail label="Meal choice">
+                          {guestDetails.reservation.meal_choice}
+                        </Detail>
+                        <Detail label="Additional guests">
+                          {guestDetails.reservation.guest_names.join(", ")}
+                        </Detail>
+                        <Detail label="Submitted">
+                          {formatDate(guestDetails.reservation.submitted_at)}
+                        </Detail>
+                      </SimpleGrid>
+                      <Detail label="Message">
+                        {guestDetails.reservation.message}
+                      </Detail>
+                      <VStack align="stretch" spacing={3}>
+                        <HStack
+                          spacing={3}
+                          flexDir={{ base: "column", sm: "row" }}
+                          align={{ base: "stretch", sm: "center" }}
+                        >
+                          {guestDetails.reservation.attending !== "no" && (
+                            <Button
+                              variant="outline"
+                              colorScheme="sage"
+                              onClick={resendGuestConfirmation}
+                              isLoading={resendingGuestEmail}
+                              loadingText="Sending"
+                              isDisabled={updatingGuestAttendance}
+                            >
+                              Resend confirmation email
+                            </Button>
+                          )}
+                          {guestDetails.reservation.attending !== "no" &&
+                            !confirmNotAttending && (
+                              <Button
+                                variant="outline"
+                                colorScheme="red"
+                                onClick={() => {
+                                  setGuestAttendanceError("");
+                                  setConfirmNotAttending(true);
+                                }}
+                                isDisabled={resendingGuestEmail}
+                              >
+                                Mark as not attending
+                              </Button>
+                            )}
+                        </HStack>
+                        {guestEmailMessage && (
+                          <Text
+                            color={guestEmailError ? "red.600" : "green.700"}
+                            fontSize="sm"
+                            role={guestEmailError ? "alert" : "status"}
+                          >
+                            {guestEmailMessage}
+                          </Text>
+                        )}
+                        {confirmNotAttending && (
+                          <Box
+                            p={4}
+                            border="1px solid"
+                            borderColor="red.200"
+                            borderRadius="sm"
+                            bg="red.50"
+                          >
+                            <Text color="sage.800" fontSize="sm">
+                              Confirm that {guestDetails.full_name} can no
+                              longer attend? Their reservation status will be
+                              updated to declined.
+                            </Text>
+                            {guestAttendanceError && (
+                              <Text
+                                mt={2}
+                                color="red.600"
+                                fontSize="sm"
+                                role="alert"
+                              >
+                                {guestAttendanceError}
+                              </Text>
+                            )}
+                            <HStack mt={3} justify="flex-end" spacing={2}>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => setConfirmNotAttending(false)}
+                                isDisabled={updatingGuestAttendance}
+                              >
+                                Cancel
+                              </Button>
+                              <Button
+                                size="sm"
+                                colorScheme="red"
+                                onClick={markGuestNotAttending}
+                                isLoading={updatingGuestAttendance}
+                                loadingText="Updating"
+                              >
+                                Confirm update
+                              </Button>
+                            </HStack>
+                          </Box>
+                        )}
+                      </VStack>
+                    </>
+                  )}
+                </VStack>
+              )}
+            </ModalBody>
+            <ModalFooter>
+              <Button
+                variant="outline"
+                colorScheme="sage"
+                onClick={() => setGuestDetails(null)}
+              >
+                Close
               </Button>
             </ModalFooter>
           </ModalContent>
