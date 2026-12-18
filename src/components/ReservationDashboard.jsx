@@ -1135,8 +1135,8 @@ export default function ReservationDashboard() {
                         <Th isNumeric color="sage.700">
                           Seats
                         </Th>
-                        <Th color="sage.700">Attendance</Th>
                         <Th color="sage.700">RSVP status</Th>
+                        <Th color="sage.700">Attendance</Th>
                         <Th color="sage.700">Actions</Th>
                       </Tr>
                     </Thead>
@@ -1159,11 +1159,6 @@ export default function ReservationDashboard() {
                             <Td fontWeight="medium">{guest.full_name}</Td>
                             <Td isNumeric>{guest.allowed_seats}</Td>
                             <Td>
-                              {guest.is_comming_only
-                                ? "Attendance required"
-                                : "May decline"}
-                            </Td>
-                            <Td>
                               <Badge
                                 colorScheme={
                                   guest.has_responded ? "green" : "gray"
@@ -1174,6 +1169,11 @@ export default function ReservationDashboard() {
                                   ? "Responded"
                                   : "Awaiting RSVP"}
                               </Badge>
+                            </Td>
+                            <Td>
+                              {guest.is_comming_only
+                                ? "Attendance required"
+                                : "May decline"}
                             </Td>
                             <Td>
                               <HStack spacing={2}>
