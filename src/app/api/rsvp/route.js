@@ -127,6 +127,18 @@ export async function POST(request) {
       { status: 400 }
     );
   }
+  const normalizedGuestNames = guestNames
+    .map((name) => name.trim())
+    .filter(Boolean);
+  if (
+    attending === "yes" &&
+    normalizedGuestNames.length !== Math.max(0, guestCount - 1)
+  ) {
+    return NextResponse.json(
+      { error: "Please provide the name of each additional guest." },
+      { status: 400 }
+    );
+  }
 
   try {
     await connectToDatabase();
@@ -185,7 +197,8 @@ export async function POST(request) {
         typeof payload.meal_choice === "string"
           ? payload.meal_choice.slice(0, 40) || null
           : null,
-      guest_names: guestNames.map((name) => name.trim()).filter(Boolean),
+      guest_names:
+        attending === "yes" ? normalizedGuestNames : [],
       message:
         typeof payload.message === "string"
           ? payload.message.trim().slice(0, 2000) || null

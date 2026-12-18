@@ -69,7 +69,7 @@ function RSVPSection() {
       setForm((previous) => ({
         ...previous,
         full_name: result.full_name,
-        guest_count: "1"
+        guest_count: result.allowed_seats > 1 ? "" : "1"
       }));
       setStep("form");
     } catch (error) {
@@ -85,9 +85,28 @@ function RSVPSection() {
     const e = {};
     if (!form.full_name.trim()) e.full_name = "Please enter your full name.";
     if (!form.attending) e.attending = "Please select your attendance.";
+    if (
+      form.attending === "yes" &&
+      allowedSeats > 1 &&
+      !form.guest_count
+    ) {
+      e.guest_count = "Please select your number of guests.";
+    }
     if (!form.email.trim()) e.email = "Please enter your email address.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       e.email = "Please enter a valid email address.";
+    if (form.attending === "yes") {
+      const additionalGuestCount = Math.max(
+        0,
+        Number.parseInt(form.guest_count, 10) - 1
+      );
+      for (let index = 0; index < additionalGuestCount; index += 1) {
+        if (!form.guest_names[index]?.trim()) {
+          e[`guest_name_${index}`] =
+            `Please enter the name of guest ${index + 1}.`;
+        }
+      }
+    }
     return e;
   };
 
@@ -104,6 +123,13 @@ function RSVPSection() {
       setForm((prev) => ({ ...prev, [name]: value }));
     }
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+    if (name === "guest_count") {
+      setErrors((prev) =>
+        Object.fromEntries(
+          Object.entries(prev).filter(([key]) => !key.startsWith("guest_name_"))
+        )
+      );
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -127,9 +153,11 @@ function RSVPSection() {
           guest_count: parseInt(form.guest_count, 10),
           meal_choice: form.meal_choice || null,
           guest_names:
-            form.guest_names.filter((name) => name.trim()).length > 0
-              ? form.guest_names.filter((name) => name.trim())
-              : null,
+            form.attending === "yes"
+              ? form.guest_names
+                  .slice(0, Math.max(0, parseInt(form.guest_count, 10) - 1))
+                  .map((name) => name.trim())
+              : [],
           message: form.message.trim() || null
         })
       });
@@ -439,7 +467,10 @@ function RSVPSection() {
                       align="flex-start"
                     >
                       {allowedSeats > 0 && (
-                        <FormControl>
+                        <FormControl
+                          isRequired={allowedSeats > 1}
+                          isInvalid={!!errors.guest_count}
+                        >
                           <FormLabel
                             color="sage.600"
                             fontWeight="normal"
@@ -473,6 +504,7 @@ function RSVPSection() {
                               name="guest_count"
                               value={form.guest_count}
                               onChange={handleChange}
+                              placeholder="Select number of guests"
                               variant="flushed"
                               borderColor="sage.200"
                               _hover={{ borderColor: "sage.400" }}
@@ -493,68 +525,80 @@ function RSVPSection() {
                               ))}
                             </Select>
                           )}
+                          <FormErrorMessage>
+                            {errors.guest_count}
+                          </FormErrorMessage>
                         </FormControl>
                       )}
                     </HStack>
 
                     {/* Guest names — only when there are allowed guests */}
-                    {allowedSeats > 1 && (
-                      <VStack w="full" spacing={3}>
-                        <HStack justify="space-between" w="full">
-                          <FormLabel
-                            color="sage.600"
-                            fontWeight="normal"
-                            fontSize="xs"
-                            letterSpacing="0.12em"
-                            textTransform="uppercase"
-                            m={0}
-                          >
-                            Guest Names{" "}
-                            <Text as="span" color="sage.400">
-                              (optional)
-                            </Text>
-                          </FormLabel>
-                          <Badge
-                            colorScheme="green"
-                            borderRadius="full"
-                            px={3}
-                            py={1}
-                            fontSize="xs"
-                          >
-                            {`+${parseInt(form.guest_count, 10) - 1} guest${parseInt(form.guest_count, 10) - 1 > 1 ? "s" : ""} selected`}
-                          </Badge>
-                        </HStack>
-                        {Array.from(
-                          { length: parseInt(form.guest_count, 10) - 1 },
-                          (_, i) => i
-                        ).map((i) => (
-                          <FormControl key={i}>
+                    {allowedSeats > 1 &&
+                      parseInt(form.guest_count, 10) > 1 && (
+                        <VStack w="full" spacing={3}>
+                          <HStack justify="space-between" w="full">
                             <FormLabel
                               color="sage.600"
                               fontWeight="normal"
                               fontSize="xs"
                               letterSpacing="0.12em"
                               textTransform="uppercase"
+                              m={0}
                             >
-                              Guest {i + 1}
+                              Additional Guest Names{" "}
+                              <Text as="span" color="sage.400">
+                                (required)
+                              </Text>
                             </FormLabel>
-                            <Input
-                              name={`guest_name_${i}`}
-                              value={form.guest_names[i] || ""}
-                              onChange={handleChange}
-                              placeholder={`Name of guest ${i + 1}`}
-                              variant="flushed"
-                              borderColor="sage.200"
-                              _hover={{ borderColor: "sage.400" }}
-                              _focus={{
-                                borderColor: "sage.500",
-                                boxShadow: "none"
-                              }}
-                            />
-                          </FormControl>
-                        ))}
-                      </VStack>
-                    )}
+                            <Badge
+                              colorScheme="green"
+                              borderRadius="full"
+                              px={3}
+                              py={1}
+                              fontSize="xs"
+                            >
+                              {`+${parseInt(form.guest_count, 10) - 1} guest${parseInt(form.guest_count, 10) - 1 > 1 ? "s" : ""} selected`}
+                            </Badge>
+                          </HStack>
+                          {Array.from(
+                            { length: parseInt(form.guest_count, 10) - 1 },
+                            (_, i) => i
+                          ).map((i) => (
+                            <FormControl
+                              key={i}
+                              isRequired
+                              isInvalid={!!errors[`guest_name_${i}`]}
+                            >
+                              <FormLabel
+                                color="sage.600"
+                                fontWeight="normal"
+                                fontSize="xs"
+                                letterSpacing="0.12em"
+                                textTransform="uppercase"
+                              >
+                                Guest {i + 1} Name
+                              </FormLabel>
+                              <Input
+                                name={`guest_name_${i}`}
+                                value={form.guest_names[i] || ""}
+                                onChange={handleChange}
+                                isRequired
+                                placeholder={`Name of guest ${i + 1}`}
+                                variant="flushed"
+                                borderColor="sage.200"
+                                _hover={{ borderColor: "sage.400" }}
+                                _focus={{
+                                  borderColor: "sage.500",
+                                  boxShadow: "none"
+                                }}
+                              />
+                              <FormErrorMessage>
+                                {errors[`guest_name_${i}`]}
+                              </FormErrorMessage>
+                            </FormControl>
+                          ))}
+                        </VStack>
+                      )}
                   </VStack>
                 )}
 

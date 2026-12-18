@@ -1,16 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { RepeatIcon, ViewIcon, ViewOffIcon } from "@chakra-ui/icons";
 import {
   Badge,
   Box,
   Button,
+  Checkbox,
   Container,
   Divider,
   Flex,
+  FormControl,
+  FormLabel,
   Heading,
   HStack,
   Input,
+  InputGroup,
+  InputRightElement,
+  IconButton,
+  Modal,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalOverlay,
   Select,
   SimpleGrid,
   Spinner,
@@ -95,6 +109,7 @@ function CountMetric({ label, value, note }) {
 
 function LoginPanel({ onLogin, message, loading }) {
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
   async function handleSubmit(event) {
@@ -140,15 +155,30 @@ function LoginPanel({ onLogin, message, loading }) {
         <Text as="label" display="block" mb={2} color="sage.700" fontSize="sm">
           Admin password
         </Text>
-        <Input
-          autoComplete="current-password"
-          autoFocus
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          borderColor="sage.300"
-          _focus={{ borderColor: "sage.600", boxShadow: "0 0 0 1px #527a3e" }}
-        />
+        <InputGroup>
+          <Input
+            autoComplete="current-password"
+            autoFocus
+            type={showPassword ? "text" : "password"}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            pr="3rem"
+            borderColor="sage.300"
+            _focus={{ borderColor: "sage.600", boxShadow: "0 0 0 1px #527a3e" }}
+          />
+          <InputRightElement>
+            <IconButton
+              type="button"
+              variant="ghost"
+              size="sm"
+              colorScheme="sage"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              title={showPassword ? "Hide password" : "Show password"}
+              icon={showPassword ? <ViewOffIcon /> : <ViewIcon />}
+              onClick={() => setShowPassword((visible) => !visible)}
+            />
+          </InputRightElement>
+        </InputGroup>
         {(error || message) && (
           <Text mt={3} color="red.600" fontSize="sm" role="alert">
             {error || message}
@@ -199,6 +229,25 @@ export default function ReservationDashboard() {
   const [guestLoading, setGuestLoading] = useState(false);
   const [guestError, setGuestError] = useState("");
   const [guestExporting, setGuestExporting] = useState(false);
+  const [directoryGuests, setDirectoryGuests] = useState([]);
+  const [directoryTotal, setDirectoryTotal] = useState(0);
+  const [directoryPage, setDirectoryPage] = useState(1);
+  const [directoryPageCount, setDirectoryPageCount] = useState(1);
+  const [directoryLoading, setDirectoryLoading] = useState(false);
+  const [directoryError, setDirectoryError] = useState("");
+  const [directoryReload, setDirectoryReload] = useState(0);
+  const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
+  const [editingGuestId, setEditingGuestId] = useState("");
+  const [guestToDelete, setGuestToDelete] = useState(null);
+  const [guestDeleteLoading, setGuestDeleteLoading] = useState(false);
+  const [guestDeleteError, setGuestDeleteError] = useState("");
+  const [guestCreateLoading, setGuestCreateLoading] = useState(false);
+  const [guestCreateError, setGuestCreateError] = useState("");
+  const [guestForm, setGuestForm] = useState({
+    full_name: "",
+    allowed_seats: "0",
+    is_comming_only: false
+  });
 
   useEffect(() => {
     let active = true;
@@ -333,6 +382,57 @@ export default function ReservationDashboard() {
     };
   }, [authenticated, activeTab, search, guestPage]);
 
+  useEffect(() => {
+    if (!authenticated || activeTab !== 2) return undefined;
+
+    const controller = new AbortController();
+    const timer = setTimeout(
+      async () => {
+        setDirectoryLoading(true);
+        setDirectoryError("");
+        const params = new URLSearchParams({
+          q: search,
+          page: String(directoryPage)
+        });
+
+        try {
+          const response = await fetch(`/api/admin/guests?${params}`, {
+            cache: "no-store",
+            signal: controller.signal
+          });
+          const result = await response.json().catch(() => ({}));
+
+          if (response.status === 401) {
+            setAuthenticated(false);
+            setDirectoryGuests([]);
+            return;
+          }
+          if (!response.ok) {
+            throw new Error(result.error || "Unable to load the guest list.");
+          }
+
+          setDirectoryGuests(result.guests);
+          setDirectoryTotal(result.total);
+          setDirectoryPageCount(result.pageCount);
+        } catch (requestError) {
+          if (requestError.name !== "AbortError") {
+            setDirectoryError(
+              requestError.message || "Unable to load the guest list."
+            );
+          }
+        } finally {
+          if (!controller.signal.aborted) setDirectoryLoading(false);
+        }
+      },
+      search ? 250 : 0
+    );
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [authenticated, activeTab, search, directoryPage, directoryReload]);
+
   async function handleLogin(password, setError) {
     setLoginLoading(true);
     setLoginMessage("");
@@ -362,6 +462,111 @@ export default function ReservationDashboard() {
     setReservations([]);
     setSelectedId("");
     setGuestParties([]);
+    setDirectoryGuests([]);
+  }
+
+  function openCreateGuestModal() {
+    setEditingGuestId("");
+    setGuestForm({
+      full_name: "",
+      allowed_seats: "0",
+      is_comming_only: false
+    });
+    setGuestCreateError("");
+    setIsGuestModalOpen(true);
+  }
+
+  function openEditGuestModal(guest) {
+    setEditingGuestId(guest.id);
+    setGuestForm({
+      full_name: guest.full_name,
+      allowed_seats: String(guest.allowed_seats),
+      is_comming_only: guest.is_comming_only
+    });
+    setGuestCreateError("");
+    setIsGuestModalOpen(true);
+  }
+
+  async function handleSaveGuest(event) {
+    event.preventDefault();
+    setGuestCreateLoading(true);
+    setGuestCreateError("");
+
+    try {
+      const response = await fetch(
+        editingGuestId
+          ? `/api/admin/guests/${encodeURIComponent(editingGuestId)}`
+          : "/api/admin/guests",
+        {
+          method: editingGuestId ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            full_name: guestForm.full_name.trim(),
+            allowed_seats: Number(guestForm.allowed_seats),
+            is_comming_only: guestForm.is_comming_only
+          })
+        }
+      );
+      const result = await response.json().catch(() => ({}));
+
+      if (response.status === 401) {
+        setAuthenticated(false);
+        throw new Error("Your admin session expired. Please sign in again.");
+      }
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to save the guest.");
+      }
+
+      setIsGuestModalOpen(false);
+      setEditingGuestId("");
+      setGuestForm({
+        full_name: "",
+        allowed_seats: "0",
+        is_comming_only: false
+      });
+      setSearch("");
+      setDirectoryPage(1);
+      setDirectoryReload((current) => current + 1);
+    } catch (requestError) {
+      setGuestCreateError(
+        requestError.message || "Unable to create the guest."
+      );
+    } finally {
+      setGuestCreateLoading(false);
+    }
+  }
+
+  async function handleDeleteGuest() {
+    if (!guestToDelete) return;
+
+    setGuestDeleteLoading(true);
+    setGuestDeleteError("");
+    try {
+      const response = await fetch(
+        `/api/admin/guests/${encodeURIComponent(guestToDelete.id)}`,
+        { method: "DELETE" }
+      );
+      const result = await response.json().catch(() => ({}));
+
+      if (response.status === 401) {
+        setAuthenticated(false);
+        throw new Error("Your admin session expired. Please sign in again.");
+      }
+      if (!response.ok) {
+        throw new Error(result.error || "Unable to delete the guest.");
+      }
+
+      setGuestToDelete(null);
+      setSearch("");
+      setDirectoryPage(1);
+      setDirectoryReload((current) => current + 1);
+    } catch (requestError) {
+      setGuestDeleteError(
+        requestError.message || "Unable to delete the guest."
+      );
+    } finally {
+      setGuestDeleteLoading(false);
+    }
   }
 
   async function downloadGuestList() {
@@ -390,10 +595,19 @@ export default function ReservationDashboard() {
       link.remove();
       window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
     } catch (requestError) {
-      setGuestError(requestError.message || "Unable to download the guest list.");
+      setGuestError(
+        requestError.message || "Unable to download the guest list."
+      );
     } finally {
       setGuestExporting(false);
     }
+  }
+
+  function refreshInvitationGuestList() {
+    setSearch("");
+    setDirectoryPage(1);
+    setDirectoryError("");
+    setDirectoryReload((current) => current + 1);
   }
 
   if (!initialized) {
@@ -461,6 +675,7 @@ export default function ReservationDashboard() {
           <TabList>
             <Tab>Reservations</Tab>
             <Tab>Guest count</Tab>
+            <Tab>Invitation guest list</Tab>
           </TabList>
           <TabPanels>
             <TabPanel px={0}>
@@ -478,6 +693,7 @@ export default function ReservationDashboard() {
                     setSearch(event.target.value);
                     setPage(1);
                     setGuestPage(1);
+                    setDirectoryPage(1);
                   }}
                   bg="white"
                   borderColor="sage.200"
@@ -703,6 +919,7 @@ export default function ReservationDashboard() {
                     setSearch(event.target.value);
                     setPage(1);
                     setGuestPage(1);
+                    setDirectoryPage(1);
                   }}
                   bg="white"
                   borderColor="sage.200"
@@ -853,8 +1070,328 @@ export default function ReservationDashboard() {
                 attendees.
               </Text>
             </TabPanel>
+
+            <TabPanel px={0}>
+              <Flex
+                gap={3}
+                align={{ base: "stretch", md: "center" }}
+                direction={{ base: "column", md: "row" }}
+              >
+                <Input
+                  aria-label="Search invitation guests"
+                  maxW={{ md: "sm" }}
+                  placeholder="Search guest names"
+                  value={search}
+                  onChange={(event) => {
+                    setSearch(event.target.value);
+                    setPage(1);
+                    setGuestPage(1);
+                    setDirectoryPage(1);
+                  }}
+                  bg="white"
+                  borderColor="sage.200"
+                />
+                <Text ml={{ md: "auto" }} color="sage.600" fontSize="sm">
+                  {directoryTotal} invited{" "}
+                  {directoryTotal === 1 ? "guest" : "guests"}
+                  {" · "}page {directoryPage} of {directoryPageCount}
+                </Text>
+                <HStack spacing={2}>
+                  <IconButton
+                    variant="outline"
+                    colorScheme="sage"
+                    onClick={refreshInvitationGuestList}
+                    isLoading={directoryLoading}
+                    loadingText=""
+                    aria-label="Refresh invitation guest list"
+                    title="Refresh guest list"
+                    icon={<RepeatIcon />}
+                  />
+                  <Button colorScheme="sage" onClick={openCreateGuestModal}>
+                    Add guest
+                  </Button>
+                </HStack>
+              </Flex>
+
+              {directoryError && (
+                <Text mt={4} color="red.600" fontSize="sm" role="alert">
+                  {directoryError}
+                </Text>
+              )}
+
+              <Box
+                mt={5}
+                overflow="hidden"
+                border="1px solid"
+                borderColor="sage.200"
+                borderRadius="sm"
+                bg="white"
+              >
+                <TableContainer>
+                  <Table size="sm">
+                    <Thead bg="sage.50">
+                      <Tr>
+                        <Th color="sage.700">Guest</Th>
+                        <Th isNumeric color="sage.700">
+                          Seats
+                        </Th>
+                        <Th color="sage.700">Attendance</Th>
+                        <Th color="sage.700">RSVP status</Th>
+                        <Th color="sage.700">Actions</Th>
+                      </Tr>
+                    </Thead>
+                    <Tbody>
+                      {directoryLoading && directoryGuests.length === 0 ? (
+                        <Tr>
+                          <Td colSpan={5} py={8} textAlign="center">
+                            <Spinner size="sm" color="sage.600" />
+                          </Td>
+                        </Tr>
+                      ) : directoryGuests.length === 0 ? (
+                        <Tr>
+                          <Td colSpan={5} py={8} color="sage.600">
+                            No invitation guests found.
+                          </Td>
+                        </Tr>
+                      ) : (
+                        directoryGuests.map((guest) => (
+                          <Tr key={guest.id}>
+                            <Td fontWeight="medium">{guest.full_name}</Td>
+                            <Td isNumeric>{guest.allowed_seats}</Td>
+                            <Td>
+                              {guest.is_comming_only
+                                ? "Attendance required"
+                                : "May decline"}
+                            </Td>
+                            <Td>
+                              <Badge
+                                colorScheme={
+                                  guest.has_responded ? "green" : "gray"
+                                }
+                                borderRadius="sm"
+                              >
+                                {guest.has_responded
+                                  ? "Responded"
+                                  : "Awaiting RSVP"}
+                              </Badge>
+                            </Td>
+                            <Td>
+                              <HStack spacing={2}>
+                                <Button
+                                  size="xs"
+                                  variant="outline"
+                                  colorScheme="sage"
+                                  onClick={() => openEditGuestModal(guest)}
+                                >
+                                  Edit
+                                </Button>
+                                <Button
+                                  size="xs"
+                                  variant="ghost"
+                                  colorScheme="red"
+                                  onClick={() => {
+                                    setGuestDeleteError("");
+                                    setGuestToDelete(guest);
+                                  }}
+                                >
+                                  Delete
+                                </Button>
+                              </HStack>
+                            </Td>
+                          </Tr>
+                        ))
+                      )}
+                    </Tbody>
+                  </Table>
+                </TableContainer>
+                <Flex
+                  justify="space-between"
+                  align="center"
+                  px={4}
+                  py={3}
+                  borderTop="1px solid"
+                  borderColor="sage.100"
+                >
+                  <Button
+                    size="xs"
+                    variant="outline"
+                    colorScheme="sage"
+                    isDisabled={directoryPage <= 1 || directoryLoading}
+                    onClick={() => setDirectoryPage((current) => current - 1)}
+                  >
+                    Previous
+                  </Button>
+                  <Text color="sage.500" fontSize="xs">
+                    {directoryLoading
+                      ? "Updating…"
+                      : `${directoryGuests.length} guests shown`}
+                  </Text>
+                  <Button
+                    size="xs"
+                    variant="outline"
+                    colorScheme="sage"
+                    isDisabled={
+                      directoryPage >= directoryPageCount || directoryLoading
+                    }
+                    onClick={() => setDirectoryPage((current) => current + 1)}
+                  >
+                    Next
+                  </Button>
+                </Flex>
+              </Box>
+            </TabPanel>
           </TabPanels>
         </Tabs>
+
+        <Modal
+          isOpen={isGuestModalOpen}
+          onClose={() => setIsGuestModalOpen(false)}
+          isCentered
+          motionPreset="fade"
+        >
+          <ModalOverlay bg="blackAlpha.500" backdropFilter="blur(3px)" />
+          <ModalContent mx={4} bg="sage.50" borderRadius="sm">
+            <Box as="form" onSubmit={handleSaveGuest}>
+              <ModalHeader color="sage.900" fontFamily="heading">
+                {editingGuestId
+                  ? "Edit invitation guest"
+                  : "Add an invitation guest"}
+              </ModalHeader>
+              <ModalCloseButton type="button" />
+              <ModalBody>
+                <VStack spacing={5} align="stretch">
+                  <FormControl isRequired>
+                    <FormLabel color="sage.700">Guest name</FormLabel>
+                    <Input
+                      autoFocus
+                      autoComplete="name"
+                      maxLength={120}
+                      value={guestForm.full_name}
+                      onChange={(event) =>
+                        setGuestForm((current) => ({
+                          ...current,
+                          full_name: event.target.value
+                        }))
+                      }
+                      placeholder="Enter the name as it appears on the invitation"
+                      bg="white"
+                      borderColor="sage.200"
+                    />
+                  </FormControl>
+                  <FormControl isRequired>
+                    <FormLabel color="sage.700">Allowed seats</FormLabel>
+                    <Select
+                      value={guestForm.allowed_seats}
+                      onChange={(event) =>
+                        setGuestForm((current) => ({
+                          ...current,
+                          allowed_seats: event.target.value
+                        }))
+                      }
+                      bg="white"
+                      borderColor="sage.200"
+                    >
+                      {Array.from({ length: 11 }, (_, seats) => (
+                        <option key={seats} value={seats}>
+                          {seats} {seats === 1 ? "seat" : "seats"}
+                        </option>
+                      ))}
+                    </Select>
+                  </FormControl>
+                  <Checkbox
+                    colorScheme="sage"
+                    isChecked={guestForm.is_comming_only}
+                    onChange={(event) =>
+                      setGuestForm((current) => ({
+                        ...current,
+                        is_comming_only: event.target.checked
+                      }))
+                    }
+                  >
+                    Attendance is required
+                  </Checkbox>
+                  {guestCreateError && (
+                    <Text color="red.600" fontSize="sm" role="alert">
+                      {guestCreateError}
+                    </Text>
+                  )}
+                </VStack>
+              </ModalBody>
+              <ModalFooter gap={3}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setIsGuestModalOpen(false)}
+                  isDisabled={guestCreateLoading}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  colorScheme="sage"
+                  isLoading={guestCreateLoading}
+                  isDisabled={!guestForm.full_name.trim()}
+                >
+                  {editingGuestId ? "Save changes" : "Create guest"}
+                </Button>
+              </ModalFooter>
+            </Box>
+          </ModalContent>
+        </Modal>
+
+        <Modal
+          isOpen={Boolean(guestToDelete)}
+          onClose={() => {
+            if (!guestDeleteLoading) setGuestToDelete(null);
+          }}
+          isCentered
+          motionPreset="fade"
+        >
+          <ModalOverlay bg="blackAlpha.500" backdropFilter="blur(3px)" />
+          <ModalContent mx={4} bg="sage.50" borderRadius="sm">
+            <ModalHeader color="sage.900" fontFamily="heading">
+              Delete this guest?
+            </ModalHeader>
+            <ModalCloseButton isDisabled={guestDeleteLoading} />
+            <ModalBody>
+              <Text color="sage.700">
+                Remove{" "}
+                <Text
+                  as="span"
+                  color="sage.900"
+                  fontWeight="bold"
+                  textTransform="uppercase"
+                >
+                  {guestToDelete?.full_name}
+                </Text>{" "}
+                from the invitation guest list? Any RSVP they have already
+                submitted will remain in Reservations.
+              </Text>
+              {guestDeleteError && (
+                <Text mt={3} color="red.600" fontSize="sm" role="alert">
+                  {guestDeleteError}
+                </Text>
+              )}
+            </ModalBody>
+            <ModalFooter gap={3}>
+              <Button
+                variant="ghost"
+                onClick={() => setGuestToDelete(null)}
+                isDisabled={guestDeleteLoading}
+              >
+                Cancel
+              </Button>
+              <Button
+                colorScheme="red"
+                onClick={handleDeleteGuest}
+                isLoading={guestDeleteLoading}
+                loadingText="Deleting"
+              >
+                Delete guest
+              </Button>
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
       </Container>
     </Box>
   );

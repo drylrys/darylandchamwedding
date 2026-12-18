@@ -468,7 +468,7 @@ function EntourageSection() {
             fontWeight="300"
             letterSpacing="0.06em"
           >
-            Banner Bearer
+            Banner Bearers
           </Text>
           <Box w="12" h="px" bg="sage.300" mx="auto" />
           <NameList names={bannerBearers} />
