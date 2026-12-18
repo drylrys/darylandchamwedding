@@ -21,7 +21,9 @@ export async function GET(request) {
     const guest = await Guest.findOne({
       normalized_name: normalizeGuestName(name)
     })
-      .select("full_name allowed_seats is_comming_only rsvp_id")
+      .select(
+        "full_name allowed_seats is_comming_only rsvp_id admin_marked_not_attending"
+      )
       .lean();
 
     if (!guest) {
@@ -31,6 +33,16 @@ export async function GET(request) {
             "We couldn't find your name on the guest list. Check the spelling or contact us."
         },
         { status: 404 }
+      );
+    }
+
+    if (guest.admin_marked_not_attending) {
+      return NextResponse.json(
+        {
+          alreadyResponded: true,
+          error: "Your invitation has been marked as not attending."
+        },
+        { status: 409 }
       );
     }
 
@@ -152,6 +164,16 @@ export async function POST(request) {
             "We couldn't find your name on the guest list. Check the spelling or contact us."
         },
         { status: 404 }
+      );
+    }
+
+    if (guest.admin_marked_not_attending) {
+      return NextResponse.json(
+        {
+          alreadyResponded: true,
+          error: "Your invitation has been marked as not attending."
+        },
+        { status: 409 }
       );
     }
 

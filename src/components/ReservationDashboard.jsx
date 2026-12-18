@@ -684,13 +684,16 @@ export default function ReservationDashboard() {
   }
 
   async function markGuestNotAttending() {
-    if (!guestDetails?.reservation?.id) return;
+    if (!guestDetails?.id) return;
 
     setUpdatingGuestAttendance(true);
     setGuestAttendanceError("");
     try {
+      const hasReservation = Boolean(guestDetails.reservation?.id);
       const response = await fetch(
-        `/api/admin/rsvps/${encodeURIComponent(guestDetails.reservation.id)}`,
+        hasReservation
+          ? `/api/admin/rsvps/${encodeURIComponent(guestDetails.reservation.id)}`
+          : `/api/admin/guests/${encodeURIComponent(guestDetails.id)}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
@@ -704,7 +707,7 @@ export default function ReservationDashboard() {
         throw new Error("Your admin session expired. Please sign in again.");
       }
       if (!response.ok) {
-        throw new Error(result.error || "Unable to update the reservation.");
+        throw new Error(result.error || "Unable to update the guest status.");
       }
 
       setGuestDetails((current) =>
@@ -712,7 +715,10 @@ export default function ReservationDashboard() {
           ? {
               ...current,
               reservation_status: "no",
-              reservation: { ...current.reservation, attending: "no" }
+              admin_marked_not_attending: !hasReservation,
+              reservation: current.reservation
+                ? { ...current.reservation, attending: "no" }
+                : null
             }
           : current
       );
@@ -1664,95 +1670,96 @@ export default function ReservationDashboard() {
                       <Detail label="Message">
                         {guestDetails.reservation.message}
                       </Detail>
-                      <VStack align="stretch" spacing={3}>
-                        <HStack
-                          spacing={3}
-                          flexDir={{ base: "column", sm: "row" }}
-                          align={{ base: "stretch", sm: "center" }}
-                        >
-                          {guestDetails.reservation.attending !== "no" && (
-                            <Button
-                              variant="outline"
-                              colorScheme="sage"
-                              onClick={resendGuestConfirmation}
-                              isLoading={resendingGuestEmail}
-                              loadingText="Sending"
-                              isDisabled={updatingGuestAttendance}
-                            >
-                              Resend confirmation email
-                            </Button>
-                          )}
-                          {guestDetails.reservation.attending !== "no" &&
-                            !confirmNotAttending && (
-                              <Button
-                                variant="outline"
-                                colorScheme="red"
-                                onClick={() => {
-                                  setGuestAttendanceError("");
-                                  setConfirmNotAttending(true);
-                                }}
-                                isDisabled={resendingGuestEmail}
-                              >
-                                Mark as not attending
-                              </Button>
-                            )}
-                        </HStack>
-                        {guestEmailMessage && (
-                          <Text
-                            color={guestEmailError ? "red.600" : "green.700"}
-                            fontSize="sm"
-                            role={guestEmailError ? "alert" : "status"}
-                          >
-                            {guestEmailMessage}
-                          </Text>
-                        )}
-                        {confirmNotAttending && (
-                          <Box
-                            p={4}
-                            border="1px solid"
-                            borderColor="red.200"
-                            borderRadius="sm"
-                            bg="red.50"
-                          >
-                            <Text color="sage.800" fontSize="sm">
-                              Confirm that {guestDetails.full_name} can no
-                              longer attend? Their reservation status will be
-                              updated to declined.
-                            </Text>
-                            {guestAttendanceError && (
-                              <Text
-                                mt={2}
-                                color="red.600"
-                                fontSize="sm"
-                                role="alert"
-                              >
-                                {guestAttendanceError}
-                              </Text>
-                            )}
-                            <HStack mt={3} justify="flex-end" spacing={2}>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                onClick={() => setConfirmNotAttending(false)}
-                                isDisabled={updatingGuestAttendance}
-                              >
-                                Cancel
-                              </Button>
-                              <Button
-                                size="sm"
-                                colorScheme="red"
-                                onClick={markGuestNotAttending}
-                                isLoading={updatingGuestAttendance}
-                                loadingText="Updating"
-                              >
-                                Confirm update
-                              </Button>
-                            </HStack>
-                          </Box>
-                        )}
-                      </VStack>
                     </>
                   )}
+                  <VStack align="stretch" spacing={3}>
+                    <HStack
+                      spacing={3}
+                      flexDir={{ base: "column", sm: "row" }}
+                      align={{ base: "stretch", sm: "center" }}
+                    >
+                      {guestDetails.reservation &&
+                        guestDetails.reservation.attending !== "no" && (
+                          <Button
+                            variant="outline"
+                            colorScheme="sage"
+                            onClick={resendGuestConfirmation}
+                            isLoading={resendingGuestEmail}
+                            loadingText="Sending"
+                            isDisabled={updatingGuestAttendance}
+                          >
+                            Resend confirmation email
+                          </Button>
+                        )}
+                      {guestDetails.reservation?.attending !== "no" &&
+                        !guestDetails.admin_marked_not_attending &&
+                        !confirmNotAttending && (
+                          <Button
+                            variant="outline"
+                            colorScheme="red"
+                            onClick={() => {
+                              setGuestAttendanceError("");
+                              setConfirmNotAttending(true);
+                            }}
+                            isDisabled={resendingGuestEmail}
+                          >
+                            Mark as not attending
+                          </Button>
+                        )}
+                    </HStack>
+                    {guestEmailMessage && (
+                      <Text
+                        color={guestEmailError ? "red.600" : "green.700"}
+                        fontSize="sm"
+                        role={guestEmailError ? "alert" : "status"}
+                      >
+                        {guestEmailMessage}
+                      </Text>
+                    )}
+                    {confirmNotAttending && (
+                      <Box
+                        p={4}
+                        border="1px solid"
+                        borderColor="red.200"
+                        borderRadius="sm"
+                        bg="red.50"
+                      >
+                        <Text color="sage.800" fontSize="sm">
+                          Confirm that {guestDetails.full_name} can no longer
+                          attend? Their status will be updated to declined.
+                        </Text>
+                        {guestAttendanceError && (
+                          <Text
+                            mt={2}
+                            color="red.600"
+                            fontSize="sm"
+                            role="alert"
+                          >
+                            {guestAttendanceError}
+                          </Text>
+                        )}
+                        <HStack mt={3} justify="flex-end" spacing={2}>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setConfirmNotAttending(false)}
+                            isDisabled={updatingGuestAttendance}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            size="sm"
+                            colorScheme="red"
+                            onClick={markGuestNotAttending}
+                            isLoading={updatingGuestAttendance}
+                            loadingText="Updating"
+                          >
+                            Confirm update
+                          </Button>
+                        </HStack>
+                      </Box>
+                    )}
+                  </VStack>
                 </VStack>
               )}
             </ModalBody>

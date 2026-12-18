@@ -12,6 +12,7 @@ const guestSchema = new mongoose.Schema(
       default: 1
     },
     is_comming_only: { type: Boolean, default: false },
+    admin_marked_not_attending: { type: Boolean, default: false },
     rsvp_id: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "RSVP",

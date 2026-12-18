@@ -42,6 +42,35 @@ export async function PATCH(request, { params }) {
     );
   }
 
+  if (payload.attending === "no") {
+    try {
+      await connectToDatabase();
+      const guest = await Guest.findByIdAndUpdate(
+        id,
+        { $set: { admin_marked_not_attending: true } },
+        { new: true }
+      ).select("_id");
+
+      if (!guest) {
+        return NextResponse.json(
+          { error: "Guest not found." },
+          { status: 404 }
+        );
+      }
+
+      return NextResponse.json(
+        { ok: true, attendance: "no" },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    } catch (error) {
+      console.error("Admin guest attendance update failed:", error);
+      return NextResponse.json(
+        { error: "Unable to update the guest status." },
+        { status: 500, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+  }
+
   const fullName =
     typeof payload.full_name === "string"
       ? payload.full_name.trim().replace(/\s+/g, " ")

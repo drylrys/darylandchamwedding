@@ -57,7 +57,7 @@ export async function GET(request) {
     const [guests, total] = await Promise.all([
       Guest.find(filter)
         .select(
-          "full_name allowed_seats is_comming_only rsvp_id createdAt updatedAt"
+          "full_name allowed_seats is_comming_only admin_marked_not_attending rsvp_id createdAt updatedAt"
         )
         .populate({
           path: "rsvp_id",
@@ -88,7 +88,11 @@ export async function GET(request) {
             has_responded: Boolean(guest.rsvp_id),
             reservation_status:
               reservation?.attending ||
+              (guest.admin_marked_not_attending ? "no" : null) ||
               (guest.rsvp_id ? "responded" : "pending"),
+            admin_marked_not_attending: Boolean(
+              guest.admin_marked_not_attending
+            ),
             reservation: reservation
               ? {
                   id: reservation._id.toString(),
