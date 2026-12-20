@@ -306,6 +306,7 @@ export default function ReservationDashboard() {
   const [guestEmailMessage, setGuestEmailMessage] = useState("");
   const [guestEmailError, setGuestEmailError] = useState(false);
   const [confirmNotAttending, setConfirmNotAttending] = useState(false);
+  const [confirmAttending, setConfirmAttending] = useState(false);
   const [updatingGuestAttendance, setUpdatingGuestAttendance] = useState(false);
   const [guestAttendanceError, setGuestAttendanceError] = useState("");
   const [isGuestModalOpen, setIsGuestModalOpen] = useState(false);
@@ -452,7 +453,7 @@ export default function ReservationDashboard() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [authenticated, activeTab, search, guestPage]);
+  }, [authenticated, activeTab, search, guestPage, directoryReload]);
 
   useEffect(() => {
     if (!authenticated || activeTab !== 2) return undefined;
@@ -683,21 +684,18 @@ export default function ReservationDashboard() {
     }
   }
 
-  async function markGuestNotAttending() {
+  async function setGuestAttendance(attending) {
     if (!guestDetails?.id) return;
 
     setUpdatingGuestAttendance(true);
     setGuestAttendanceError("");
     try {
-      const hasReservation = Boolean(guestDetails.reservation?.id);
       const response = await fetch(
-        hasReservation
-          ? `/api/admin/rsvps/${encodeURIComponent(guestDetails.reservation.id)}`
-          : `/api/admin/guests/${encodeURIComponent(guestDetails.id)}`,
+        `/api/admin/guests/${encodeURIComponent(guestDetails.id)}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ attending: "no" })
+          body: JSON.stringify({ attending })
         }
       );
       const result = await response.json().catch(() => ({}));
@@ -707,28 +705,39 @@ export default function ReservationDashboard() {
         throw new Error("Your admin session expired. Please sign in again.");
       }
       if (!response.ok) {
-        throw new Error(result.error || "Unable to update the guest status.");
+        throw new Error(result.error || "Unable to update guest attendance.");
       }
 
       setGuestDetails((current) =>
         current
           ? {
               ...current,
-              reservation_status: "no",
-              admin_marked_not_attending: !hasReservation,
+              reservation_status: attending,
+              admin_marked_not_attending: false,
               reservation: current.reservation
-                ? { ...current.reservation, attending: "no" }
-                : null
+                ? { ...current.reservation, attending }
+                : {
+                    id: result.reservation.id,
+                    attending,
+                    guest_count: 1,
+                    guest_names: [],
+                    email: null,
+                    phone: null,
+                    meal_choice: null,
+                    message: null,
+                    submitted_at: new Date().toISOString()
+                  }
             }
           : current
       );
       setGuestEmailMessage("");
       setGuestEmailError(false);
       setConfirmNotAttending(false);
+      setConfirmAttending(false);
       setDirectoryReload((current) => current + 1);
     } catch (requestError) {
       setGuestAttendanceError(
-        requestError.message || "Unable to update the reservation."
+        requestError.message || "Unable to update guest attendance."
       );
     } finally {
       setUpdatingGuestAttendance(false);
@@ -1377,6 +1386,7 @@ export default function ReservationDashboard() {
                                     setGuestEmailError(false);
                                     setGuestAttendanceError("");
                                     setConfirmNotAttending(false);
+                                    setConfirmAttending(false);
                                     setGuestDetails(guest);
                                   }}
                                 >
@@ -1678,7 +1688,7 @@ export default function ReservationDashboard() {
                       flexDir={{ base: "column", sm: "row" }}
                       align={{ base: "stretch", sm: "center" }}
                     >
-                      {guestDetails.reservation &&
+                      {guestDetails.reservation?.email &&
                         guestDetails.reservation.attending !== "no" && (
                           <Button
                             variant="outline"
@@ -1692,7 +1702,7 @@ export default function ReservationDashboard() {
                           </Button>
                         )}
                       {guestDetails.reservation?.attending !== "no" &&
-                        !guestDetails.admin_marked_not_attending &&
+                        guestDetails.reservation_status !== "no" &&
                         !confirmNotAttending && (
                           <Button
                             variant="outline"
@@ -1704,6 +1714,21 @@ export default function ReservationDashboard() {
                             isDisabled={resendingGuestEmail}
                           >
                             Mark as not attending
+                          </Button>
+                        )}
+                      {guestDetails.reservation?.attending !== "yes" &&
+                        guestDetails.reservation_status !== "yes" &&
+                        !confirmAttending && (
+                          <Button
+                            variant="outline"
+                            colorScheme="green"
+                            onClick={() => {
+                              setGuestAttendanceError("");
+                              setConfirmAttending(true);
+                            }}
+                            isDisabled={resendingGuestEmail}
+                          >
+                            Mark as attending
                           </Button>
                         )}
                     </HStack>
@@ -1750,11 +1775,54 @@ export default function ReservationDashboard() {
                           <Button
                             size="sm"
                             colorScheme="red"
-                            onClick={markGuestNotAttending}
+                            onClick={() => setGuestAttendance("no")}
                             isLoading={updatingGuestAttendance}
                             loadingText="Updating"
                           >
                             Confirm update
+                          </Button>
+                        </HStack>
+                      </Box>
+                    )}
+                    {confirmAttending && (
+                      <Box
+                        p={4}
+                        border="1px solid"
+                        borderColor="green.200"
+                        borderRadius="sm"
+                        bg="green.50"
+                      >
+                        <Text color="sage.800" fontSize="sm">
+                          Mark {guestDetails.full_name} as attending? This will
+                          record one attendee.
+                        </Text>
+                        {guestAttendanceError && (
+                          <Text
+                            mt={2}
+                            color="red.600"
+                            fontSize="sm"
+                            role="alert"
+                          >
+                            {guestAttendanceError}
+                          </Text>
+                        )}
+                        <HStack mt={3} justify="flex-end" spacing={2}>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setConfirmAttending(false)}
+                            isDisabled={updatingGuestAttendance}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            size="sm"
+                            colorScheme="green"
+                            onClick={() => setGuestAttendance("yes")}
+                            isLoading={updatingGuestAttendance}
+                            loadingText="Updating"
+                          >
+                            Confirm attending
                           </Button>
                         </HStack>
                       </Box>

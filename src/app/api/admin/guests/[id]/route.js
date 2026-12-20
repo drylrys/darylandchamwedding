@@ -42,14 +42,10 @@ export async function PATCH(request, { params }) {
     );
   }
 
-  if (payload.attending === "no") {
+  if (["yes", "no"].includes(payload.attending)) {
     try {
       await connectToDatabase();
-      const guest = await Guest.findByIdAndUpdate(
-        id,
-        { $set: { admin_marked_not_attending: true } },
-        { new: true }
-      ).select("_id");
+      const guest = await Guest.findById(id).select("_id full_name rsvp_id");
 
       if (!guest) {
         return NextResponse.json(
@@ -58,14 +54,51 @@ export async function PATCH(request, { params }) {
         );
       }
 
+      let reservation = guest.rsvp_id
+        ? await RSVP.findById(guest.rsvp_id)
+        : null;
+      if (!reservation) {
+        reservation = await RSVP.findOne({ guest_id: guest._id });
+      }
+
+      if (reservation) {
+        reservation.attending = payload.attending;
+        await reservation.save();
+      } else {
+        reservation = await RSVP.create({
+          guest_id: guest._id,
+          full_name: guest.full_name,
+          email: null,
+          attending: payload.attending,
+          guest_count: 1,
+          guest_names: []
+        });
+      }
+
+      await Guest.updateOne(
+        { _id: guest._id },
+        {
+          $set: {
+            rsvp_id: reservation._id,
+            admin_marked_not_attending: false
+          }
+        }
+      );
+
       return NextResponse.json(
-        { ok: true, attendance: "no" },
+        {
+          ok: true,
+          reservation: {
+            id: reservation._id.toString(),
+            attending: reservation.attending
+          }
+        },
         { headers: { "Cache-Control": "no-store" } }
       );
     } catch (error) {
       console.error("Admin guest attendance update failed:", error);
       return NextResponse.json(
-        { error: "Unable to update the guest status." },
+        { error: "Unable to update the guest attendance." },
         { status: 500, headers: { "Cache-Control": "no-store" } }
       );
     }
