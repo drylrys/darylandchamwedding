@@ -9,7 +9,7 @@ const outfitGroups = [
         image: "/images/optimized/outfit-entourage.webp",
         title: "Entourage outfit guide",
         width: 594,
-        height: 925
+        height: 898
       }
     ]
   },
@@ -17,16 +17,16 @@ const outfitGroups = [
     label: "Guests",
     looks: [
       {
-        image: "/images/optimized/guests-outfit-men.webp",
+        image: "/images/optimized/outfit-men-guests.webp",
         title: "Men's guest outfit guide",
-        width: 1600,
-        height: 1131
+        width: 869,
+        height: 897
       },
       {
-        image: "/images/optimized/guests-outfit-women.webp",
+        image: "/images/optimized/outfit-women-guests.webp",
         title: "Women's guest outfit guide",
-        width: 1600,
-        height: 1131
+        width: 894,
+        height: 858
       }
     ]
   }
@@ -158,7 +158,6 @@ function DressCodeSection() {
                       display="flex"
                       alignItems="center"
                       justifyContent="center"
-                      bg="white"
                     >
                       <Image
                         src={look.image}
