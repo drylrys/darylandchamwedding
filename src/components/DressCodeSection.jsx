@@ -1,14 +1,34 @@
 import { Box, HStack, Image, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import Section from "./Section";
 
-const sampleLooks = [
+const outfitGroups = [
   {
-    image: "/images/optimized/guests-outfit-women.webp",
-    title: "Women's wedding outfit inspiration"
+    label: "Entourage",
+    looks: [
+      {
+        image: "/images/optimized/outfit-entourage.webp",
+        title: "Entourage outfit guide",
+        width: 594,
+        height: 925
+      }
+    ]
   },
   {
-    image: "/images/optimized/guests-outfit-men.webp",
-    title: "Men's wedding outfit inspiration"
+    label: "Guests",
+    looks: [
+      {
+        image: "/images/optimized/guests-outfit-men.webp",
+        title: "Men's guest outfit guide",
+        width: 1600,
+        height: 1131
+      },
+      {
+        image: "/images/optimized/guests-outfit-women.webp",
+        title: "Women's guest outfit guide",
+        width: 1600,
+        height: 1131
+      }
+    ]
   }
 ];
 
@@ -106,26 +126,57 @@ function DressCodeSection() {
               letterSpacing="0.2em"
               textTransform="uppercase"
             >
-              Sample Looks
+              Outfit Inspiration
             </Text>
             <Box w="10" h="px" bg="sage.200" mx="auto" />
           </VStack>
 
-          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={5} w="full">
-            {sampleLooks.map((look) => (
-              <VStack key={look.image} spacing={3} align="stretch">
-                <Image
-                  src={look.image}
-                  alt={look.title}
-                  h={{ base: "240px", md: "280px" }}
+          <VStack spacing={8} w="full">
+            {outfitGroups.map((group) => (
+              <VStack key={group.label} spacing={4} w="full">
+                <Text
+                  fontFamily="heading"
+                  fontSize={{ base: "xl", md: "2xl" }}
+                  color="sage.800"
+                  fontWeight="300"
+                  letterSpacing="0.06em"
+                  textAlign="center"
+                >
+                  {group.label}
+                </Text>
+                <SimpleGrid
+                  columns={{ base: 1, md: group.looks.length }}
+                  spacing={5}
                   w="full"
-                  objectFit="cover"
-                  transition="transform .35s ease"
-                  _hover={{ transform: "scale(1.02)" }}
-                />
+                >
+                  {group.looks.map((look) => (
+                    <Box
+                      key={look.image}
+                      h="320px"
+                      w="full"
+                      p={{ base: 3, md: 5 }}
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                      bg="white"
+                    >
+                      <Image
+                        src={look.image}
+                        alt={look.title}
+                        width={look.width}
+                        height={look.height}
+                        h="full"
+                        w="full"
+                        objectFit="contain"
+                        transition="transform .35s ease"
+                        _hover={{ transform: "scale(1.02)" }}
+                      />
+                    </Box>
+                  ))}
+                </SimpleGrid>
               </VStack>
             ))}
-          </SimpleGrid>
+          </VStack>
         </VStack>
       </VStack>
     </Section>
